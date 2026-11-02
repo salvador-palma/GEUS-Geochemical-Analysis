@@ -9,9 +9,12 @@
 
 ## Part 2 — Pierpaolo, spatial block CV
 
-- [ ] Create Block size and buffering functions
-- [ ] Block-size S-sweep
-- [ ] Performance vs distance to nearest training sample on specific Block-size
+- [x] Create Block size and buffering functions
+- [x] Block-size S-sweep
+- [x] Block and buffer choice (variogram range + buffer sweep)
+- [x] Performance vs distance to nearest training sample on specific Block-size
+- [x] Geophysics under spatial CV (promised in Part 1, Sec. 2.4)
+- [ ] Per-target random vs spatial results (Pierpaolo's elements and ratios)
 - [ ] Map of per-block accuracy
 - [ ] Final zonation maps
 
@@ -32,17 +35,38 @@
 - [x] Loop size × fold × target and save to `Results/Pierpaolo/Spatial/S-Sweep_{s}.json`
 - [x] Plot mean R² vs block size, random CV dashed (the leakage gap)
 
-**3. Performance vs distance**
-- [x] Pick one block size (e.g. 10 km)
-- [ ] Per test sample, nearest training distance (`NearestTrainingKm`)
-- [ ] Bin distances, R² per bin (pooled or a few key targets)
-- [ ] Plot R² vs distance
+**3. Block and buffer choice**
+- [x] Variogram per target, spherical fit, range from targets with ≥ `MIN_VALUES` values
+- [x] Block size = sweep value closest to the median range (10 km)
+- [x] Buffer sweep at 10 km, plot R² vs buffer with share of training removed
+- [x] Choose buffer (2 km: larger buffers mostly measure data loss)
 
-**4. Per-block accuracy map**
+**4. Performance vs distance**
+- [x] Per test sample, nearest training distance (`dist_km`, stored by `RunSweep`)
+- [x] Bin distances, Pooled R² and MAE per bin, for random CV, blocks, blocks + buffer
+- [x] Plot R² vs distance
+
+**5. Feature sets under spatial CV (geophysics, and KNN C turning negative)**
+
+- [x] Sample magnetic anomaly, heat flow, Moho depth at Pierpaolo's points (`SampleESRIGrid` from E2)
+- [x] Let `RunSweep` take a feature list; add the set to `SweepName`
+- [x] S-sweep for Chemistry, + KNN C (done), + Geophysics, at every block size + random CV
+- [x] S-sweep plot: one line per feature set (where does KNN C cross below Chemistry?)
+- [x] Buffer sweep and distance plot: add the same lines (KNN C should worsen with distance, geophysics hold)
+- [x] Table: gain of each source over Chemistry, random vs 10 km + 2 km buffer, per target
+- [x] Revisit the step 0 model choice: the best setup under spatial CV is Chemistry + Geophysics, use it for steps 6–7
+
+**6. Per-target results**
+- [ ] Table: R² per target, random CV vs 10 km + 2 km buffer, with the gap
+- [ ] Figure: grouped bars per target (elements and ratios), random vs spatial
+- [ ] Note which targets survive spatial CV and which collapse (rare W, Sb, ratios)
+
+**7. Per-block accuracy map**
 - [ ] MAE per block at the chosen size (R² is meaningless for small blocks)
 - [ ] Blocks as coloured squares on the map for one or two targets (Cu, Mo?)
 
-**5. Zonation maps**
+**8. Zonation maps**
+- [ ] Decide data cleaning: E2 uses half detection limit for below-detection values, Pierpaolo `Data.csv` drops them; use one for all of Part 2
 - [ ] Fit on all samples, predict on the grid (`BuildGrid` from E2), mask beyond `MAX_DISTANCE_KM`
 - [ ] Map the 8 elements and 7 ratios (`DisplayMaps`), save to `Report/figures/`
 - [ ] Optionally compare with kriging (E2: kriging wins at map distances)
@@ -50,6 +74,7 @@
 ## Report
 
 - [ ] Geological explanations
+- [ ] Update Future Work: RQ2 is on Pierpaolo's area, not Stream Sediment
 
 ## Polish
 
