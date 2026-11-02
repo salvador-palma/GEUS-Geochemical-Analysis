@@ -28,12 +28,12 @@
 - [x] Sanity plot: one fold's train/test map (`DisplayFold` from E2)
 
 **2. Block-size S-sweep**
-- [ ] Sizes e.g. `[1, 2, 5, 10, 20, 50]` km, with random CV as reference
-- [ ] Loop size × fold × target and save to `Results/Pierpaolo/Spatial/S-Sweep_{s}.json`
-- [ ] Plot mean R² vs block size, random CV dashed (the leakage gap)
+- [x] Sizes e.g. `[1, 2, 5, 10, 20, 50]` km, with random CV as reference
+- [x] Loop size × fold × target and save to `Results/Pierpaolo/Spatial/S-Sweep_{s}.json`
+- [x] Plot mean R² vs block size, random CV dashed (the leakage gap)
 
 **3. Performance vs distance**
-- [ ] Pick one block size (e.g. 10 km)
+- [x] Pick one block size (e.g. 10 km)
 - [ ] Per test sample, nearest training distance (`NearestTrainingKm`)
 - [ ] Bin distances, R² per bin (pooled or a few key targets)
 - [ ] Plot R² vs distance
