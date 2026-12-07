@@ -5,41 +5,47 @@
 
 \begin{table}[H]
   \centering
-  \caption{Whole Rock: change over baseline.}
+  \caption{Whole Rock: change over baseline\new{ for the KNN variants and the GNNs}.}
   \label{tab:whole-rock-delta}
-  \begin{tabular}{rrrrr}
+  \begin{tabular}{rrrrrrr}
     \toprule
-    $k$ & A & B & C & D \\
+     & \multicolumn{4}{c}{KNN variant} & \multicolumn{2}{c}{\new{GNN}} \\
+    \cmidrule(lr){2-5}\cmidrule(lr){6-7}
+    $k$ & A & B & C & D & \new{SAGE} & \new{GAT} \\
     \midrule
-    1 & 0.0039 & 0.0039 & 0.0056 & 0.0056 \\
-3 & 0.0058 & 0.0053 & 0.0089 & 0.0047 \\
-5 & 0.0056 & 0.0063 & 0.0104 & 0.0025 \\
-10 & 0.0065 & 0.0061 & 0.0119 & 0.0017 \\
-20 & 0.0062 & 0.0063 & 0.0142 & -0.0003 \\
-50 & 0.0072 & 0.0056 & 0.0152 & -0.0033 \\
-100 & 0.0061 & 0.0051 & 0.0151 & -0.0052 \\
+    1 & 0.0039 & 0.0039 & 0.0056 & 0.0056 & \new{-0.0468} & \new{-0.0425} \\
+    3 & 0.0058 & 0.0053 & 0.0089 & 0.0047 & \new{-0.0364} & \new{-0.0378} \\
+    5 & 0.0056 & 0.0063 & 0.0104 & 0.0025 & \new{-0.0332} & \new{-0.0348} \\
+    10 & 0.0065 & 0.0061 & 0.0119 & 0.0017 & \new{-0.0312} & \new{-0.0311} \\
+    20 & 0.0062 & 0.0063 & 0.0142 & -0.0003 & \new{-0.0292} & \new{-0.0278} \\
+    50 & 0.0072 & 0.0056 & 0.0152 & -0.0033 & \new{-0.0272} & \new{-0.0280} \\
+    100 & 0.0061 & 0.0051 & 0.0151 & -0.0052 & \new{-0.0274} & \new{-0.0291} \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-\begin{table}[H]
-  \centering
-  \caption{Stream Sediment: change over baseline.}
-  \label{tab:stream-sediment-delta}
-  \begin{tabular}{rrrrr}
-    \toprule
-    $k$ & A & B & C & D \\
-    \midrule
-    1 & 0.0055 & 0.0055 & 0.0054 & 0.0054 \\
-3 & 0.0069 & 0.0061 & 0.0079 & 0.0038 \\
-5 & 0.0076 & 0.0062 & 0.0089 & 0.0027 \\
-10 & 0.0079 & 0.0059 & 0.0115 & 0.0013 \\
-20 & 0.0081 & 0.0048 & 0.0125 & -0.0017 \\
-50 & 0.0078 & 0.0024 & 0.0137 & -0.0044 \\
-100 & 0.0076 & 0.0006 & 0.0139 & -0.0063 \\
-    \bottomrule
-  \end{tabular}
-\end{table}
+\old{Table removed: Stream Sediment: change over baseline}
+
+% \begin{table}[H]
+%   \centering
+%   \caption{Stream Sediment: change over baseline\new{ for the KNN variants and the GNNs (GNN runs pending)}.}
+%   \label{tab:stream-sediment-delta}
+%   \begin{tabular}{rrrrrrr}
+%     \toprule
+%      & \multicolumn{4}{c}{KNN variant} & \multicolumn{2}{c}{\new{GNN}} \\
+%     \cmidrule(lr){2-5}\cmidrule(lr){6-7}
+%     $k$ & A & B & C & D & \new{SAGE} & \new{GAT} \\
+%     \midrule
+%     1 & 0.0055 & 0.0055 & 0.0054 & 0.0054 & \new{--} & \new{--} \\
+%     3 & 0.0069 & 0.0061 & 0.0079 & 0.0038 & \new{--} & \new{--} \\
+%     5 & 0.0076 & 0.0062 & 0.0089 & 0.0027 & \new{--} & \new{--} \\
+%     10 & 0.0079 & 0.0059 & 0.0115 & 0.0013 & \new{--} & \new{--} \\
+%     20 & 0.0081 & 0.0048 & 0.0125 & -0.0017 & \new{--} & \new{--} \\
+%     50 & 0.0078 & 0.0024 & 0.0137 & -0.0044 & \new{--} & \new{--} \\
+%     100 & 0.0076 & 0.0006 & 0.0139 & -0.0063 & \new{--} & \new{--} \\
+%     \bottomrule
+%   \end{tabular}
+% \end{table}
 
 \section{Individual geophysics gain over location}
 \label{app:geophysics-vs-location-individual}
@@ -67,27 +73,29 @@ Ce ppm &	geo\_magnetic\_anomaly nT &	0.124151 &	(easting) &	0.041162 &	0.082989 
 \end{table}
 
 
-\begin{table}[H]
-\centering
-\begin{tabular}{l l r l r r}
-\hline
-\textbf{Element} & \textbf{Best geophysical field} & \textbf{ Correlation} & \textbf{Best location field} & \textbf{Correlation} & \textbf{Margin} \\
-\hline
-Gd ppm    & geo\_heat\_flow mW/m2   & 0.474911  & (easting)  & 0.198662  & 0.276249 \\
-Al \%     & geo\_depth\_to\_moho km & 0.49066   & (easting)  & -0.263459 & 0.227201 \\
-SiO2 wt\% & geo\_depth\_to\_moho km & 0.199027  & (northing) & 0.008254  & 0.190773 \\
-Na \%     & geo\_depth\_to\_moho km & 0.617319  & (easting)  & -0.50808  & 0.109239 \\
-Ca \%     & geo\_depth\_to\_moho km & 0.290458  & (easting)  & -0.193345 & 0.097112 \\
-Sm ppm    & geo\_depth\_to\_moho km & -0.339555 & (northing) & -0.245418 & 0.094137 \\
-Dy ppm    & geo\_heat\_flow mW/m2   & 0.5265    & (easting)  & 0.439484  & 0.087016 \\
-Yb ppm    & geo\_depth\_to\_moho km & -0.446582 & (easting)  & 0.368103  & 0.07848 \\
-S ppm	&geo\_depth\_to\_moho km&	0.575251 &	(northing)	&-0.499589 &	0.075662 \\
-Ce ppm	&geo\_depth\_to\_moho km&	-0.22337 &	(northing) &	-0.147771 &	0.075599 \\
-\hline
-\end{tabular}
-\caption{Top 10 target elements with a wider margin between the best geophysical and location Spearman correlations on the Stream Sediment dataset.}
-\label{tab:geophysics-streamsediment}
-\end{table}
+\old{Table removed: Top 10 target elements with a wider margin between the best geophysical and location Spearman correlations on the Stream Sediment dataset}
+
+% \begin{table}[H]
+% \centering
+% \begin{tabular}{l l r l r r}
+% \hline
+% \textbf{Element} & \textbf{Best geophysical field} & \textbf{ Correlation} & \textbf{Best location field} & \textbf{Correlation} & \textbf{Margin} \\
+% \hline
+% Gd ppm    & geo\_heat\_flow mW/m2   & 0.474911  & (easting)  & 0.198662  & 0.276249 \\
+% Al \%     & geo\_depth\_to\_moho km & 0.49066   & (easting)  & -0.263459 & 0.227201 \\
+% SiO2 wt\% & geo\_depth\_to\_moho km & 0.199027  & (northing) & 0.008254  & 0.190773 \\
+% Na \%     & geo\_depth\_to\_moho km & 0.617319  & (easting)  & -0.50808  & 0.109239 \\
+% Ca \%     & geo\_depth\_to\_moho km & 0.290458  & (easting)  & -0.193345 & 0.097112 \\
+% Sm ppm    & geo\_depth\_to\_moho km & -0.339555 & (northing) & -0.245418 & 0.094137 \\
+% Dy ppm    & geo\_heat\_flow mW/m2   & 0.5265    & (easting)  & 0.439484  & 0.087016 \\
+% Yb ppm    & geo\_depth\_to\_moho km & -0.446582 & (easting)  & 0.368103  & 0.07848 \\
+% S ppm	&geo\_depth\_to\_moho km&	0.575251 &	(northing)	&-0.499589 &	0.075662 \\
+% Ce ppm	&geo\_depth\_to\_moho km&	-0.22337 &	(northing) &	-0.147771 &	0.075599 \\
+% \hline
+% \end{tabular}
+% \caption{Top 10 target elements with a wider margin between the best geophysical and location Spearman correlations on the Stream Sediment dataset.}
+% \label{tab:geophysics-streamsediment}
+% \end{table}
 
 
 \section{Information gain by baseline}
@@ -109,21 +117,23 @@ over 0.95  & 3  & 0.9597 & 0.0008 & 0.0007 & 0.0003 \\
 \label{tab:whole-rock-bands}
 \end{table}
 
-\begin{table}[H]
-\centering
-\begin{tabular}{l r r r r r}
-\hline
-\textbf{Band} & \textbf{n} & \textbf{Baseline} & \textbf{+ Neighbours} & \textbf{+ Geophysics} & \textbf{+ Coordinates} \\
-\hline
-under 0.70 & 8  & 0.5846 & 0.0484 & 0.0291 & 0.0421 \\
-0.70--0.85 & 13 & 0.7896 & 0.0211 & 0.0084 & 0.0150 \\
-0.85--0.95 & 30 & 0.9076 & 0.0075 & 0.0032 & 0.0051 \\
-over 0.95  & 20 & 0.9714 & 0.0001 & 0.0004 & 0.0009 \\
-\hline
-\end{tabular}
-\caption{Model performance by baseline for stream sediment samples.}
-\label{tab:stream-sediment-bands}
-\end{table}
+\old{Table removed: Model performance by baseline for stream sediment samples}
+
+% \begin{table}[H]
+% \centering
+% \begin{tabular}{l r r r r r}
+% \hline
+% \textbf{Band} & \textbf{n} & \textbf{Baseline} & \textbf{+ Neighbours} & \textbf{+ Geophysics} & \textbf{+ Coordinates} \\
+% \hline
+% under 0.70 & 8  & 0.5846 & 0.0484 & 0.0291 & 0.0421 \\
+% 0.70--0.85 & 13 & 0.7896 & 0.0211 & 0.0084 & 0.0150 \\
+% 0.85--0.95 & 30 & 0.9076 & 0.0075 & 0.0032 & 0.0051 \\
+% over 0.95  & 20 & 0.9714 & 0.0001 & 0.0004 & 0.0009 \\
+% \hline
+% \end{tabular}
+% \caption{Model performance by baseline for stream sediment samples.}
+% \label{tab:stream-sediment-bands}
+% \end{table}
 
 
 \section{Geophysical Correlation}
@@ -249,115 +259,125 @@ over 0.95  & 20 & 0.9714 & 0.0001 & 0.0004 & 0.0009 \\
 % STREAM SEDIMENT
 % ======================================================================
 
-\begin{table}[H]
-  \centering
-  \caption{Stream Sediment: top-10 elements by absolute Spearman correlation with magnetic anomaly (nT).}
-  \label{tab:ss-magnetic}
-  \begin{tabular}{lrrr}
-    \toprule
-    Element & $n$ & Pearson & Spearman \\
-    \midrule
-    S ppm   & 128   & 0.046    & 0.183 \\
-    Fe ppm  & 130   & $-$0.126 & $-$0.177 \\
-    Pr ppm  & 1402  & 0.156    & 0.171 \\
-    Mn \%   & 2118  & $-$0.179 & $-$0.170 \\
-    Sn ppm  & 1739  & 0.154    & 0.158 \\
-    Mg \%   & 4041  & 0.121    & 0.147 \\
-    Bi ppm  & 943   & 0.233    & 0.143 \\
-    Sc ppm  & 13282 & $-$0.080 & $-$0.131 \\
-    S \%    & 3502  & $-$0.091 & $-$0.122 \\
-    Cr ppm  & 14566 & $-$0.093 & $-$0.121 \\
-    \bottomrule
-  \end{tabular}
-\end{table}
+\old{Table removed: Stream Sediment: top-10 elements by absolute Spearman correlation with magnetic anomaly (nT)}
 
-\begin{table}[H]
-  \centering
-  \caption{Stream Sediment: top-10 elements by absolute Spearman correlation with heat flow (mW/m\textsuperscript{2}).}
-  \label{tab:ss-heatflow}
-  \begin{tabular}{lrrr}
-    \toprule
-    Element & $n$ & Pearson & Spearman \\
-    \midrule
-    Ho ppm      & 1394 & 0.391 & 0.532 \\
-    Dy ppm      & 1401 & 0.379 & 0.526 \\
-    Er ppm      & 1400 & 0.380 & 0.523 \\
-    Tm ppm      & 1396 & 0.372 & 0.505 \\
-    Gd ppm      & 1401 & 0.356 & 0.475 \\
-    S ppm       & 128  & 0.290 & 0.469 \\
-    Fe$_2$O$_3$t wt\% & 1330 & 0.406 & 0.418 \\
-    Bi ppm      & 943  & 0.303 & 0.332 \\
-    Au ppm      & 700  & 0.231 & 0.315 \\
-    Ge ppm      & 1372 & 0.365 & 0.306 \\
-    \bottomrule
-  \end{tabular}
-\end{table}
+% \begin{table}[H]
+%   \centering
+%   \caption{Stream Sediment: top-10 elements by absolute Spearman correlation with magnetic anomaly (nT).}
+%   \label{tab:ss-magnetic}
+%   \begin{tabular}{lrrr}
+%     \toprule
+%     Element & $n$ & Pearson & Spearman \\
+%     \midrule
+%     S ppm   & 128   & 0.046    & 0.183 \\
+%     Fe ppm  & 130   & $-$0.126 & $-$0.177 \\
+%     Pr ppm  & 1402  & 0.156    & 0.171 \\
+%     Mn \%   & 2118  & $-$0.179 & $-$0.170 \\
+%     Sn ppm  & 1739  & 0.154    & 0.158 \\
+%     Mg \%   & 4041  & 0.121    & 0.147 \\
+%     Bi ppm  & 943   & 0.233    & 0.143 \\
+%     Sc ppm  & 13282 & $-$0.080 & $-$0.131 \\
+%     S \%    & 3502  & $-$0.091 & $-$0.122 \\
+%     Cr ppm  & 14566 & $-$0.093 & $-$0.121 \\
+%     \bottomrule
+%   \end{tabular}
+% \end{table}
 
-\begin{table}[H]
-  \centering
-  \caption{Stream Sediment: top-10 elements by absolute Spearman correlation with depth to Moho (km).}
-  \label{tab:ss-moho}
-  \begin{tabular}{lrrr}
-    \toprule
-    Element & $n$ & Pearson & Spearman \\
-    \midrule
-    Be ppm & 1722  & 0.681 & 0.699 \\
-    Cd ppm & 1750  & 0.659 & 0.663 \\
-    Bi ppm & 943   & 0.736 & 0.640 \\
-    Ag ppm & 2401  & 0.630 & 0.639 \\
-    Ge ppm & 1372  & 0.674 & 0.629 \\
-    Na \%  & 11692 & 0.495 & 0.617 \\
-    S ppm  & 128   & 0.267 & 0.575 \\
-    Al \%  & 4041  & 0.494 & 0.491 \\
-    Cl \%  & 1125  & 0.418 & 0.488 \\
-    W ppm  & 2492  & 0.361 & 0.448 \\
-    \bottomrule
-  \end{tabular}
-\end{table}
+\old{Table removed: Stream Sediment: top-10 elements by absolute Spearman correlation with heat flow (mW/m$^2$)}
 
-\begin{table}[H]
-  \centering
-  \caption{Stream Sediment: top-10 elements by absolute Spearman correlation with easting.}
-  \label{tab:ss-easting}
-  \begin{tabular}{lrrr}
-    \toprule
-    Element & $n$ & Pearson & Spearman \\
-    \midrule
-    Ge ppm & 1372  & 0.820    & 0.759 \\
-    Sn ppm & 1739  & 0.646    & 0.719 \\
-    Na \%  & 11692 & $-$0.378 & $-$0.508 \\
-    Tm ppm & 1396  & 0.516    & 0.508 \\
-    Se ppm & 923   & 0.689    & 0.505 \\
-    Er ppm & 1400  & 0.479    & 0.486 \\
-    Ho ppm & 1394  & 0.474    & 0.469 \\
-    S ppm  & 128   & $-$0.282 & $-$0.450 \\
-    Dy ppm & 1401  & 0.425    & 0.439 \\
-    K \%   & 10393 & 0.399    & 0.431 \\
-    \bottomrule
-  \end{tabular}
-\end{table}
+% \begin{table}[H]
+%   \centering
+%   \caption{Stream Sediment: top-10 elements by absolute Spearman correlation with heat flow (mW/m\textsuperscript{2}).}
+%   \label{tab:ss-heatflow}
+%   \begin{tabular}{lrrr}
+%     \toprule
+%     Element & $n$ & Pearson & Spearman \\
+%     \midrule
+%     Ho ppm      & 1394 & 0.391 & 0.532 \\
+%     Dy ppm      & 1401 & 0.379 & 0.526 \\
+%     Er ppm      & 1400 & 0.380 & 0.523 \\
+%     Tm ppm      & 1396 & 0.372 & 0.505 \\
+%     Gd ppm      & 1401 & 0.356 & 0.475 \\
+%     S ppm       & 128  & 0.290 & 0.469 \\
+%     Fe$_2$O$_3$t wt\% & 1330 & 0.406 & 0.418 \\
+%     Bi ppm      & 943  & 0.303 & 0.332 \\
+%     Au ppm      & 700  & 0.231 & 0.315 \\
+%     Ge ppm      & 1372 & 0.365 & 0.306 \\
+%     \bottomrule
+%   \end{tabular}
+% \end{table}
 
-\begin{table}[H]
-  \centering
-  \caption{Stream Sediment: top-10 elements by absolute Spearman correlation with northing.}
-  \label{tab:ss-northing}
-  \begin{tabular}{lrrr}
-    \toprule
-    Element & $n$ & Pearson & Spearman \\
-    \midrule
-    Ge ppm        & 1372  & 0.675    & 0.785 \\
-    W ppm         & 2492  & 0.823    & 0.783 \\
-    Bi ppm        & 943   & 0.807    & 0.781 \\
-    Sn ppm        & 1739  & 0.558    & 0.772 \\
-    Cd ppm        & 1750  & 0.708    & 0.752 \\
-    Be ppm        & 1722  & 0.674    & 0.745 \\
-    Se ppm        & 923   & 0.860    & 0.701 \\
-    Ag ppm        & 2401  & 0.630    & 0.689 \\
-    Na$_2$O wt\%  & 10403 & $-$0.750 & $-$0.673 \\
-    Au ppm        & 700   & 0.532    & 0.558 \\
-    \bottomrule
-  \end{tabular}
-\end{table}
+\old{Table removed: Stream Sediment: top-10 elements by absolute Spearman correlation with depth to Moho (km)}
+
+% \begin{table}[H]
+%   \centering
+%   \caption{Stream Sediment: top-10 elements by absolute Spearman correlation with depth to Moho (km).}
+%   \label{tab:ss-moho}
+%   \begin{tabular}{lrrr}
+%     \toprule
+%     Element & $n$ & Pearson & Spearman \\
+%     \midrule
+%     Be ppm & 1722  & 0.681 & 0.699 \\
+%     Cd ppm & 1750  & 0.659 & 0.663 \\
+%     Bi ppm & 943   & 0.736 & 0.640 \\
+%     Ag ppm & 2401  & 0.630 & 0.639 \\
+%     Ge ppm & 1372  & 0.674 & 0.629 \\
+%     Na \%  & 11692 & 0.495 & 0.617 \\
+%     S ppm  & 128   & 0.267 & 0.575 \\
+%     Al \%  & 4041  & 0.494 & 0.491 \\
+%     Cl \%  & 1125  & 0.418 & 0.488 \\
+%     W ppm  & 2492  & 0.361 & 0.448 \\
+%     \bottomrule
+%   \end{tabular}
+% \end{table}
+
+\old{Table removed: Stream Sediment: top-10 elements by absolute Spearman correlation with easting}
+
+% \begin{table}[H]
+%   \centering
+%   \caption{Stream Sediment: top-10 elements by absolute Spearman correlation with easting.}
+%   \label{tab:ss-easting}
+%   \begin{tabular}{lrrr}
+%     \toprule
+%     Element & $n$ & Pearson & Spearman \\
+%     \midrule
+%     Ge ppm & 1372  & 0.820    & 0.759 \\
+%     Sn ppm & 1739  & 0.646    & 0.719 \\
+%     Na \%  & 11692 & $-$0.378 & $-$0.508 \\
+%     Tm ppm & 1396  & 0.516    & 0.508 \\
+%     Se ppm & 923   & 0.689    & 0.505 \\
+%     Er ppm & 1400  & 0.479    & 0.486 \\
+%     Ho ppm & 1394  & 0.474    & 0.469 \\
+%     S ppm  & 128   & $-$0.282 & $-$0.450 \\
+%     Dy ppm & 1401  & 0.425    & 0.439 \\
+%     K \%   & 10393 & 0.399    & 0.431 \\
+%     \bottomrule
+%   \end{tabular}
+% \end{table}
+
+\old{Table removed: Stream Sediment: top-10 elements by absolute Spearman correlation with northing}
+
+% \begin{table}[H]
+%   \centering
+%   \caption{Stream Sediment: top-10 elements by absolute Spearman correlation with northing.}
+%   \label{tab:ss-northing}
+%   \begin{tabular}{lrrr}
+%     \toprule
+%     Element & $n$ & Pearson & Spearman \\
+%     \midrule
+%     Ge ppm        & 1372  & 0.675    & 0.785 \\
+%     W ppm         & 2492  & 0.823    & 0.783 \\
+%     Bi ppm        & 943   & 0.807    & 0.781 \\
+%     Sn ppm        & 1739  & 0.558    & 0.772 \\
+%     Cd ppm        & 1750  & 0.708    & 0.752 \\
+%     Be ppm        & 1722  & 0.674    & 0.745 \\
+%     Se ppm        & 923   & 0.860    & 0.701 \\
+%     Ag ppm        & 2401  & 0.630    & 0.689 \\
+%     Na$_2$O wt\%  & 10403 & $-$0.750 & $-$0.673 \\
+%     Au ppm        & 700   & 0.532    & 0.558 \\
+%     \bottomrule
+%   \end{tabular}
+% \end{table}
 
 
 \section{Companion Strength}
@@ -416,44 +436,117 @@ over 0.95  & 20 & 0.9714 & 0.0001 & 0.0004 & 0.0009 \\
 % STREAM SEDIMENT
 % ======================================================================
 
+\old{Table removed: Stream Sediment: strongest companion elements by Spearman correlation}
+
+% \begin{table}[H]
+%   \centering
+%   \caption{Stream Sediment: strongest companion elements by Spearman correlation.}
+%   \label{tab:ss-strongest-companions}
+%   \begin{tabular}{lrlrrr}
+%     \toprule
+%     Element & Coverage & Companion & Spearman & $\#$ partners $>0.8$ & Baseline \\
+%     \midrule
+%     Ho ppm & 1394  & Er ppm & 0.993 & 8 & 0.973 \\
+%     Er ppm & 1400  & Ho ppm & 0.993 & 8 & 0.979 \\
+%     Dy ppm & 1401  & Ho ppm & 0.992 & 8 & 0.975 \\
+%     Nd ppm & 12345 & Pr ppm & 0.990 & 5 & 0.965 \\
+%     Pr ppm & 1402  & Nd ppm & 0.990 & 5 & 0.945 \\
+%     Y ppm  & 11857 & Er ppm & 0.990 & 5 & 0.893 \\
+%     Yb ppm & 12469 & Er ppm & 0.987 & 5 & 0.955 \\
+%     Ce ppm & 13213 & Pr ppm & 0.987 & 5 & 0.969 \\
+%     Tm ppm & 1396  & Yb ppm & 0.986 & 8 & 0.973 \\
+%     La ppm & 13300 & Pr ppm & 0.986 & 4 & 0.970 \\
+%     \bottomrule
+%   \end{tabular}
+% \end{table}
+
+\old{Table removed: Stream Sediment: weakest companion elements by Spearman correlation}
+
+% \begin{table}[H]
+%   \centering
+%   \caption{Stream Sediment: weakest companion elements by Spearman correlation.}
+%   \label{tab:ss-weakest-companions}
+%   \begin{tabular}{lrlrrr}
+%     \toprule
+%     Element & Coverage & Companion & Spearman & $\#$ partners $>0.8$ & Baseline \\
+%     \midrule
+%     Au ppb & 2551  & Fe ppm & 0.307 & 0 & 0.128 \\
+%     Te ppm & 227   & Al \%  & 0.348 & 0 & --    \\
+%     Pd ppm & 102   & Ni ppm & 0.399 & 0 & --    \\
+%     As ppm & 6873  & Li ppm & 0.469 & 0 & 0.607 \\
+%     S \%   & 3502  & Hg ppm & 0.517 & 0 & 0.672 \\
+%     Hg ppm & 758   & Se ppm & 0.520 & 0 & --    \\
+%     U ppm  & 14831 & Tm ppm & 0.603 & 0 & 0.594 \\
+%     Au ppm & 700   & W ppm  & 0.613 & 0 & --    \\
+%     \bottomrule
+%   \end{tabular}
+% \end{table}
+\begin{changed}
+\section{Zonation maps by method}
+\label{app:zonationmaps}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{zonation_hgb.png}
+\caption{Zonation maps by HGB with the best feature set per target under spatial CV.}
+\label{fig:zonationhgb}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{zonation_kriging.png}
+\caption{Zonation maps by ordinary kriging.}
+\label{fig:zonationkriging}
+\end{figure}
+\end{changed}
+
+\begin{changed}
+\section{Whole rock against East whole rock}
+\label{app:transfer-data}
+
 \begin{table}[H]
   \centering
-  \caption{Stream Sediment: strongest companion elements by Spearman correlation.}
-  \label{tab:ss-strongest-companions}
-  \begin{tabular}{lrlrrr}
+  \caption{Number of values and median concentration per element on whole rock and East whole rock, and the ratio of the two medians. Medians are taken on the $\log_{10}$ values and transformed back.}
+  \label{tab:transfer-medians}
+  \begin{tabular}{lrrrrr}
     \toprule
-    Element & Coverage & Companion & Spearman & $\#$ partners $>0.8$ & Baseline \\
+     & \multicolumn{2}{c}{Whole rock} & \multicolumn{2}{c}{East whole rock} & \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+    Element & $n$ & Median & $n$ & Median & Ratio \\
     \midrule
-    Ho ppm & 1394  & Er ppm & 0.993 & 8 & 0.973 \\
-    Er ppm & 1400  & Ho ppm & 0.993 & 8 & 0.979 \\
-    Dy ppm & 1401  & Ho ppm & 0.992 & 8 & 0.975 \\
-    Nd ppm & 12345 & Pr ppm & 0.990 & 5 & 0.965 \\
-    Pr ppm & 1402  & Nd ppm & 0.990 & 5 & 0.945 \\
-    Y ppm  & 11857 & Er ppm & 0.990 & 5 & 0.893 \\
-    Yb ppm & 12469 & Er ppm & 0.987 & 5 & 0.955 \\
-    Ce ppm & 13213 & Pr ppm & 0.987 & 5 & 0.969 \\
-    Tm ppm & 1396  & Yb ppm & 0.986 & 8 & 0.973 \\
-    La ppm & 13300 & Pr ppm & 0.986 & 4 & 0.970 \\
+    SiO$_2$ wt\%        & 3817 & 52.78 & 12   & 4.57  & 11.54 \\
+    MgO wt\%            & 5545 & 3.55  & 438  & 0.48  & 7.38 \\
+    Fe$_2$O$_3$ wt\%    & 5082 & 8.11  & 1531 & 1.52  & 5.35 \\
+    TiO$_2$ wt\%        & 6309 & 0.51  & 1356 & 0.27  & 1.92 \\
+    Sc ppm              & 4449 & 15.00 & 429  & 2.50  & 6.00 \\
+    V ppm               & 4871 & 111.00 & 1370 & 32.00 & 3.47 \\
+    Hf ppm              & 3217 & 3.00  & 420  & 0.90  & 3.33 \\
+    Ta ppm              & 1225 & 1.00  & 378  & 0.42  & 2.35 \\
+    \midrule
+    Cu ppm              & 4991 & 50.75 & 3586 & 49.00 & 1.04 \\
+    Pb ppm              & 3429 & 14.00 & 3140 & 50.00 & 0.28 \\
+    Zn ppm              & 5947 & 89.00 & 2462 & 66.00 & 1.35 \\
+    Mo ppm              & 1975 & 4.00  & 1669 & 10.00 & 0.40 \\
+    Ag ppm              & 1236 & 0.80  & 2343 & 2.00  & 0.40 \\
+    W ppm               & 1815 & 15.00 & 686  & 1.10  & 13.64 \\
+    Sb ppm              & 2102 & 0.50  & 538  & 0.48  & 1.04 \\
+    Ba ppm              & 4491 & 352.20 & 2171 & 730.00 & 0.48 \\
+    Sr ppm              & 5591 & 187.00 & 862  & 158.00 & 1.18 \\
     \bottomrule
   \end{tabular}
 \end{table}
 
 \begin{table}[H]
   \centering
-  \caption{Stream Sediment: weakest companion elements by Spearman correlation.}
-  \label{tab:ss-weakest-companions}
-  \begin{tabular}{lrlrrr}
+  \caption{Samples of East whole rock by the company that collected them.}
+  \label{tab:transfer-companies}
+  \begin{tabular}{lrrr}
     \toprule
-    Element & Coverage & Companion & Spearman & $\#$ partners $>0.8$ & Baseline \\
+    Company & Samples & Share (\%) & Years \\
     \midrule
-    Au ppb & 2551  & Fe ppm & 0.307 & 0 & 0.128 \\
-    Te ppm & 227   & Al \%  & 0.348 & 0 & --    \\
-    Pd ppm & 102   & Ni ppm & 0.399 & 0 & --    \\
-    As ppm & 6873  & Li ppm & 0.469 & 0 & 0.607 \\
-    S \%   & 3502  & Hg ppm & 0.517 & 0 & 0.672 \\
-    Hg ppm & 758   & Se ppm & 0.520 & 0 & --    \\
-    U ppm  & 14831 & Tm ppm & 0.603 & 0 & 0.594 \\
-    Au ppm & 700   & W ppm  & 0.613 & 0 & --    \\
+    Nordisk Mineselskab A/S & 3558 & 89.0 & 1967--1983 \\
+    Avannaa                 & 442  & 11.0 & 2011--2014 \\
     \bottomrule
   \end{tabular}
 \end{table}
+\end{changed}

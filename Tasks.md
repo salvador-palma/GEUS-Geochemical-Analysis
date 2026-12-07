@@ -14,9 +14,9 @@
 - [x] Block and buffer choice (variogram range + buffer sweep)
 - [x] Performance vs distance to nearest training sample on specific Block-size
 - [x] Geophysics under spatial CV (promised in Part 1, Sec. 2.4)
-- [ ] Per-target random vs spatial results (Pierpaolo's elements and ratios)
-- [ ] Map of per-block accuracy
-- [ ] Final zonation maps
+- [x] Per-target random vs spatial results (Pierpaolo's elements and ratios)
+- [x] Map of per-block accuracy
+- [x] Final zonation maps
 
 ## Part 2 — Notebook 6 steps
 
@@ -57,25 +57,50 @@
 - [x] Revisit the step 0 model choice: the best setup under spatial CV is Chemistry + Geophysics, use it for steps 6–7
 
 **6. Per-target results**
-- [ ] Table: R² per target, random CV vs 10 km + 2 km buffer, with the gap
-- [ ] Figure: grouped bars per target (elements and ratios), random vs spatial
-- [ ] Note which targets survive spatial CV and which collapse (rare W, Sb, ratios)
+- [x] Table: R² per target, random CV vs 10 km + 2 km buffer, with the gap
+- [x] Figure: grouped bars per target (elements and ratios), random vs spatial
+- [x] Note which targets survive spatial CV and which collapse (W, Sb, Sr hold best; Ba and the ratios drop most)
 
 **7. Per-block accuracy map**
-- [ ] MAE per block at the chosen size (R² is meaningless for small blocks)
-- [ ] Blocks as coloured squares on the map for one or two targets (Cu, Mo?)
+- [x] MAE per block at the chosen size (R² is meaningless for small blocks)
+- [x] Blocks as coloured squares on the map for one or two targets (Cu, Mo?)
 
-**8. Zonation maps**
-- [ ] Decide data cleaning: E2 uses half detection limit for below-detection values, Pierpaolo `Data.csv` drops them; use one for all of Part 2
-- [ ] Fit on all samples, predict on the grid (`BuildGrid` from E2), mask beyond `MAX_DISTANCE_KM`
-- [ ] Map the 8 elements and 7 ratios (`DisplayMaps`), save to `Report/figures/`
-- [ ] Optionally compare with kriging (E2: kriging wins at map distances)
+**8. Zonation maps (in `E2.2. Zonation Maps (Report).ipynb`, E2 stays as sent to Pierpaolo)**
+- [x] Data cleaning: `Data/Pierpaolo/Data.csv`, below-detection dropped as everywhere else
+- [x] Copy E2 into E2.2 with own results folder (`Results/Zonation2/`)
+- [x] Spatial CV with 10 km blocks + 2 km buffer, balanced random folds (as notebook 6)
+- [x] GNNs kept
+- [x] Maps saved to `Report/figures/`: HGB best, kriging, best method per target
+- [x] Run E2.2 on Colab (GNNs need torch), sync `Results/Zonation2/` and figures back to local
+- [x] Fill in "Reading the Results" in E2.2 from the new numbers
 
 ## Report
 
-- [ ] Geological explanations
-- [ ] Update Future Work: RQ2 is on Pierpaolo's area, not Stream Sediment
+Message: ML predicts a missing element from the sample's own chemistry, but not chemistry where nobody sampled.
+
+**Code first**
+- [x] Save variogram figure (nb 6)
+- [x] Spearman in per-target table (nb 6)
+- [x] Per-element table for Pierpaolo's elements on Whole Rock (Part 1, nb 4 Table 7)
+- [x] Ratios on Whole Rock: run or state as not done (stated in report)
+- [x] Correlation matrix coloured by element group (nb 4 Figure 8)
+- [x] Rerun E2.2 for Spearman (Colab)
+
+**Fixes**
+- [x] Isolation: "isolated" and "accompanied" swapped
+- [x] GNN: now all 48 Whole Rock Cov1000 targets (update text + caption)
+- [x] K-sweep: caption (all Cov1000), `Ksweep.png` → `ksweep.png`
+- [x] Part 1 neighbours help "under random CV" only
+
+**Writing**
+- [ ] Abstract, Introduction, Contributions
+- [ ] Methods: East Greenland, below-detection, Spearman, spatial CV, zonation
+- [ ] Part 1: Whole Rock focus, Pierpaolo's elements, E3.1, E1
+- [ ] Part 2: leakage, block/buffer, distance, feature sets, per-target, block map, zonation
+- [ ] Geology: Goldschmidt families, evidence for and against, check with Pierpaolo
+- [ ] Discussion, Future Work, Appendix
+- [ ] Upload figures to Overleaf
 
 ## Polish
 
-- [ ] Run GNN on Cov1000 set for Whole Rock focus
+- [x] Run GNN on Cov1000 set for Whole Rock focus (rerun Figure 7 in nb 4)

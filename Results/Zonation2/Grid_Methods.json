@@ -1,0 +1,17 @@
+{
+  "Cu ppm": "HGB Coordinates + Geophysics + Neighbours",
+  "Pb ppm": "HGB Coordinates + Geophysics + Neighbours",
+  "Zn ppm": "HGB Coordinates + Geophysics + Neighbours",
+  "Mo ppm": "HGB Coordinates + Geophysics",
+  "W ppm": "HGB Coordinates + Geophysics",
+  "Sb ppm": "HGB Coordinates + Geophysics",
+  "Ba ppm": "HGB Coordinates",
+  "Sr ppm": "HGB Coordinates",
+  "Cu/Pb": "HGB Coordinates + Geophysics + Neighbours",
+  "Cu/Zn": "HGB Coordinates + Geophysics + KNN C",
+  "Mo/Pb": "HGB Coordinates + Geophysics + KNN C",
+  "Mo/Sb": "HGB Coordinates + Geophysics",
+  "W/Pb": "HGB Coordinates + Geophysics",
+  "W/Sb": "HGB Coordinates + Geophysics + Neighbours",
+  "Ba/Sr": "HGB Coordinates"
+}
