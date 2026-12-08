@@ -36,18 +36,18 @@
 \contentsline {subsection}{\numberline {4.6}Zonation maps}{22}{subsection.4.6}%
 \contentsline {section}{\numberline {5}Discussion}{24}{section.5}%
 \contentsline {subsection}{\numberline {5.1}Machine Learning perspective}{24}{subsection.5.1}%
-\contentsline {paragraph}{\nonumberline A sample's own chemistry carries most of the information.}{24}{paragraph*.7}%
-\contentsline {paragraph}{\nonumberline Random CV is optimistic for unsampled areas.}{24}{paragraph*.8}%
-\contentsline {paragraph}{\nonumberline The role of neighbours reverses.}{25}{paragraph*.9}%
-\contentsline {paragraph}{\nonumberline For mapping, geostatistics remains the baseline to beat.}{25}{paragraph*.10}%
+\contentsline {paragraph}{\nonumberline Chemical features are the most informative.}{24}{paragraph*.6}%
+\contentsline {paragraph}{\nonumberline Random CV is optimistic.}{24}{paragraph*.7}%
+\contentsline {paragraph}{\nonumberline The role of spatial features reverses.}{25}{paragraph*.8}%
+\contentsline {paragraph}{\nonumberline Geostatistics are better for zonation mapping.}{25}{paragraph*.9}%
 \contentsline {subsection}{\numberline {5.2}Geological perspective}{25}{subsection.5.2}%
-\contentsline {paragraph}{\nonumberline Which elements move together.}{25}{paragraph*.11}%
-\contentsline {paragraph}{\nonumberline Two properties per element.}{25}{paragraph*.12}%
+\contentsline {paragraph}{\nonumberline Elements that move together.}{25}{paragraph*.10}%
+\contentsline {paragraph}{\nonumberline Elements of interest across the report.}{26}{paragraph*.11}%
 \contentsline {subsection}{\numberline {5.3}Limitations}{27}{subsection.5.3}%
 \contentsline {section}{\numberline {6}Future work}{27}{section.6}%
 \contentsline {section}{\numberline {7}Conclusion}{28}{section.7}%
 \contentsline {section}{\numberline {A}K-Sweep Results}{29}{appendix.A}%
-\contentsline {section}{\numberline {B}Individual geophysics gain over location}{29}{appendix.B}%
+\contentsline {section}{\numberline {B}Individual geophysics gain over location}{30}{appendix.B}%
 \contentsline {section}{\numberline {C}Information gain by baseline}{30}{appendix.C}%
 \contentsline {section}{\numberline {D}Geophysical Correlation}{30}{appendix.D}%
 \contentsline {section}{\numberline {E}Companion Strength}{32}{appendix.E}%

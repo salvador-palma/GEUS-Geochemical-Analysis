@@ -335,7 +335,7 @@ A zonation map predicts a target where no chemistry is available for inference. 
 
 
 \section{Part 1: Missing Element Prediction (RQ1)}
-\label{ch:results}
+\label{ch:resultsP1}
 
 \subsection{The geochemistry baseline}
 \label{sec:baseline}
@@ -579,7 +579,7 @@ Adding the much larger whole rock dataset barely helps predictions on the East w
 
 
 \section{Part 2: Unexplored Regions (RQ2)}
-\label{ch:rq2}
+\label{ch:results2}
 
 This second part asks whether the models from before still work when the test samples come from a region with no training samples. All the following experiments shift focus to the East whole rock dataset (4000 samples at 1668 locations) and the 15 targets of interest, with most cases having HGB + KNN C ($k=20$) as a baseline given the results from the first part, unless stated otherwise. As mentioned before the cross-validation also jumps from being randomized to being block-based (\Cref{sec:spatialcv}).
 
@@ -771,86 +771,90 @@ The per-target results (\Cref{fig:zonationcv,fig:zonationcvspearman,app:zonation
 \label{fig:zonationbest}
 \end{figure}
 
-\begin{changed}
+
 \section{Discussion}
 \label{ch:discussion}
 
 \subsection{Machine Learning perspective}
 
-\begin{changed}
 
-\paragraph{}
+\paragraph{Chemical features are the most informative.} Adding spatial and geophysical context when filling a missing element in an already analyzed sample adds little (if at all) to the already strong performance, not only for previously analyzed regions, but also remote ones. The effort of adding these extra features only pays off when predicting elements that have no strong companion (\Cref{sec:isolation}), which includes most elements of interest, particularly Pb, Sb, and Zn.
 
-\paragraph{A sample's own chemistry carries most of the information.} Spatial context added little on top of a sample's own chemistry in Part 1, and a single model trained on all rocks beat the rock-specific ones. In practice, this means that filling a missing element in an already analysed sample needs no spatial features: a plain tabular model on the remaining elements is enough, and it is cheaper to build and easier to apply to new data. The extra effort of neighbours or geophysics only pays off for the few elements that have no strong partner in the sample (\Cref{sec:isolation}), which include several of the elements of interest, such as Sb and Mo.
+\paragraph{Random CV is optimistic.} A drop in performance when shifting from random to spatial CV is observed, as using random CV on spatially correlated data makes co-located samples, which have a similar composition, land on both splits, aligning with the claims of \textcite{roberts2017}. Therefore, the results for random CV (\Cref{ch:resultsP1}) should not be read as the expected accuracy in a new area. Additionally, since spatial performance also depends on the block and buffer size used (\Cref{sec:blockchoice}), any result should be read with those two variables in mind.
 
-\paragraph{Random CV is optimistic for unsampled areas.} The drop in performance from random to spatial CV agrees with \textcite{roberts2017}, who show that random CV on spatially correlated data lets the model use test samples' near-duplicates in training. The results of Part 1 are therefore valid for areas that have already been sampled, and should not be read as the accuracy expected in a new area. Because spatial scores also depend on the block size and buffer (\Cref{sec:blockchoice}), a spatial result is only meaningful when these are reported with it.
 
-\paragraph{The role of neighbours reverses.} Neighbours help under random CV but hurt under spatial CV, whereas geophysics helps under both (\Cref{sec:featuresetsspatial}). A likely reason, not tested here, is a mismatch between training and test. Under random CV, and during training in both schemes, a sample's nearest neighbours are often only metres away and nearly copies of it, so the model learns to rely on them. In a held-out block the nearest training samples are at least \SI{2}{km} away and much less similar, so the same reliance becomes a source of error. Geophysical grids do not have this problem, since they take the same kind of value at training and test locations. If this is the cause, neighbour features should be built with the same distance gap during training as at test time.
+\paragraph{The role of spatial features reverses.} Neighborhood information helps under random CV but hurts under spatial CV, whilst geophysics is beneficial in both (\Cref{sec:featuresetsspatial}). The most likely reason is a mismatch between the training and the test phases: during training, a KNN model has its nearest neighbors often mere meters away, and since they carry pertinent information, it learns to rely on them. During testing, however, the same model has its neighbors at least \SI{2}{km} away, and the features the model learned to rely on now hurt it. Geophysical information is not affected by this, as the values exist at any location. If the stated hypothesis is true, training with the block and buffer size as parameters should be experimented with.
 
-\paragraph{For mapping, geostatistics remains the baseline to beat.} Without the sample's own chemistry, kriging and IDW beat every machine learning model on average. They are designed for this task: they model how similarity decays with distance, while a tree model on coordinates splits the area into rectangles that do not generalise to an unseen block. The graph networks did not beat the hand-built neighbour features either, in line with \textcite{grinsztajn2022}, who find that tree-based models still outperform deep learning on typical tabular data. Machine learning is therefore better used here for filling gaps in analysed samples than for drawing maps, where it should be compared against, or combined with, geostatistics.
-
-\end{changed}
+\paragraph{Geostatistics are better for zonation mapping.} When taking away geochemistry, tree models cannot properly generalize to unseen blocks, being beaten by a small margin when faced against standard statistical tools like kriging and IDW. This result is consistent with \textcite{lv2024geochemical}, who came to a similar conclusion in the region of Guangdong, China. Regarding graph networks, they perform even worse than the tree models, which is in line with \textcite{grinsztajn2022}, that even though didn't experiment directly with GNNs, find that tree models still outperform deep learning on tabular data. Therefore, machine learning is better used in the context of filling missing elements, rather than mapping concentrations.
 
 
 \subsection{Geological perspective}
 \label{ch:geology}
 
 
-This section reads the results element by element. For each element it first states what the data shows, and then gives a possible geological explanation from the literature. The explanations are hypotheses, not results of this project, and are to be checked with the collaborating geologist.
+\paragraph{Elements that move together.} In \Cref{fig:correlation} we can see all whole rock elements and their correlations with each other, ordered both by Goldschmidt family and by clusters of correlation. In the latter ordering, we can observe three major blocks/clusters.
 
-\paragraph{Which elements move together.}
-\Cref{fig:correlation} orders the whole rock elements by hierarchical clustering of their Spearman correlations (right), without using any geological grouping. The elements form a few blocks: the rare earths together with Zr, Hf, Th and Nb; the heavy rare earths; Ba, Sr, K and Rb; and Fe, Mn, Mg, Cr, Ni, Co, Sc, V and Ti, which are anticorrelated with Si. The ore metals (Pb, Sb, As, Ag, Cd, Au, W, Mo) end up together only because none of them has a strong partner, and Cu pairs only with S.
+The largest block contains the rare earths -- a separate analytical subgroup of lithophile elements -- together with h Zr, Hf, Th, Nb, Ba, Sr, K and Rb. Within it, the rare earths have strong correlations with each other, especially when analyzing the heavy rare earths (HREEs) (Tb, Y, Yb, and Lu) separate from the light ones (LREEs) (Eu, Sm, Nd, La, and Ce). This is due to the rare earths being chemically similar to each other, entering the same minerals, and behaving almost as one \cite{white2013}. Elements such as Zr, Hf, Th, and Nb also follow the LREEs quite nicely, and this can be due to not fitting into the crystal structures of common rock-forming minerals, bundling together in late-stage melts \cite{blundy2003partitioning}, and sharing accessory minerals such as zircon \cite{hoskin2003zircon}. 
 
-\textit{Possible explanation.} These blocks largely match the Goldschmidt groups (\Cref{sec:elements}), since elements of the same group tend to be found in the same minerals \parencite{goldschmidt1937,white2013}. The rare earths are chemically very similar to each other and enter the same minerals, so they behave almost as one element \parencite{white2013}. The Fe--Mg block is typical of mafic (iron- and magnesium-rich) rocks, which contain less Si, which would explain the anticorrelation \parencite{white2013}. Elements without a strong partner are typically concentrated in their own ore minerals rather than in the common rock-forming minerals \parencite{robb2005}.
+The second block consists of Zn, Co, Cr, Ni, Fe, Mn, Si (anti-correlated), Mg, Ca, Ti, Sc, V. This set of elements is characteristic of mafic rocks, which are rich in iron and magnesium. These rocks also contain less Si, which explains the depicted anti-correlation \cite{white2013}.
 
-\begin{figure}[htbp]
+Finally, the ore metals (Pb, Sb, As, Ag, Cd, Au, W, Mo) join to form the third block, which has weak correlations when compared to the two previous ones. None of these elements have strong partners (\Cref{sec:difficulty}), however, as they are more commonly found in their own ore minerals rather than rock-forming ones.
+
+
+
+\begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{correlation.png}
 \caption[Element correlation by Goldschmidt group]{Spearman correlation between whole rock elements. Left: ordered by Goldschmidt group (boxes). Right: ordered by hierarchical clustering, which does not use the groups; the side strips show each element's group.}
 \label{fig:correlation}
 \end{figure}
 
+\paragraph{Elements of interest across the report.} 
+The previous analysis is a mere suggestion of which elements can be predicted from the rest. \Cref{tab:elementsummary} is a collection of all the experimental results obtained across the different stages of the report for the elements of interest: with access to its own chemistry (random CV), with chemistry but on an unsampled block (spatial CV), and without any chemistry (zonation). The nugget values obtained in the variograms of \Cref{sec:blockchoice} also contain pertinent information, since a low nugget means the values change smoothly over distance and can therefore be interpolated, whereas a high nugget means that even neighboring samples differ sharply \cite{isaaks1989}. Below follows per-element interpretation of these results, alongside possible geological explanations.
 
-\paragraph{Two properties per element.}
-\Cref{tab:elementsummary} collects, for each element of interest, how well it is predicted at each stage of the report: from its own chemistry on whole rock (Part 1), from its own chemistry in an unsampled block of East whole rock (Part 2), and without any chemistry (zonation). Two properties of the data summarise each element. The first is whether it can be predicted from the rest of the sample (Part 1 and Part 2 columns). The second is whether nearby samples have similar values, measured by the variogram nugget: the share of the variance that remains between samples at very short distance \parencite{isaaks1989}. A low nugget means that values change smoothly with distance and can be interpolated; a high nugget means that neighbouring samples can differ strongly. The rare earths, not elements of interest, are given as a reference: they are the accompanied elements of \Cref{sec:isolation}, with partners up to $\rho = 0.99$, so their baseline is near perfect and neighbours add nothing.
 
-\begin{table}[htbp]
+\begin{changed}
+
+\begin{table}[H]
 \centering
-\caption[Elements of interest across the report]{\Rsq{} per element of interest across the report. Part 1: whole rock, own chemistry, random CV (\Cref{tab:pierpaolo}). Part 2: East whole rock, own chemistry plus geophysics, \SI{10}{km} blocks with \SI{2}{km} buffer (\Cref{tab:pertarget}). Zonation: best method without own chemistry, same blocks. Nugget: share of the variogram sill (\Cref{fig:variogram}); W and Sb fits rest on fewer than 700 values.}
+\caption[Elements of interest on East whole rock]{\Rsq{} per element of interest on East whole rock. Random CV, spatial CV (\SI{10}{km} block + \SI{2}{km} buffer), zonation, and nugget.}
 \label{tab:elementsummary}
 \begin{tabular}{llrrrr}
 \toprule
-Element & Host & Part 1 & Part 2 & Zonation & Nugget \\
+Element & Host & Random CV & Spatial CV & Zonation & Nugget \\
 \midrule
-Sr & rock-forming & \num{0.797} & \num{0.716} & \num{0.688} & \num{0.07} \\
-W  & oxide        & \num{0.772} & \num{0.649} & \num{0.474} & \num{0.00} \\
-Sb & sulphide     & \num{0.548} & \num{0.774} & \num{0.379} & \num{0.18} \\
-Mo & sulphide     & \num{0.601} & \num{0.506} & \num{0.253} & \num{0.35} \\
-Zn & sulphide     & \num{0.736} & \num{0.529} & \num{0.036} & \num{0.46} \\
-Cu & sulphide     & \num{0.650} & \num{0.585} & \num{0.012} & \num{0.61} \\
-Pb & sulphide     & \num{0.679} & \num{0.528} & \num{-0.022} & \num{0.63} \\
-Ba & rock-forming, veins & \num{0.755} & \num{0.181} & \num{0.067} & \num{0.70} \\
+Sr & rock-forming & \num{0.902} & \num{0.716} & \num{0.688} & \num{0.07} \\
+W  & oxide        & \num{0.816} & \num{0.649} & \num{0.474} & \num{0.00} \\
+Sb & sulphide     & \num{0.902} & \num{0.774} & \num{0.379} & \num{0.18} \\
+Mo & sulphide     & \num{0.687} & \num{0.506} & \num{0.253} & \num{0.35} \\
+Zn & sulphide     & \num{0.731} & \num{0.529} & \num{0.036} & \num{0.46} \\
+Cu & sulphide     & \num{0.738} & \num{0.585} & \num{0.012} & \num{0.61} \\
+Pb & sulphide     & \num{0.690} & \num{0.528} & \num{-0.022} & \num{0.63} \\
+Ba & rock-forming, veins & \num{0.633} & \num{0.181} & \num{0.067} & \num{0.70} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{description}
-    \item[Sr: predictable and mappable.] Sr is predictable at every stage, it is the best-mapped element without its own chemistry, and its nugget is near zero.
-    \textit{Possible explanation.} Sr is mainly hosted in common rock-forming minerals, plagioclase feldspar and carbonate \parencite{white2013}. Their amount changes between large rock units rather than between neighbouring samples, so Sr would follow the rock type and vary smoothly in space.
 
-    \item[Cu, Pb and Zn: predictable from chemistry, not mappable.] From the sample's own chemistry they keep an \Rsq{} of about \num{0.5} to \num{0.6} even in an unsampled block, and Cu pairs with S in \Cref{fig:correlation}. Without own chemistry they are no better than the mean, and their nugget is 46--63\,\% of the sill.
-    \textit{Possible explanation.} Cu, Pb and Zn occur mainly in sulphide minerals (chalcopyrite, galena and sphalerite) \parencite{robb2005}. The sulphur and the other metals of these minerals are measured in the same sample, which would explain why own chemistry still predicts them. Sulphide mineralisation is often concentrated in narrow veins and small bodies \parencite{robb2005}, so two nearby samples can differ strongly, which matches the high nugget and leaves nothing to interpolate over \SI{10}{km}.
+    \item[\[Sr\]: Predictable and mappable] Sr is predictable at every stage, even when faced with the hard challenge of zonation mapping, and also has a near-zero nugget. 
+    
 
-    \item[Mo: in between.] Mo is among the hardest elements to predict from own chemistry, but it has a lower nugget than Cu, Pb and Zn and a long variogram range, and it is partly mappable (\num{0.25}).
-    \textit{Possible explanation.} Mo occurs mainly as molybdenite, a sulphide without a common chemical partner in the sample, which would make it hard to predict from the rest of the chemistry. Molybdenite is often spread over large volumes of rock in porphyry-type systems \parencite{robb2005}, which could explain why Mo varies more smoothly in space than Cu, Pb and Zn.
+    \item[Sr: predictable and mappable.] Sr is predictable at every stage, the best-mapped element without own chemistry, and has a near-zero nugget.
+    \textit{Possible explanation.} Sr is hosted mainly in plagioclase feldspar and carbonate \parencite{white2013}, whose amounts change between large rock units rather than between neighbouring samples, so Sr would follow rock type and vary smoothly.
 
-    \item[W and Sb: long-range patterns in this area.] Both hold best under spatial CV and are mappable without own chemistry. Their variograms have low nuggets and long ranges (\SI{35}{km} for W, at the \SI{50}{km} bound for Sb). Sb is the hardest element of interest on whole rock, but the easiest on East whole rock. Both rest on fewer than 700 values.
-    \textit{Possible explanation.} W is mainly hosted by scheelite and wolframite, and Sb by stibnite \parencite{robb2005}. W deposits are commonly associated with granite intrusions \parencite{robb2005}, which can affect large areas. The long ranges suggest that in this area both elements follow a regional pattern, such as a broad mineralised zone, rather than isolated veins. For Sb, the difference between the two datasets may come from the East samples having been collected for exploration (\Cref{sec:transfer}). With fewer than 700 values, these readings are uncertain.
+    \item[Cu, Pb and Zn: predictable from chemistry, not mappable.] Own chemistry keeps \Rsq{} around \num{0.5}--\num{0.6} in an unsampled block, despite no single strong partner other than S for Cu; the prediction combines several weak ones. Without own chemistry they are no better than the mean, and their nugget is 46--63\,\% of the sill.
+    \textit{Possible explanation.} These metals occur mainly in sulphides (chalcopyrite, galena, sphalerite), whose sulphur and companion metals are measured in the same sample \parencite{robb2005}. Sulphides are often concentrated in narrow veins and small bodies \parencite{robb2005}, so nearby samples can differ strongly, matching the high nugget.
 
-    \item[Ba: predictable, not mappable.] Ba sits with Sr in the correlation matrix and is easy to predict from own chemistry under random CV, yet it has the largest spatial gap of any element, the highest nugget, and it cannot be mapped. The ratio Ba/Sr, however, is mappable (\num{0.49}).
-    \textit{Possible explanation.} Ba has two common hosts: K-feldspar, a rock-forming mineral, in which Ba would follow the rock like Sr \parencite{white2013}, and barite, a barium sulphate that often forms in veins \parencite{hanor2000}. The first would explain the correlation with Sr, and the second the high nugget.
+    \item[Mo: in between.] Mo is the second hardest element to predict from own chemistry, but it has a lower nugget and longer range than Cu, Pb and Zn, and is partly mappable (\num{0.25}).
+    \textit{Possible explanation.} Mo occurs mainly as molybdenite, which has no common chemical partner in the sample. Molybdenite is often spread over large rock volumes in porphyry-type systems \parencite{robb2005}, which could explain its smoother spatial variation.
+
+    \item[W and Sb: long-range patterns.] Both stay well predicted under spatial CV, with Sb the best of all elements of interest, are mappable without own chemistry, and have low nuggets and long ranges (\SI{35}{km} for W, at the \SI{50}{km} bound for Sb). Sb is the hardest element on whole rock but the easiest on East whole rock.
+    \textit{Possible explanation.} W is hosted by scheelite and wolframite, commonly associated with granite intrusions that can affect large areas, and Sb by stibnite \parencite{robb2005}. The long ranges suggest a regional pattern, such as a broad mineralised zone, rather than isolated veins. The Sb difference between datasets may reflect the exploration-driven sampling in the East (\Cref{sec:transfer}). Both rest on fewer than 700 values, so these readings are uncertain.
+
+    \item[Ba: the least predictable.] Ba sits with Sr, K and Rb in the correlation matrix and is easy to predict on whole rock (\Cref{tab:pierpaolo}), but on East whole rock it is the hardest element of interest even under random CV. It also has the largest spatial gap, the highest nugget, and cannot be mapped. The ratio Ba/Sr, however, is mappable (\num{0.49}).
+    \textit{Possible explanation.} Ba has two common hosts: K-feldspar, in which it would follow the rock like Sr \parencite{white2013}, and barite, a barium sulphate often formed in veins \parencite{hanor2000}. The first would explain the correlation with Sr, the second the high nugget. The exploration-driven sampling in the East (\Cref{sec:transfer}) may have collected more barite, which would make Ba harder to predict there than on whole rock.
 \end{description}
-
 \emph{The explanations above are hypotheses from the data and the literature, and are to be checked with the collaborating geologist.}
 \end{changed}
 

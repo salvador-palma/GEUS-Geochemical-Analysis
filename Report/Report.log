@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.7.13)  7 DEC 2026 17:05
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.7.13)  8 DEC 2026 17:17
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1033,11 +1033,11 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.2}) has
                                                   \__shipout_drop_firstpage_...
 l.367 
        <./figures/random_vs_spatial_splits.png>]
-<figures/ksweep.png, id=203, 570.933pt x 414.46844pt>
+<figures/ksweep.png, id=203, 570.933pt x 428.19975pt>
 File: figures/ksweep.png Graphic file (type png)
 <use figures/ksweep.png>
 Package pdftex.def Info: figures/ksweep.png  used on input line 400.
-(pdftex.def)             Requested size: 418.82375pt x 304.05829pt.
+(pdftex.def)             Requested size: 418.82375pt x 314.13173pt.
  [9
 pdfTeX warning (ext4): destination with the same identifier (name{table.4}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
@@ -1058,13 +1058,13 @@ Package pdftex.def Info: figures/featuresets.png  used on input line 413.
 pdfTeX warning (ext4): destination with the same identifier (name{figure.3}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.421 
-      
+l.419 \paragraph
+                {Spatial information is weak.}
 pdfTeX warning (ext4): destination with the same identifier (name{figure.4}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.421 
-       <./figures/ksweep.png> <./figures/featuresets.png>]
+l.419 \paragraph
+                {Spatial information is weak.} <./figures/ksweep.png> <./figures/featuresets.png>]
 <figures/difficulty.png, id=221, 570.933pt x 428.19975pt>
 File: figures/difficulty.png Graphic file (type png)
 <use figures/difficulty.png>
@@ -1076,21 +1076,18 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.5}) has
                                                   \__shipout_drop_firstpage_...
 l.448 
        <./figures/difficulty.png>]
-
-LaTeX Warning: Reference `ch:geology' on page 1 undefined on input line 492.
-
-<figures/isolation.png, id=236, 498.663pt x 428.19975pt>
+<figures/isolation.png, id=237, 498.663pt x 428.19975pt>
 File: figures/isolation.png Graphic file (type png)
 <use figures/isolation.png>
 Package pdftex.def Info: figures/isolation.png  used on input line 496.
 (pdftex.def)             Requested size: 418.82375pt x 359.6396pt.
-[12
+ [12
 pdfTeX warning (ext4): destination with the same identifier (name{table.6}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.505 
       ]
-<figures/gnn.png, id=247, 570.933pt x 425.30894pt>
+<figures/gnn.png, id=248, 570.933pt x 425.30894pt>
 File: figures/gnn.png Graphic file (type png)
 <use figures/gnn.png>
 Package pdftex.def Info: figures/gnn.png  used on input line 515.
@@ -1111,7 +1108,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{table.7}) has 
                                                   \__shipout_drop_firstpage_...
 l.561 
        <./figures/gnn.png>]
-<figures/ssweep.png, id=273, 570.933pt x 422.7795pt>
+<figures/ssweep.png, id=274, 570.933pt x 422.7795pt>
 File: figures/ssweep.png Graphic file (type png)
 <use figures/ssweep.png>
 Package pdftex.def Info: figures/ssweep.png  used on input line 595.
@@ -1122,7 +1119,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{table.8}) has 
                                                   \__shipout_drop_firstpage_...
 l.599 
       ]
-<figures/variogram.png, id=280, 1287.1287pt x 711.8595pt>
+<figures/variogram.png, id=281, 1287.1287pt x 711.8595pt>
 File: figures/variogram.png Graphic file (type png)
 <use figures/variogram.png>
 Package pdftex.def Info: figures/variogram.png  used on input line 610.
@@ -1133,7 +1130,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.8}) has
                                                   \__shipout_drop_firstpage_...
 l.614 
        <./figures/ssweep.png>]
-<figures/bsweep.png, id=287, 570.933pt x 425.30894pt>
+<figures/bsweep.png, id=288, 570.933pt x 425.30894pt>
 File: figures/bsweep.png Graphic file (type png)
 <use figures/bsweep.png>
 Package pdftex.def Info: figures/bsweep.png  used on input line 622.
@@ -1147,7 +1144,7 @@ l.626
 
 LaTeX Warning: Reference `app:perf_vs_dist' on page 1 undefined on input line 631.
 
-<figures/distance.png, id=295, 1004.553pt x 428.19975pt>
+<figures/distance.png, id=296, 1004.553pt x 428.19975pt>
 File: figures/distance.png Graphic file (type png)
 <use figures/distance.png>
 Package pdftex.def Info: figures/distance.png  used on input line 636.
@@ -1166,7 +1163,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.11}) ha
                                                   \__shipout_drop_firstpage_...
 l.645 
        <./figures/bsweep.png> <./figures/distance.png>]
-<figures/featuresets_spatial.png, id=307, 1438.173pt x 428.19975pt>
+<figures/featuresets_spatial.png, id=308, 1438.173pt x 428.19975pt>
 File: figures/featuresets_spatial.png Graphic file (type png)
 <use figures/featuresets_spatial.png>
 Package pdftex.def Info: figures/featuresets_spatial.png  used on input line 649.
@@ -1177,7 +1174,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.12}) ha
                                                   \__shipout_drop_firstpage_...
 l.689 
        <./figures/featuresets_spatial.png>]
-<figures/pertarget.png, id=318, 1004.553pt x 425.30894pt>
+<figures/pertarget.png, id=319, 1004.553pt x 425.30894pt>
 File: figures/pertarget.png Graphic file (type png)
 <use figures/pertarget.png>
 Package pdftex.def Info: figures/pertarget.png  used on input line 693.
@@ -1186,7 +1183,7 @@ Package pdftex.def Info: figures/pertarget.png  used on input line 693.
 
 LaTeX Warning: Reference `app:accuracymaps' on page 1 undefined on input line 701.
 
-<figures/blockmae.png, id=320, 2018.742pt x 2554.14224pt>
+<figures/blockmae.png, id=321, 2018.742pt x 2554.14224pt>
 File: figures/blockmae.png Graphic file (type png)
 <use figures/blockmae.png>
 Package pdftex.def Info: figures/blockmae.png  used on input line 707.
@@ -1210,7 +1207,7 @@ l.716
 
 LaTeX Warning: Reference `app:zonation' on page 1 undefined on input line 751.
 
-<figures/zonation_cv.png, id=337, 859.65166pt x 280.76895pt>
+<figures/zonation_cv.png, id=338, 859.65166pt x 280.76895pt>
 File: figures/zonation_cv.png Graphic file (type png)
 <use figures/zonation_cv.png>
 Package pdftex.def Info: figures/zonation_cv.png  used on input line 755.
@@ -1221,12 +1218,12 @@ pdfTeX warning (ext4): destination with the same identifier (name{table.10}) has
                                                   \__shipout_drop_firstpage_...
 l.759 
       ]
-<figures/zonation_cv_spearman.png, id=346, 860.013pt x 280.76895pt>
+<figures/zonation_cv_spearman.png, id=347, 860.013pt x 280.76895pt>
 File: figures/zonation_cv_spearman.png Graphic file (type png)
 <use figures/zonation_cv_spearman.png>
 Package pdftex.def Info: figures/zonation_cv_spearman.png  used on input line 762.
 (pdftex.def)             Requested size: 455.24411pt x 148.6226pt.
-<figures/zonation_best.png, id=347, 1108.26045pt x 895.78665pt>
+<figures/zonation_best.png, id=348, 1108.26045pt x 895.78665pt>
 File: figures/zonation_best.png Graphic file (type png)
 <use figures/zonation_best.png>
 Package pdftex.def Info: figures/zonation_best.png  used on input line 769.
@@ -1241,62 +1238,73 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.16}) ha
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.773 
-       <./figures/zonation_cv.png> <./figures/zonation_cv_spearman.png>]
-
-LaTeX Warning: Reference `sec:blocksize' on page 1 undefined on input line 786.
-
-[24
+       <./figures/zonation_cv.png> <./figures/zonation_cv_spearman.png>] [24
 pdfTeX warning (ext4): destination with the same identifier (name{figure.17}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.787 
        <./figures/zonation_best.png>]
 
-LaTeX Warning: Citation 'grinsztajn2022' on page 25 undefined on input line 790.
+LaTeX Warning: Citation 'lv2024geochemical' on page 25 undefined on input line 788.
 
 
-LaTeX Warning: Citation 'white2013' on page 25 undefined on input line 803.
+LaTeX Warning: Citation 'grinsztajn2022' on page 25 undefined on input line 788.
 
 
-LaTeX Warning: Citation 'white2013' on page 25 undefined on input line 803.
+LaTeX Warning: Citation 'white2013' on page 25 undefined on input line 797.
 
 
-LaTeX Warning: Citation 'white2013' on page 25 undefined on input line 803.
+LaTeX Warning: Citation 'blundy2003partitioning' on page 25 undefined on input line 797.
+
+
+LaTeX Warning: Citation 'hoskin2003zircon' on page 25 undefined on input line 797.
+
+
+LaTeX Warning: Citation 'white2013' on page 25 undefined on input line 799.
 
 <figures/correlation.png, id=371, 1209.7998pt x 612.48825pt>
 File: figures/correlation.png Graphic file (type png)
 <use figures/correlation.png>
 Package pdftex.def Info: figures/correlation.png  used on input line 807.
 (pdftex.def)             Requested size: 455.24411pt x 230.47691pt.
-
-LaTeX Warning: Citation 'isaaks1989' on page 25 undefined on input line 814.
-
 [25]
 
-LaTeX Warning: Citation 'white2013' on page 26 undefined on input line 838.
+LaTeX Warning: Citation 'isaaks1989' on page 26 undefined on input line 813.
+
+
+c:/Users/salva/Documents/UCPH/POS - Project Outside Scope/Project/Report/Report.tex:840: LaTeX Error: Bad math environment delimiter.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.840     \item[\[Sr\]: Predictable and mappable]
+                                                  Sr is predictable at every...
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
+
+
+LaTeX Warning: Citation 'white2013' on page 26 undefined on input line 844.
 
 [26
 pdfTeX warning (ext4): destination with the same identifier (name{figure.18}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.842 
+l.845 
       
 pdfTeX warning (ext4): destination with the same identifier (name{table.11}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.842 
+l.845 
        <./figures/correlation.png>]
 
-LaTeX Warning: Citation 'white2013' on page 27 undefined on input line 850.
+LaTeX Warning: Citation 'white2013' on page 27 undefined on input line 856.
 
 
-LaTeX Warning: Citation 'hanor2000' on page 27 undefined on input line 850.
+LaTeX Warning: Citation 'hanor2000' on page 27 undefined on input line 856.
 
-[27]
-
-LaTeX Warning: Reference `ch:geology' on page 1 undefined on input line 869.
-
-[28] (appendix.tex
+[27] [28] (appendix.tex
 Overfull \hbox (58.13824pt too wide) in paragraph at lines 55--71
  [][] 
  []
@@ -1305,65 +1313,64 @@ Overfull \hbox (58.13824pt too wide) in paragraph at lines 55--71
 pdfTeX warning (ext4): destination with the same identifier (name{table.12}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.101 \section
-              {Information gain by baseline}
+l.74 
+     ] [30
 pdfTeX warning (ext4): destination with the same identifier (name{table.13}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.101 \section
-              {Information gain by baseline}] [30
+l.191 
+      
 pdfTeX warning (ext4): destination with the same identifier (name{table.14}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.213 
+l.191 
       
 pdfTeX warning (ext4): destination with the same identifier (name{table.15}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.213 
-      
+l.191 
+      ] [31
 pdfTeX warning (ext4): destination with the same identifier (name{table.16}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.213 
-      ] [31
+l.257 
+      
 pdfTeX warning (ext4): destination with the same identifier (name{table.17}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.334 ...solute Spearman correlation with easting}
-                                                  
+l.257 
+      
 pdfTeX warning (ext4): destination with the same identifier (name{table.18}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.334 ...solute Spearman correlation with easting}
-                                                  
+l.257 
+      ] [32
 pdfTeX warning (ext4): destination with the same identifier (name{table.19}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.334 ...solute Spearman correlation with easting}
-                                                  ]
+l.434 
+      
+pdfTeX warning (ext4): destination with the same identifier (name{table.20}) has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.434 
+      ]
 <figures/zonation_hgb.png, id=450, 1108.98315pt x 895.78665pt>
 File: figures/zonation_hgb.png Graphic file (type png)
 <use figures/zonation_hgb.png>
 Package pdftex.def Info: figures/zonation_hgb.png  used on input line 490.
 (pdftex.def)             Requested size: 455.24411pt x 367.72597pt.
- [32
-pdfTeX warning (ext4): destination with the same identifier (name{table.20}) has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.494 
-      
-pdfTeX warning (ext4): destination with the same identifier (name{table.21}) has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.494 
-      ]
-<figures/zonation_kriging.png, id=457, 1108.26045pt x 895.78665pt>
+<figures/zonation_kriging.png, id=451, 1108.26045pt x 895.78665pt>
 File: figures/zonation_kriging.png Graphic file (type png)
 <use figures/zonation_kriging.png>
 Package pdftex.def Info: figures/zonation_kriging.png  used on input line 497.
 (pdftex.def)             Requested size: 455.24411pt x 367.95833pt.
  [33
+pdfTeX warning (ext4): destination with the same identifier (name{table.21}) has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.502 
+      
 pdfTeX warning (ext4): destination with the same identifier (name{figure.19}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
@@ -1377,12 +1384,12 @@ l.538
 pdfTeX warning (ext4): destination with the same identifier (name{table.22}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.893 \end{document}
+l.898 \end{document}
                     
 pdfTeX warning (ext4): destination with the same identifier (name{table.23}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.893 \end{document}
+l.898 \end{document}
                     ] (Report.aux)
  ***********
 LaTeX2e <2025-11-01>
@@ -1391,9 +1398,6 @@ L3 programming layer <2025-12-24>
 
 
 LaTeX Warning: There were undefined references.
-
-
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
 
 
 Package biblatex Warning: Please (re)run Biber on the file:
@@ -1405,17 +1409,17 @@ Package logreq Info: Writing requests to 'Report.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 31984 strings out of 467871
- 653994 string characters out of 5418376
- 1641219 words of memory out of 5000000
- 60186 multiletter control sequences out of 15000+600000
- 646799 words of font info for 196 fonts, out of 8000000 for 9000
+ 31989 strings out of 467871
+ 654089 string characters out of 5418376
+ 1644463 words of memory out of 5000000
+ 60188 multiletter control sequences out of 15000+600000
+ 646913 words of font info for 198 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 108i,11n,107p,11284b,2151s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 108i,11n,107p,11284b,2156s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\salva\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm1095.pk><C:/Users/salva/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx10.pfb><C:/Users/salva/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx12.pfb><C:/Users/salva/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmcsc10.pfb><C:/Users/salva/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/salva/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/salva/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/salva/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr7.pfb><C:/Users/salva/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/salva/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmssbx10.pfb><C:/Users/salva/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/salva/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Users/salva/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmti10.pfb><C:/Users/salva/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmtt10.pfb>
-Output written on Report.pdf (35 pages, 9134151 bytes).
+Output written on Report.pdf (35 pages, 9139329 bytes).
 PDF statistics:
- 701 PDF objects out of 1000 (max. 8388607)
- 158 named destinations out of 1000 (max. 500000)
+ 696 PDF objects out of 1000 (max. 8388607)
+ 157 named destinations out of 1000 (max. 500000)
  46021 words of extra memory for PDF output out of 51595 (max. 10000000)
 
