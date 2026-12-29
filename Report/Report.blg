@@ -1,15 +1,15 @@
 [0] Config.pm:328> INFO - This is Biber 2.21
 [0] Config.pm:331> INFO - Logfile is 'Report.blg'
-[101] biber-MSWIN64:342> INFO - === 
-[140] Biber.pm:421> INFO - Reading 'Report.bcf'
-[236] Biber.pm:1002> INFO - Found 29 citekeys in bib section 0
-[248] Biber.pm:4487> INFO - Processing section 0
-[259] Biber.pm:4678> INFO - Looking for bibtex file 'references.bib' for section 0
-[315] bibtex.pm:1713> INFO - LaTeX decoding ...
-[367] bibtex.pm:1519> INFO - Found BibTeX data source 'references.bib'
-[544] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
-[544] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[544] Biber.pm:4307> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'en-US'
-[544] Biber.pm:4313> INFO - No sort tailoring available for locale 'en-US'
-[566] bbl.pm:676> INFO - Writing 'Report.bbl' with encoding 'UTF-8'
-[582] bbl.pm:779> INFO - Output to Report.bbl
+[109] biber-MSWIN64:342> INFO - === 
+[145] Biber.pm:421> INFO - Reading 'Report.bcf'
+[241] Biber.pm:1002> INFO - Found 29 citekeys in bib section 0
+[255] Biber.pm:4487> INFO - Processing section 0
+[266] Biber.pm:4678> INFO - Looking for bibtex file 'references.bib' for section 0
+[322] bibtex.pm:1713> INFO - LaTeX decoding ...
+[364] bibtex.pm:1519> INFO - Found BibTeX data source 'references.bib'
+[550] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[551] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[551] Biber.pm:4307> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'en-US'
+[551] Biber.pm:4313> INFO - No sort tailoring available for locale 'en-US'
+[571] bbl.pm:676> INFO - Writing 'Report.bbl' with encoding 'UTF-8'
+[589] bbl.pm:779> INFO - Output to Report.bbl

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.7.13)  29 DEC 2026 14:31
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.7.13)  29 DEC 2026 17:39
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1169,55 +1169,55 @@ l.720
 <figures/zonation_cv.png, id=361, 853.5087pt x 258.0039pt>
 File: figures/zonation_cv.png Graphic file (type png)
 <use figures/zonation_cv.png>
-Package pdftex.def Info: figures/zonation_cv.png  used on input line 763.
+Package pdftex.def Info: figures/zonation_cv.png  used on input line 765.
 (pdftex.def)             Requested size: 455.24411pt x 137.61145pt.
  [22
 pdfTeX warning (ext4): destination with the same identifier (name{table.10}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.767 
+l.769 
       ]
 <figures/zonation_cv_spearman.png, id=370, 860.013pt x 258.0039pt>
 File: figures/zonation_cv_spearman.png Graphic file (type png)
 <use figures/zonation_cv_spearman.png>
-Package pdftex.def Info: figures/zonation_cv_spearman.png  used on input line 770.
+Package pdftex.def Info: figures/zonation_cv_spearman.png  used on input line 772.
 (pdftex.def)             Requested size: 455.24411pt x 136.57213pt.
 <figures/zonation_best.png, id=371, 1113.6807pt x 895.78665pt>
 File: figures/zonation_best.png Graphic file (type png)
 <use figures/zonation_best.png>
-Package pdftex.def Info: figures/zonation_best.png  used on input line 777.
+Package pdftex.def Info: figures/zonation_best.png  used on input line 779.
 (pdftex.def)             Requested size: 455.24411pt x 366.18141pt.
  [23
 pdfTeX warning (ext4): destination with the same identifier (name{figure.15}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.781 
+l.783 
       
 pdfTeX warning (ext4): destination with the same identifier (name{figure.16}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.781 
+l.783 
        <./figures/zonation_cv.png> <./figures/zonation_cv_spearman.png>] [24
 pdfTeX warning (ext4): destination with the same identifier (name{figure.17}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.795 
+l.797 
        <./figures/zonation_best.png>]
 <figures/correlation.png, id=401, 1209.7998pt x 612.48825pt>
 File: figures/correlation.png Graphic file (type png)
 <use figures/correlation.png>
-Package pdftex.def Info: figures/correlation.png  used on input line 815.
+Package pdftex.def Info: figures/correlation.png  used on input line 817.
 (pdftex.def)             Requested size: 455.24411pt x 230.47691pt.
  [25] [26
 pdfTeX warning (ext4): destination with the same identifier (name{figure.18}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.850 
+l.852 
       
 pdfTeX warning (ext4): destination with the same identifier (name{table.11}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.850 
+l.852 
        <./figures/correlation.png>] [27] [28] [29] (appendix.tex [30
 pdfTeX warning (ext4): destination with the same identifier (name{table.12}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
@@ -1467,12 +1467,12 @@ l.725
 pdfTeX warning (ext4): destination with the same identifier (name{table.30}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.914 \end{document}
+l.916 \end{document}
                     
 pdfTeX warning (ext4): destination with the same identifier (name{table.31}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.914 \end{document}
+l.916 \end{document}
                     ] (Report.aux)
  ***********
 LaTeX2e <2025-11-01>
@@ -1491,7 +1491,7 @@ Here is how much of TeX's memory you used:
  1141 hyphenation exceptions out of 8191
  108i,11n,107p,11284b,2152s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\salva\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm1095.pk><C:/Users/salva/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx10.pfb><C:/Users/salva/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx12.pfb><C:/Users/salva/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx9.pfb><C:/Users/salva/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmcsc10.pfb><C:/Users/salva/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/salva/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Users/salva/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/salva/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/salva/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr6.pfb><C:/Users/salva/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr7.pfb><C:/Users/salva/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/salva/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr9.pfb><C:/Users/salva/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmssbx10.pfb><C:/Users/salva/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/salva/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Users/salva/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmti10.pfb><C:/Users/salva/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmtt10.pfb>
-Output written on Report.pdf (44 pages, 9141797 bytes).
+Output written on Report.pdf (44 pages, 9116612 bytes).
 PDF statistics:
  848 PDF objects out of 1000 (max. 8388607)
  196 named destinations out of 1000 (max. 500000)

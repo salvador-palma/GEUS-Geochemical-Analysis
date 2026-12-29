@@ -313,9 +313,9 @@ Each edge carries $\log(1+d)$, with $d$ in kilometers.
 The node features are the sample's own elements. 
 Since the network cannot consume NaN values, each element has two channels: A value channel where it is zero whenever the original value is NaN; And a presence/absence channel to serve as a flag.
 
-Two different architectures are compared: A GraphSAGE \parencite{hamilton2017}, which is distance-blind by construction, and a graph attention network (GAT)  \parencite{velickovic2018}, that computes attention weights per edge from the distance, which is something the previous KNN variants were missing. Other than this structural distinction, both use two message-passing layers of width 64, a skip connection from the node's features to a two-layer head, dropout \num{0.1}, and the Adam optimizer at learning rate $10^{-2}$ with $10^{-4}$ weight decay.
+Two different architectures are compared: A GraphSAGE \parencite{hamilton2017}, which is distance-blind by construction, and a graph attention network (GAT)  \parencite{velickovic2018}, that computes attention weights per edge from the distance, which is something the previous KNN variants were missing. Other than this structural distinction, both use one message-passing layer of width 64, a skip connection from the node's features to a two-layer head, dropout \num{0.1}, and the Adam optimizer at learning rate $10^{-2}$ with $10^{-4}$ weight decay.
 
-Hyperparameters are defined as $\texttt{max\_epochs} = 2000$ and early stopping with $\texttt{patience}=150$ on 10\,\% of training samples. Just like in the tree-based models, no further hyperparameter optimization was done.
+Hyperparameters are defined as $\texttt{max\_epochs} = 1000$ and early stopping with $\texttt{patience}=60$ on 10\,\% of training samples. Just like in the tree-based models, no further hyperparameter optimization was done.
 
 \subsection{Spatial block cross-validation}
 \label{sec:spatialcv}
@@ -336,7 +336,7 @@ Therefore, a test sample never shares a block with a training one. However, sinc
 \subsection{Zonation mapping}
 \label{sec:zonationmethod}
 
-A zonation map predicts a target where no chemistry is available for inference. Only location, geophysical maps, and nearby samples (if any) can be used for this problem. On the same pipeline, eight methods are compared for zonation mapping: inverse distance weighting (IDW) and kriging \parencite{matheron1963} as geostatistical baselines, the two GNNs of \Cref{sec:gnnmethod}, and four HGB models with different feature sets (position, position + geophysics, and position + geophysics + neighbors, position + geophysics + IDW information). The maps are drawn over a 1\,km grid only within 5\,km of an existing sample. As zonation maps are mainly useful for deciding where to sample next rather than for exact values, only maps that obtain a Spearman $\rho \geq 0.5$ will be considered to be mappable, and the accompanying \Rsq{} will be used to judge whether the exact values can also be trusted. The value for the $\rho$ cutoff is merely a practical choice, not a strict boundary this report imposes.
+A zonation map predicts a target where no chemistry is available for inference. Only location, geophysical maps, and nearby samples (if any) can be used for this problem. On the same pipeline, eight methods are compared for zonation mapping: inverse distance weighting (IDW) and kriging \parencite{matheron1963} as geostatistical baselines, the two GNNs of \Cref{sec:gnnmethod}, and four HGB models with different feature sets (position, position + geophysics, and position + geophysics + neighbors $k=20$, position + geophysics + IDW information $k=20$). The maps are drawn over a 1\,km grid only within 5\,km of an existing sample. As zonation maps are mainly useful for deciding where to sample next rather than for exact values, only maps that obtain a Spearman $\rho \geq 0.5$ will be considered to be mappable, and the accompanying \Rsq{} will be used to judge whether the exact values can also be trusted. The value for the $\rho$ cutoff is merely a practical choice, not a strict boundary this report imposes.
 
 
 
@@ -716,9 +716,10 @@ Apart from some blocks like these, the results don't show any patterns, as which
 \subsection{Zonation maps}
 \label{sec:zonation}
 
-Up until now, regardless of whatever spatial features were added as extra input, every model was trained on chemistry as well. As briefly seen in \Cref{sec:featuresets}, removing this important feature set dropped the mean \Rsq{} by up to $-0.49$. In the East whole rock dataset, this drop is between $-0.14$ and $-0.17$ for random CV, and between $-0.60$ and $-0.68$ for spatial (\Cref{tab:zonation}). To build zonation maps, these are the exact conditions we have to simulate. Under random CV, the best methods are Kriging and HGB + geophysics that reach around $\rho \approx0.7$, with all other values $\geq 0.62$. In spatial CV, however, the best method is IDW with $\rho = 0.413$, followed by HGB on plain coordinates with $\rho = 0.396$. Overall, the rankings for HGB stay between $\rho=0.323 \text{ and } 0.396$, and don't differ much when compared with the standard geostatistical tools. 
+Up until now, regardless of whatever spatial features were added as extra input, every model was trained on chemistry as well. As briefly seen in \Cref{sec:featuresets}, removing this important feature set dropped the mean \Rsq{} by up to $-0.49$. In the East whole rock dataset, this drop is between $-0.14$ and $-0.17$ for random CV, and between $-0.60$ and $-0.68$ for spatial (\Cref{tab:zonation}). To build zonation maps, these are the exact conditions we have to simulate. Under random CV, the best methods are Kriging and HGB + geophysics that reach around $\rho \approx0.7$, with all other values $\geq 0.62$. In spatial CV, however, the best method is IDW with $\rho = 0.413$, followed by HGB on plain coordinates with $\rho = 0.396$. Overall, the rankings for HGB stay b2etween $\rho=0.285 \text{ and } 0.396$, and don't differ much when compared with the standard geostatistical tools. 
 
-Some extra results can also be observed: No major differences are seen between the two types of neighborhood encoding, KNN C and IDW estimate (where the model is fed with the exact same information that IDW has). Inclusively, standard IDW performs better than an ML model with the same information, meaning the model cannot interpolate as well as the original tool. Additionally, GNNs are the lowest-scoring methods on most occasions and all models have negative mean \Rsq{} on spatial CV.
+Some extra results can also be observed: No major differences are seen between the two types of neighborhood encoding, KNN C and IDW estimate (where the model is fed with the exact same information that IDW has). Inclusively, standard IDW performs better than an ML model with the same information, meaning the model cannot interpolate as well as the original tool. 
+Additionally, GNNs have the lowest mean \Rsq{} on spatial CV, where all methods score below zero, although GAT ranks samples slightly better than the two HGB models with neighbor information.
 
 
 
@@ -738,30 +739,31 @@ Some extra results can also be observed: No major differences are seen between t
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}
 Method & Random & Spatial & Random & Spatial \\
 \midrule
-IDW & \num{0.264} & \num{-0.127} & \num{0.623} & \num{0.413} \\
+IDW & \num{0.419} & \num{-0.074} & \num{0.638} & \num{0.413} \\
 Kriging & \num{0.538} & \num{-0.022} & \num{0.705} & \num{0.368} \\
 HGB coordinates & \num{0.528} & \num{-0.164} & \num{0.696} & \num{0.396} \\
 \quad + geophysics & \num{0.536} & \num{-0.174} & \num{0.703} & \num{0.368} \\
-\quad + IDW estimate & \num{0.508} & \num{-0.245} & \num{0.685} & \num{0.323} \\
-\quad + KNN C & \num{0.511} & \num{-0.200} & \num{0.691} & \num{0.328} \\
-GNN GAT & \num{0.470} & \num{-0.454} & \num{0.663} & \num{0.299} \\
-GNN SAGE & \num{0.474} & \num{-1.449} & \num{0.668} & \num{0.277} \\
+\quad + IDW estimate & \num{0.504} & \num{-0.239} & \num{0.683} & \num{0.285} \\
+\quad + KNN C & \num{0.516} & \num{-0.232} & \num{0.689} & \num{0.316} \\
+GNN GAT & \num{0.496} & \num{-0.259} & \num{0.672} & \num{0.339} \\
+GNN SAGE & \num{0.481} & \num{-0.498} & \num{0.669} & \num{0.294} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 
 
-The per-target results (\Cref{fig:zonationcv,fig:zonationcvspearman,app:zonation}), show that the geostatistical tools are the best method in terms of ranking for 9 of the 15 targets, followed by the HGB models at 4, and GNNs at 2.
 
-Following the criterion in \Cref{sec:zonationmethod}, we can reliably map five targets: Sr ($\rho = 0.787$, \Rsq{} \num{0.240}), W ($\rho = 0.726$, \Rsq{} \num{0.296}), Sb ($\rho = 0.575$, \Rsq{} \num{0.297}), W/Pb ($\rho = 0.621$, \Rsq{} \num{0.021}), and Mo/Pb ($\rho = 0.551$, \Rsq{} \num{-0.026}). The first three listed also reach a positive \Rsq{}, meaning their values are partly informative, whereas the remaining two are close to zero, so only the ranking should be considered.
+The per-target results (\Cref{fig:zonationcv,fig:zonationcvspearman,app:zonation}), show that the geostatistical tools are the best method in terms of ranking for 8 of the 15 targets, followed by the HGB models at 5, and GNNs at 2.
 
-Among these, only Sr has its score predicted by an HGB model, and the other ten targets stay below the $\rho \geq 0.5$ cutoff, meaning the maps cannot be trusted to predict new mineral occurrences, including Mo and Ba/Sr, despite the positive \Rsq{} scores. For visualization, \Cref{fig:zonationbest} depicts the zonation map of the best-scoring model for each target in terms of $\rho$.
+Following the criterion in \Cref{sec:zonationmethod}, we can reliably map five targets: Sr ($\rho = 0.787$, \Rsq{} \num{0.240}), W ($\rho = 0.726$, \Rsq{} \num{0.296}), Sb ($\rho = 0.575$, \Rsq{} \num{0.297}), W/Pb ($\rho = 0.605$, \Rsq{} \num{0.094}), and Mo/Pb ($\rho = 0.562$, \Rsq{} \num{-0.088}). The first three listed also reach a positive \Rsq{}, meaning their values are partly informative, whereas the remaining two are close to zero, so only the ranking should be considered.
+
+Among these, only Sr has its best score predicted by an HGB model, and Mo/Pb by a GNN, and the other ten targets stay below the $\rho \geq 0.5$ cutoff, meaning the maps cannot be trusted to predict new mineral occurrences, including Mo and Ba/Sr, despite the positive \Rsq{} scores. For visualization, \Cref{fig:zonationbest} depicts the zonation map of the best-scoring model for each target in terms of $\rho$.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{zonation_cv.png}
-\caption[Zonation methods per target, \Rsq{}]{\Rsq{} per target of interest comparing HGB models, GNNs, and geostatistics. Note that scores below -1 are clipped (W for GNN SAGE, Ba for GNN GAT, and W/Pb for both GNNs)}
+\caption[Zonation methods per target, \Rsq{}]{\Rsq{} per target of interest comparing HGB models, GNNs, and geostatistics.}
 \label{fig:zonationcv}
 \end{figure}
 
@@ -793,7 +795,7 @@ Among these, only Sr has its score predicted by an HGB model, and the other ten 
 
 \paragraph{The role of spatial features reverses.} Neighborhood information helps under random CV but hurts under spatial CV, whilst geophysics is beneficial in both (\Cref{sec:featuresetsspatial}). The most likely reason is a mismatch between the training and the test phases: during training, a KNN model has its nearest neighbors often mere meters away, and since they carry pertinent information, it learns to rely on them. During testing, however, the same model has its neighbors at least \SI{2}{km} away, and the features the model learned to rely on now hurt it. Geophysical information is not affected by this, as the values exist at any location. If the stated hypothesis is true, training with the block and buffer size as parameters should be experimented with.
 
-\paragraph{Geostatistics are better for zonation mapping.} When taking away geochemistry, tree models cannot properly generalize to unseen blocks, being beaten in mean \Rsq{} by standard statistical tools like kriging and IDW. This result is consistent with \textcite{lv2024geochemical}, who came to a similar conclusion in the region of Guangdong, China. Regarding graph networks, they perform even worse than the tree models, which is in line with \textcite{grinsztajn2022}, that even though didn't experiment directly with GNNs, find that tree models still outperform deep learning on tabular data. Therefore, machine learning is better used in the context of filling missing elements, rather than mapping concentrations.
+\paragraph{Geostatistics are better for zonation mapping.} When taking away geochemistry, tree models cannot properly generalize to unseen blocks, being beaten in mean \Rsq{} by standard statistical tools like kriging and IDW. This result is consistent with \textcite{lv2024geochemical}, who came to a similar conclusion in the region of Guangdong, China. Regarding graph networks, they perform even worse than the tree models in mean \Rsq{}, which is in line with \textcite{grinsztajn2022}, that even though didn't experiment directly with GNNs, find that tree models still outperform deep learning on tabular data. Therefore, machine learning is better used in the context of filling missing elements, rather than mapping concentrations.
 
 
 \subsection{Geological perspective}
@@ -835,23 +837,23 @@ Element & Host & \Rsq{} & \Rsq{} & $\rho$ & \Rsq{} & Nugget \\
 Sr & rock-forming & \num{0.902} & \num{0.716} & \num{0.787} & \num{0.240} & \num{0.07} \\
 W  & oxide        & \num{0.816} & \num{0.649} & \num{0.726} & \num{0.296} & \num{0.00} \\
 Sb & sulphide     & \num{0.902} & \num{0.774} & \num{0.575} & \num{0.297} & \num{0.18} \\
-Cu & sulphide     & \num{0.738} & \num{0.585} & \num{0.418} & \num{-0.128} & \num{0.61} \\
-Pb & sulphide     & \num{0.690} & \num{0.528} & \num{0.305} & \num{-0.318} & \num{0.63} \\
-Zn & sulphide     & \num{0.731} & \num{0.529} & \num{0.263} & \num{-0.283} & \num{0.46} \\
+Cu & sulphide     & \num{0.738} & \num{0.585} & \num{0.411} & \num{-0.045} & \num{0.61} \\
+Pb & sulphide     & \num{0.690} & \num{0.528} & \num{0.309} & \num{-0.192} & \num{0.63} \\
+Zn & sulphide     & \num{0.731} & \num{0.529} & \num{0.229} & \num{-0.030} & \num{0.46} \\
 Mo & sulphide     & \num{0.687} & \num{0.506} & \num{0.384} & \num{0.200} & \num{0.35} \\
-Ba & rock-forming, veins & \num{0.633} & \num{0.181} & \num{0.292} & \num{-0.237} & \num{0.70} \\
+Ba & rock-forming, veins & \num{0.633} & \num{0.181} & \num{0.278} & \num{-0.057} & \num{0.70} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{description}
     \item[Sr, W, Sb: Predictable and mappable] 
-    These three elements have the highest \Rsq{} among the elements of interest when chemistry is available, and are the only ones that pass the $\rho \geq 0.5$ cutoff in zonation ($\rho = 0.787$, $0.726$, and $0.575$). They also have the three lowest nuggets, meaning the values change smoothly over distance. It is important to note, however, that for Sr, this is an uneven result, as $\rho$ ranges from \num{0.48} to \num{0.80} in four of the five folds, and \num{-1.52} in the remaining one. Additionally, the \SI{10}{km} block folds undershoot the variogram range of all three elements (\Cref{fig:variogram}), meaning the good spatial scores may still include some leakage.
+    These three elements have the highest \Rsq{} among the elements of interest when chemistry is available, and are the only ones that pass the $\rho \geq 0.5$ cutoff in zonation ($\rho = 0.787$, $0.726$, and $0.575$). They also have the three lowest nuggets, meaning the values change smoothly over distance. It is important to note, however, that for Sr, this is an uneven result, as \Rsq{} ranges from \num{0.48} to \num{0.80} in four of the five folds, and \num{-1.52} in the remaining one. Additionally, the \SI{10}{km} block folds undershoot the variogram range of all three elements (\Cref{fig:variogram}), meaning the good spatial scores may still include some leakage.
 
     As previously stated (\Cref{tab:elements}), Sr can be commonly hosted in feldspar, and its smooth variation may be attributed to the fact that these minerals change between large rock units. W is commonly hosted in scheelite and wolframite, which in turn are heavily associated with granite intrusions \cite{lecumberri2017tungsten} that can spread over large areas. For Sb, however, this is an unexpected result, as it is usually formed in hydrothermal veins \cite{ANDERSON20123Antimony}, which is characteristic of a high nugget value and poor zonation prospects. Two possible hypotheses are that the sampled region happened to lie within a single mineralised zone, or that the lack of samples ($<700$, just like W) makes the results unreliable.
 
 
-    \item[Cu, Pb, Zn, Mo: Predictable but not mappable] Despite promising \Rsq{} scores of around \num{0.5}--\num{0.6} in spatial CV, these results do not hold when no chemistry is available, with all four staying below the cutoff ($\rho = 0.263$--$0.418$).
+    \item[Cu, Pb, Zn, Mo: Predictable but not mappable] Despite promising \Rsq{} scores of around \num{0.5}--\num{0.6} in spatial CV, these results do not hold when no chemistry is available, with all four staying below the cutoff ($\rho = 0.229$--$0.411$).
 
     For Cu, Pb, and Zn, a possible explanation is that these metals mainly sit in sulphides like chalcopyrite, galena, and sphalerite (\Cref{tab:elements}). When measuring these types of minerals, not only sulfur, but also the accompanying metals tend to be measured, giving the model many tiny correlations to lean on. The difference between these elements and the previous group is their geological pattern, as sulphides are often concentrated in narrow veins and smaller bodies, which aligns with the high nugget values of \num{0.46}--\num{0.63}. The accuracy maps agree (\Cref{sec:blockmap}): block failures depended mostly on the target rather than a shared geological region.
     
