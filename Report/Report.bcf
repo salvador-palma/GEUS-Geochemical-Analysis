@@ -2393,22 +2393,25 @@
     <bcf:citekey order="13" intorder="1">tobler1970</bcf:citekey>
     <bcf:citekey order="14" intorder="1">roberts2017</bcf:citekey>
     <bcf:citekey order="15" intorder="1">matheron1963</bcf:citekey>
-    <bcf:citekey order="16" intorder="1">roberts2017</bcf:citekey>
-    <bcf:citekey order="17" intorder="1">roberts2017</bcf:citekey>
-    <bcf:citekey order="18" intorder="1">lv2024geochemical</bcf:citekey>
-    <bcf:citekey order="19" intorder="1">grinsztajn2022</bcf:citekey>
-    <bcf:citekey order="20" intorder="1">white2013</bcf:citekey>
-    <bcf:citekey order="21" intorder="1">blundy2003partitioning</bcf:citekey>
-    <bcf:citekey order="22" intorder="1">hoskin2003zircon</bcf:citekey>
-    <bcf:citekey order="23" intorder="1">white2013</bcf:citekey>
-    <bcf:citekey order="24" intorder="1">isaaks1989</bcf:citekey>
+    <bcf:citekey order="16" intorder="1">eilu2001primary</bcf:citekey>
+    <bcf:citekey order="17" intorder="1">isaaks1989</bcf:citekey>
+    <bcf:citekey order="18" intorder="1">roberts2017</bcf:citekey>
+    <bcf:citekey order="19" intorder="1">roberts2017</bcf:citekey>
+    <bcf:citekey order="20" intorder="1">roberts2017</bcf:citekey>
+    <bcf:citekey order="21" intorder="1">lv2024geochemical</bcf:citekey>
+    <bcf:citekey order="22" intorder="1">lv2024geochemical</bcf:citekey>
+    <bcf:citekey order="23" intorder="1">grinsztajn2022</bcf:citekey>
+    <bcf:citekey order="24" intorder="1">grinsztajn2022</bcf:citekey>
     <bcf:citekey order="25" intorder="1">white2013</bcf:citekey>
-    <bcf:citekey order="26" intorder="1">robb2005</bcf:citekey>
-    <bcf:citekey order="27" intorder="1">robb2005</bcf:citekey>
-    <bcf:citekey order="28" intorder="1">robb2005</bcf:citekey>
-    <bcf:citekey order="29" intorder="1">robb2005</bcf:citekey>
-    <bcf:citekey order="30" intorder="1">white2013</bcf:citekey>
-    <bcf:citekey order="31" intorder="1">hanor2000</bcf:citekey>
+    <bcf:citekey order="26" intorder="1">blundy2003partitioning</bcf:citekey>
+    <bcf:citekey order="27" intorder="1">hoskin2003zircon</bcf:citekey>
+    <bcf:citekey order="28" intorder="1">white2013</bcf:citekey>
+    <bcf:citekey order="29" intorder="1">isaaks1989</bcf:citekey>
+    <bcf:citekey order="30" intorder="1">lecumberri2017tungsten</bcf:citekey>
+    <bcf:citekey order="31" intorder="1">ANDERSON20123Antimony</bcf:citekey>
+    <bcf:citekey order="32" intorder="1">tan2023molybdenite</bcf:citekey>
+    <bcf:citekey order="33" intorder="1">sillitoe2010porphyry</bcf:citekey>
+    <bcf:citekey order="34" intorder="1">hanor2000</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="none">

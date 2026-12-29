@@ -5,97 +5,55 @@
 
 \begin{table}[H]
   \centering
-  \caption{Whole Rock: change over baseline\new{ for the KNN variants and the GNNs}.}
+  \caption{Whole Rock: change over baseline for the KNN variants and the GNNs.}
   \label{tab:whole-rock-delta}
   \begin{tabular}{rrrrrrr}
     \toprule
-     & \multicolumn{4}{c}{KNN variant} & \multicolumn{2}{c}{\new{GNN}} \\
+     & \multicolumn{4}{c}{KNN variant} & \multicolumn{2}{c}{GNN} \\
     \cmidrule(lr){2-5}\cmidrule(lr){6-7}
-    $k$ & A & B & C & D & \new{SAGE} & \new{GAT} \\
+    $k$ & A & B & C & D & SAGE & GAT \\
     \midrule
-    1 & 0.0039 & 0.0039 & 0.0056 & 0.0056 & \new{-0.0468} & \new{-0.0425} \\
-    3 & 0.0058 & 0.0053 & 0.0089 & 0.0047 & \new{-0.0364} & \new{-0.0378} \\
-    5 & 0.0056 & 0.0063 & 0.0104 & 0.0025 & \new{-0.0332} & \new{-0.0348} \\
-    10 & 0.0065 & 0.0061 & 0.0119 & 0.0017 & \new{-0.0312} & \new{-0.0311} \\
-    20 & 0.0062 & 0.0063 & 0.0142 & -0.0003 & \new{-0.0292} & \new{-0.0278} \\
-    50 & 0.0072 & 0.0056 & 0.0152 & -0.0033 & \new{-0.0272} & \new{-0.0280} \\
-    100 & 0.0061 & 0.0051 & 0.0151 & -0.0052 & \new{-0.0274} & \new{-0.0291} \\
+    1 & 0.0039 & 0.0039 & 0.0056 & 0.0056 & -0.0468 & -0.0425 \\
+    3 & 0.0058 & 0.0053 & 0.0089 & 0.0047 & -0.0364 & -0.0378 \\
+    5 & 0.0056 & 0.0063 & 0.0104 & 0.0025 & -0.0332 & -0.0348 \\
+    10 & 0.0065 & 0.0061 & 0.0119 & 0.0017 & -0.0312 & -0.0311 \\
+    20 & 0.0062 & 0.0063 & 0.0142 & -0.0003 & -0.0292 & -0.0278 \\
+    50 & 0.0072 & 0.0056 & 0.0152 & -0.0033 & -0.0272 & -0.0280 \\
+    100 & 0.0061 & 0.0051 & 0.0151 & -0.0052 & -0.0274 & -0.0291 \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-\old{Table removed: Stream Sediment: change over baseline}
-
-% \begin{table}[H]
-%   \centering
-%   \caption{Stream Sediment: change over baseline\new{ for the KNN variants and the GNNs (GNN runs pending)}.}
-%   \label{tab:stream-sediment-delta}
-%   \begin{tabular}{rrrrrrr}
-%     \toprule
-%      & \multicolumn{4}{c}{KNN variant} & \multicolumn{2}{c}{\new{GNN}} \\
-%     \cmidrule(lr){2-5}\cmidrule(lr){6-7}
-%     $k$ & A & B & C & D & \new{SAGE} & \new{GAT} \\
-%     \midrule
-%     1 & 0.0055 & 0.0055 & 0.0054 & 0.0054 & \new{--} & \new{--} \\
-%     3 & 0.0069 & 0.0061 & 0.0079 & 0.0038 & \new{--} & \new{--} \\
-%     5 & 0.0076 & 0.0062 & 0.0089 & 0.0027 & \new{--} & \new{--} \\
-%     10 & 0.0079 & 0.0059 & 0.0115 & 0.0013 & \new{--} & \new{--} \\
-%     20 & 0.0081 & 0.0048 & 0.0125 & -0.0017 & \new{--} & \new{--} \\
-%     50 & 0.0078 & 0.0024 & 0.0137 & -0.0044 & \new{--} & \new{--} \\
-%     100 & 0.0076 & 0.0006 & 0.0139 & -0.0063 & \new{--} & \new{--} \\
-%     \bottomrule
-%   \end{tabular}
-% \end{table}
 
 \section{Individual geophysics gain over location}
 \label{app:geophysics-vs-location-individual}
 
 \begin{table}[H]
 \centering
+\small
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{l l r l r r}
 \hline
-\textbf{Element} & \textbf{Best geophysical field} & \textbf{ Correlation} & \textbf{Best location field} & \textbf{Correlation} & \textbf{Margin}  \\
+\textbf{Element} & \textbf{Best geophysical} & \textbf{Corr.} & \textbf{Best location} & \textbf{Corr.} & \textbf{Margin} \\
+ & \textbf{field} & & \textbf{field} & & \\
 \hline
-Se ppm   & geo\_heat\_flow mW/m2   & 0.27976   & (easting)  & -0.069593 & 0.210168 \\
-Sn ppm   & geo\_depth\_to\_moho km & -0.602212 & (northing) & -0.441925 & 0.160287 \\
-Au ppb   & geo\_heat\_flow mW/m2   & 0.137533  & (northing) & 0.021406  & 0.116127 \\
-C wt\%   & geo\_heat\_flow mW/m2   & -0.688319 & (northing) & -0.582562 & 0.105757 \\
-Ga ppm   & geo\_depth\_to\_moho km & -0.334406 & (northing) & -0.230134 & 0.104272 \\
-Br ppm   & geo\_depth\_to\_moho km & 0.336817  & (northing) & 0.237108  & 0.099709 \\
-Sr ppm   & geo\_depth\_to\_moho km & -0.164298 & (easting)  & 0.072871  & 0.091421 \\
-Ag ppm   & geo\_heat\_flow mW/m2   & 0.123418  & (easting)  & 0.032776  & 0.090642 \\
-La ppm	& geo\_magnetic\_anomaly nT &	0.115933 &	(northing) &	-0.028659	& 0.087273 \\
-Ce ppm &	geo\_magnetic\_anomaly nT &	0.124151 &	(easting) &	0.041162 &	0.082989 \\
+Se ppm & geo\_heat\_flow mW/m2      & 0.280  & (easting)  & -0.070 & 0.210 \\
+Sn ppm & geo\_depth\_to\_moho km    & -0.602 & (northing) & -0.442 & 0.160 \\
+Au ppb & geo\_heat\_flow mW/m2      & 0.138  & (northing) & 0.021  & 0.116 \\
+C wt\% & geo\_heat\_flow mW/m2      & -0.688 & (northing) & -0.583 & 0.106 \\
+Ga ppm & geo\_depth\_to\_moho km    & -0.334 & (northing) & -0.230 & 0.104 \\
+Br ppm & geo\_depth\_to\_moho km    & 0.337  & (northing) & 0.237  & 0.100 \\
+Sr ppm & geo\_depth\_to\_moho km    & -0.164 & (easting)  & 0.073  & 0.091 \\
+Ag ppm & geo\_heat\_flow mW/m2      & 0.123  & (easting)  & 0.033  & 0.091 \\
+La ppm & geo\_magnetic\_anomaly nT  & 0.116  & (northing) & -0.029 & 0.087 \\
+Ce ppm & geo\_magnetic\_anomaly nT  & 0.124  & (easting)  & 0.041  & 0.083 \\
 \hline
 \end{tabular}
-\caption{Top 10 target elements with a wider margin between the best geophysical and location Spearman correlations on the Whole Rock dataset}
+\caption{Top 10 target elements with a wider margin between the best geophysical and location Spearman correlations (Corr.) on the Whole Rock dataset. Margins are the differences in absolute correlation, computed before rounding.}
 \label{tab:geophysics-wholerock}
 \end{table}
 
 
-\old{Table removed: Top 10 target elements with a wider margin between the best geophysical and location Spearman correlations on the Stream Sediment dataset}
-
-% \begin{table}[H]
-% \centering
-% \begin{tabular}{l l r l r r}
-% \hline
-% \textbf{Element} & \textbf{Best geophysical field} & \textbf{ Correlation} & \textbf{Best location field} & \textbf{Correlation} & \textbf{Margin} \\
-% \hline
-% Gd ppm    & geo\_heat\_flow mW/m2   & 0.474911  & (easting)  & 0.198662  & 0.276249 \\
-% Al \%     & geo\_depth\_to\_moho km & 0.49066   & (easting)  & -0.263459 & 0.227201 \\
-% SiO2 wt\% & geo\_depth\_to\_moho km & 0.199027  & (northing) & 0.008254  & 0.190773 \\
-% Na \%     & geo\_depth\_to\_moho km & 0.617319  & (easting)  & -0.50808  & 0.109239 \\
-% Ca \%     & geo\_depth\_to\_moho km & 0.290458  & (easting)  & -0.193345 & 0.097112 \\
-% Sm ppm    & geo\_depth\_to\_moho km & -0.339555 & (northing) & -0.245418 & 0.094137 \\
-% Dy ppm    & geo\_heat\_flow mW/m2   & 0.5265    & (easting)  & 0.439484  & 0.087016 \\
-% Yb ppm    & geo\_depth\_to\_moho km & -0.446582 & (easting)  & 0.368103  & 0.07848 \\
-% S ppm	&geo\_depth\_to\_moho km&	0.575251 &	(northing)	&-0.499589 &	0.075662 \\
-% Ce ppm	&geo\_depth\_to\_moho km&	-0.22337 &	(northing) &	-0.147771 &	0.075599 \\
-% \hline
-% \end{tabular}
-% \caption{Top 10 target elements with a wider margin between the best geophysical and location Spearman correlations on the Stream Sediment dataset.}
-% \label{tab:geophysics-streamsediment}
-% \end{table}
 
 
 \section{Information gain by baseline}
@@ -107,33 +65,15 @@ Ce ppm &	geo\_magnetic\_anomaly nT &	0.124151 &	(easting) &	0.041162 &	0.082989 
 \hline
 \textbf{Band} & \textbf{n} & \textbf{Baseline} & \textbf{+ Neighbours} & \textbf{+ Geophysics} & \textbf{+ Coordinates} \\
 \hline
-under 0.70 & 8  & 0.5920 & 0.0517 & 0.0238 & 0.0219 \\
-0.70--0.85 & 23 & 0.7927 & 0.0102 & 0.0058 & 0.0070 \\
-0.85--0.95 & 14 & 0.8909 & 0.0044 & 0.0026 & 0.0034 \\
-over 0.95  & 3  & 0.9597 & 0.0008 & 0.0007 & 0.0003 \\
+under 0.70 & 8  & 0.5920 & 0.0494 & 0.0238 & 0.0219 \\
+0.70--0.85 & 23 & 0.7927 & 0.0099 & 0.0058 & 0.0070 \\
+0.85--0.95 & 14 & 0.8909 & 0.0040 & 0.0026 & 0.0034 \\
+over 0.95  & 3  & 0.9597 & 0.0009 & 0.0007 & 0.0003 \\
 \hline
 \end{tabular}
 \caption{Model performance by baseline for whole rock samples.}
 \label{tab:whole-rock-bands}
 \end{table}
-
-\old{Table removed: Model performance by baseline for stream sediment samples}
-
-% \begin{table}[H]
-% \centering
-% \begin{tabular}{l r r r r r}
-% \hline
-% \textbf{Band} & \textbf{n} & \textbf{Baseline} & \textbf{+ Neighbours} & \textbf{+ Geophysics} & \textbf{+ Coordinates} \\
-% \hline
-% under 0.70 & 8  & 0.5846 & 0.0484 & 0.0291 & 0.0421 \\
-% 0.70--0.85 & 13 & 0.7896 & 0.0211 & 0.0084 & 0.0150 \\
-% 0.85--0.95 & 30 & 0.9076 & 0.0075 & 0.0032 & 0.0051 \\
-% over 0.95  & 20 & 0.9714 & 0.0001 & 0.0004 & 0.0009 \\
-% \hline
-% \end{tabular}
-% \caption{Model performance by baseline for stream sediment samples.}
-% \label{tab:stream-sediment-bands}
-% \end{table}
 
 
 \section{Geophysical Correlation}
@@ -255,232 +195,95 @@ over 0.95  & 3  & 0.9597 & 0.0008 & 0.0007 & 0.0003 \\
   \end{tabular}
 \end{table}
 
-% ======================================================================
-% STREAM SEDIMENT
-% ======================================================================
-
-\old{Table removed: Stream Sediment: top-10 elements by absolute Spearman correlation with magnetic anomaly (nT)}
-
-% \begin{table}[H]
-%   \centering
-%   \caption{Stream Sediment: top-10 elements by absolute Spearman correlation with magnetic anomaly (nT).}
-%   \label{tab:ss-magnetic}
-%   \begin{tabular}{lrrr}
-%     \toprule
-%     Element & $n$ & Pearson & Spearman \\
-%     \midrule
-%     S ppm   & 128   & 0.046    & 0.183 \\
-%     Fe ppm  & 130   & $-$0.126 & $-$0.177 \\
-%     Pr ppm  & 1402  & 0.156    & 0.171 \\
-%     Mn \%   & 2118  & $-$0.179 & $-$0.170 \\
-%     Sn ppm  & 1739  & 0.154    & 0.158 \\
-%     Mg \%   & 4041  & 0.121    & 0.147 \\
-%     Bi ppm  & 943   & 0.233    & 0.143 \\
-%     Sc ppm  & 13282 & $-$0.080 & $-$0.131 \\
-%     S \%    & 3502  & $-$0.091 & $-$0.122 \\
-%     Cr ppm  & 14566 & $-$0.093 & $-$0.121 \\
-%     \bottomrule
-%   \end{tabular}
-% \end{table}
-
-\old{Table removed: Stream Sediment: top-10 elements by absolute Spearman correlation with heat flow (mW/m$^2$)}
-
-% \begin{table}[H]
-%   \centering
-%   \caption{Stream Sediment: top-10 elements by absolute Spearman correlation with heat flow (mW/m\textsuperscript{2}).}
-%   \label{tab:ss-heatflow}
-%   \begin{tabular}{lrrr}
-%     \toprule
-%     Element & $n$ & Pearson & Spearman \\
-%     \midrule
-%     Ho ppm      & 1394 & 0.391 & 0.532 \\
-%     Dy ppm      & 1401 & 0.379 & 0.526 \\
-%     Er ppm      & 1400 & 0.380 & 0.523 \\
-%     Tm ppm      & 1396 & 0.372 & 0.505 \\
-%     Gd ppm      & 1401 & 0.356 & 0.475 \\
-%     S ppm       & 128  & 0.290 & 0.469 \\
-%     Fe$_2$O$_3$t wt\% & 1330 & 0.406 & 0.418 \\
-%     Bi ppm      & 943  & 0.303 & 0.332 \\
-%     Au ppm      & 700  & 0.231 & 0.315 \\
-%     Ge ppm      & 1372 & 0.365 & 0.306 \\
-%     \bottomrule
-%   \end{tabular}
-% \end{table}
-
-\old{Table removed: Stream Sediment: top-10 elements by absolute Spearman correlation with depth to Moho (km)}
-
-% \begin{table}[H]
-%   \centering
-%   \caption{Stream Sediment: top-10 elements by absolute Spearman correlation with depth to Moho (km).}
-%   \label{tab:ss-moho}
-%   \begin{tabular}{lrrr}
-%     \toprule
-%     Element & $n$ & Pearson & Spearman \\
-%     \midrule
-%     Be ppm & 1722  & 0.681 & 0.699 \\
-%     Cd ppm & 1750  & 0.659 & 0.663 \\
-%     Bi ppm & 943   & 0.736 & 0.640 \\
-%     Ag ppm & 2401  & 0.630 & 0.639 \\
-%     Ge ppm & 1372  & 0.674 & 0.629 \\
-%     Na \%  & 11692 & 0.495 & 0.617 \\
-%     S ppm  & 128   & 0.267 & 0.575 \\
-%     Al \%  & 4041  & 0.494 & 0.491 \\
-%     Cl \%  & 1125  & 0.418 & 0.488 \\
-%     W ppm  & 2492  & 0.361 & 0.448 \\
-%     \bottomrule
-%   \end{tabular}
-% \end{table}
-
-\old{Table removed: Stream Sediment: top-10 elements by absolute Spearman correlation with easting}
-
-% \begin{table}[H]
-%   \centering
-%   \caption{Stream Sediment: top-10 elements by absolute Spearman correlation with easting.}
-%   \label{tab:ss-easting}
-%   \begin{tabular}{lrrr}
-%     \toprule
-%     Element & $n$ & Pearson & Spearman \\
-%     \midrule
-%     Ge ppm & 1372  & 0.820    & 0.759 \\
-%     Sn ppm & 1739  & 0.646    & 0.719 \\
-%     Na \%  & 11692 & $-$0.378 & $-$0.508 \\
-%     Tm ppm & 1396  & 0.516    & 0.508 \\
-%     Se ppm & 923   & 0.689    & 0.505 \\
-%     Er ppm & 1400  & 0.479    & 0.486 \\
-%     Ho ppm & 1394  & 0.474    & 0.469 \\
-%     S ppm  & 128   & $-$0.282 & $-$0.450 \\
-%     Dy ppm & 1401  & 0.425    & 0.439 \\
-%     K \%   & 10393 & 0.399    & 0.431 \\
-%     \bottomrule
-%   \end{tabular}
-% \end{table}
-
-\old{Table removed: Stream Sediment: top-10 elements by absolute Spearman correlation with northing}
-
-% \begin{table}[H]
-%   \centering
-%   \caption{Stream Sediment: top-10 elements by absolute Spearman correlation with northing.}
-%   \label{tab:ss-northing}
-%   \begin{tabular}{lrrr}
-%     \toprule
-%     Element & $n$ & Pearson & Spearman \\
-%     \midrule
-%     Ge ppm        & 1372  & 0.675    & 0.785 \\
-%     W ppm         & 2492  & 0.823    & 0.783 \\
-%     Bi ppm        & 943   & 0.807    & 0.781 \\
-%     Sn ppm        & 1739  & 0.558    & 0.772 \\
-%     Cd ppm        & 1750  & 0.708    & 0.752 \\
-%     Be ppm        & 1722  & 0.674    & 0.745 \\
-%     Se ppm        & 923   & 0.860    & 0.701 \\
-%     Ag ppm        & 2401  & 0.630    & 0.689 \\
-%     Na$_2$O wt\%  & 10403 & $-$0.750 & $-$0.673 \\
-%     Au ppm        & 700   & 0.532    & 0.558 \\
-%     \bottomrule
-%   \end{tabular}
-% \end{table}
-
 
 \section{Companion Strength}
 \label{app:companion-strength}
 
-% Requires: \usepackage{booktabs}
-% Negative values use $-$; missing baselines are shown as --.
-
-% ======================================================================
-% WHOLE ROCK
-% ======================================================================
 
 \begin{table}[H]
-  \centering
-  \caption{Whole Rock: strongest companion elements by Spearman correlation.}
-  \label{tab:wr-strongest-companions}
-  \begin{tabular}{lrlrrr}
-    \toprule
-    Element & Coverage & Companion & Spearman & $\#$ partners $>0.8$ & Baseline \\
-    \midrule
-    Ce ppm & 3693 & Pr ppm & 0.995 & 5  & 0.977 \\
-    Pr ppm & 448  & Ce ppm & 0.995 & 10 & --    \\
-    Nd ppm & 2936 & Pr ppm & 0.994 & 5  & 0.951 \\
-    Y ppm  & 4109 & Ho ppm & 0.988 & 4  & 0.868 \\
-    Ho ppm & 433  & Y ppm  & 0.988 & 7  & --    \\
-    La ppm & 4188 & Pr ppm & 0.986 & 5  & 0.951 \\
-    Er ppm & 444  & Ho ppm & 0.985 & 7  & --    \\
-    Dy ppm & 447  & Ho ppm & 0.968 & 7  & --    \\
-    Sm ppm & 3764 & Pr ppm & 0.965 & 7  & 0.949 \\
-    Tm ppm & 412  & Er ppm & 0.964 & 6  & --    \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-\begin{table}[H]
-  \centering
-  \caption{Whole Rock: weakest companion elements by Spearman correlation.}
-  \label{tab:wr-weakest-companions}
-  \begin{tabular}{lrlrrr}
-    \toprule
-    Element & Coverage & Companion & Spearman & $\#$ partners $>0.8$ & Baseline \\
-    \midrule
-    Pb ppm & 3429 & Rb ppm & 0.445    & 0 & 0.679 \\
-    Bi ppm & 719  & Pr ppm & $-$0.470 & 0 & --    \\
-    Be ppm & 972  & Gd ppm & 0.474    & 0 & --    \\
-    Au ppb & 2389 & Pr ppm & $-$0.495 & 0 & 0.489 \\
-    Sb ppm & 2102 & As ppm & 0.507    & 0 & 0.548 \\
-    As ppm & 2355 & Sb ppm & 0.507    & 0 & 0.530 \\
-    Cd ppm & 1008 & Pr ppm & $-$0.509 & 0 & 0.773 \\
-    Se ppm & 305  & Ag ppm & 0.558    & 0 & --    \\
-    \bottomrule
-  \end{tabular}
+\centering
+\caption{Companion strengths per element by Spearman correlation.}
+\label{tab:companion_correlations}
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{lrrrrr}
+\toprule
+ & Coverage & Companion & Spearman & Partners $>0.8$ & Baseline \\
+\midrule
+Ce ppm       & 3693 & Pr ppm       &  0.995 & 5  & 0.977 \\
+Pr ppm       & 448  & Ce ppm       &  0.995 & 10 & --- \\
+Nd ppm       & 2936 & Pr ppm       &  0.994 & 5  & 0.951 \\
+Y ppm        & 4109 & Ho ppm       &  0.988 & 4  & 0.868 \\
+Ho ppm       & 433  & Y ppm        &  0.988 & 7  & --- \\
+La ppm       & 4188 & Pr ppm       &  0.986 & 5  & 0.951 \\
+Er ppm       & 444  & Ho ppm       &  0.985 & 7  & --- \\
+Dy ppm       & 447  & Ho ppm       &  0.968 & 7  & --- \\
+Sm ppm       & 3764 & Pr ppm       &  0.965 & 7  & 0.949 \\
+Tm ppm       & 412  & Er ppm       &  0.964 & 6  & --- \\
+Tb ppm       & 1515 & Dy ppm       &  0.963 & 4  & 0.884 \\
+Yb ppm       & 3396 & Tm ppm       &  0.963 & 5  & 0.931 \\
+Gd ppm       & 448  & Sm ppm       &  0.958 & 8  & --- \\
+Lu ppm       & 3228 & Yb ppm       &  0.948 & 4  & 0.896 \\
+Eu ppm       & 3296 & Gd ppm       &  0.936 & 4  & 0.878 \\
+Fe$_2$O$_3$ wt\% & 5082 & FeO wt\% & 0.927 & 1 & 0.864 \\
+FeO wt\%     & 2490 & Fe$_2$O$_3$ wt\% & 0.927 & 1 & 0.886 \\
+SiO$_2$ wt\% & 3817 & C wt\%        & -0.925 & 2 & 0.902 \\
+C wt\%       & 101  & SiO$_2$ wt\%  & -0.925 & 5 & --- \\
+CaO wt\%     & 6580 & C wt\%        &  0.915 & 1 & 0.838 \\
+Sr ppm       & 5591 & C wt\%        &  0.892 & 2 & 0.797 \\
+Hf ppm       & 3217 & Zr ppm        &  0.860 & 2 & 0.747 \\
+Zr ppm       & 3502 & Hf ppm        &  0.860 & 1 & 0.769 \\
+P$_2$O$_5$ wt\% & 5379 & Pr ppm     &  0.848 & 1 & 0.730 \\
+Sc ppm       & 4449 & V ppm         &  0.838 & 1 & 0.885 \\
+V ppm        & 4871 & Sc ppm        &  0.838 & 1 & 0.843 \\
+Th ppm       & 3949 & Pr ppm        &  0.821 & 1 & 0.788 \\
+MgO wt\%     & 5545 & SiO$_2$ wt\%  & -0.805 & 1 & 0.898 \\
+Nb ppm       & 1978 & Ta ppm        &  0.804 & 1 & 0.861 \\
+Ta ppm       & 1225 & Nb ppm        &  0.804 & 1 & 0.775 \\
+Ni ppm       & 5526 & Cr ppm        &  0.799 & 0 & 0.848 \\
+Cr ppm       & 5488 & Ni ppm        &  0.799 & 0 & 0.828 \\
+K$_2$O wt\%  & 6221 & Rb ppm        &  0.784 & 0 & 0.836 \\
+Rb ppm       & 4484 & K$_2$O wt\%   &  0.784 & 0 & 0.758 \\
+MnO wt\%     & 6362 & SiO$_2$ wt\%  & -0.742 & 0 & 0.839 \\
+TiO$_2$ wt\% & 6309 & V ppm         &  0.740 & 0 & 0.866 \\
+Ba ppm       & 4491 & K$_2$O wt\%   &  0.733 & 0 & 0.755 \\
+U ppm        & 3227 & Pr ppm        &  0.716 & 0 & 0.759 \\
+Fe$_2$O$_3$ wt\%.1 & 3646 & Fe$_2$O$_3$ wt\% & 0.702 & 0 & 0.815 \\
+Co ppm       & 4378 & Ni ppm        &  0.676 & 0 & 0.836 \\
+Pd ppb       & 287  & Pt ppb        &  0.675 & 0 & --- \\
+Pt ppb       & 214  & Pd ppb        &  0.675 & 0 & --- \\
+Al$_2$O$_3$ wt\% & 5563 & Na$_2$O wt\% & 0.673 & 0 & 0.905 \\
+Na$_2$O wt\% & 5993 & Al$_2$O$_3$ wt\% & 0.673 & 0 & 0.829 \\
+Sn ppm       & 443  & FeO wt\%      &  0.671 & 0 & --- \\
+Cs ppm       & 1750 & Tl ppm        &  0.656 & 0 & 0.569 \\
+Tl ppm       & 263  & Cs ppm        &  0.656 & 0 & --- \\
+S ppm        & 1304 & Cu ppm        &  0.652 & 0 & 0.671 \\
+Cu ppm       & 4991 & S ppm         &  0.652 & 0 & 0.650 \\
+Mo ppm       & 1975 & Pr ppm        & -0.620 & 0 & 0.601 \\
+Ga ppm       & 2085 & Mo ppm        &  0.618 & 0 & 0.799 \\
+Ag ppm       & 1236 & Sn ppm        &  0.616 & 0 & 0.762 \\
+W ppm        & 1815 & Br ppm        &  0.601 & 0 & 0.772 \\
+Br ppm       & 715  & W ppm         &  0.601 & 0 & --- \\
+Zn ppm       & 5947 & Fe$_2$O$_3$ wt\% & 0.593 & 0 & 0.736 \\
+Ge ppm       & 288  & Fe$_2$O$_3$ wt\% & 0.589 & 0 & --- \\
+Se ppm       & 305  & Ag ppm        &  0.558 & 0 & --- \\
+Cd ppm       & 1008 & Pr ppm        & -0.509 & 0 & 0.773 \\
+Sb ppm       & 2102 & As ppm        &  0.507 & 0 & 0.548 \\
+As ppm       & 2355 & Sb ppm        &  0.507 & 0 & 0.530 \\
+Au ppb       & 2389 & Pr ppm        & -0.495 & 0 & 0.489 \\
+Be ppm       & 972  & Gd ppm        &  0.474 & 0 & --- \\
+Bi ppm       & 719  & Pr ppm        & -0.470 & 0 & --- \\
+Pb ppm       & 3429 & Rb ppm        &  0.445 & 0 & 0.679 \\
+\bottomrule
+\end{tabular}
 \end{table}
 
 % ======================================================================
 % STREAM SEDIMENT
 % ======================================================================
 
-\old{Table removed: Stream Sediment: strongest companion elements by Spearman correlation}
 
-% \begin{table}[H]
-%   \centering
-%   \caption{Stream Sediment: strongest companion elements by Spearman correlation.}
-%   \label{tab:ss-strongest-companions}
-%   \begin{tabular}{lrlrrr}
-%     \toprule
-%     Element & Coverage & Companion & Spearman & $\#$ partners $>0.8$ & Baseline \\
-%     \midrule
-%     Ho ppm & 1394  & Er ppm & 0.993 & 8 & 0.973 \\
-%     Er ppm & 1400  & Ho ppm & 0.993 & 8 & 0.979 \\
-%     Dy ppm & 1401  & Ho ppm & 0.992 & 8 & 0.975 \\
-%     Nd ppm & 12345 & Pr ppm & 0.990 & 5 & 0.965 \\
-%     Pr ppm & 1402  & Nd ppm & 0.990 & 5 & 0.945 \\
-%     Y ppm  & 11857 & Er ppm & 0.990 & 5 & 0.893 \\
-%     Yb ppm & 12469 & Er ppm & 0.987 & 5 & 0.955 \\
-%     Ce ppm & 13213 & Pr ppm & 0.987 & 5 & 0.969 \\
-%     Tm ppm & 1396  & Yb ppm & 0.986 & 8 & 0.973 \\
-%     La ppm & 13300 & Pr ppm & 0.986 & 4 & 0.970 \\
-%     \bottomrule
-%   \end{tabular}
-% \end{table}
-
-\old{Table removed: Stream Sediment: weakest companion elements by Spearman correlation}
-
-% \begin{table}[H]
-%   \centering
-%   \caption{Stream Sediment: weakest companion elements by Spearman correlation.}
-%   \label{tab:ss-weakest-companions}
-%   \begin{tabular}{lrlrrr}
-%     \toprule
-%     Element & Coverage & Companion & Spearman & $\#$ partners $>0.8$ & Baseline \\
-%     \midrule
-%     Au ppb & 2551  & Fe ppm & 0.307 & 0 & 0.128 \\
-%     Te ppm & 227   & Al \%  & 0.348 & 0 & --    \\
-%     Pd ppm & 102   & Ni ppm & 0.399 & 0 & --    \\
-%     As ppm & 6873  & Li ppm & 0.469 & 0 & 0.607 \\
-%     S \%   & 3502  & Hg ppm & 0.517 & 0 & 0.672 \\
-%     Hg ppm & 758   & Se ppm & 0.520 & 0 & --    \\
-%     U ppm  & 14831 & Tm ppm & 0.603 & 0 & 0.594 \\
-%     Au ppm & 700   & W ppm  & 0.613 & 0 & --    \\
-%     \bottomrule
-%   \end{tabular}
-% \end{table}
 \begin{changed}
 \section{Zonation maps by method}
 \label{app:zonationmaps}
@@ -488,7 +291,7 @@ over 0.95  & 3  & 0.9597 & 0.0008 & 0.0007 & 0.0003 \\
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{zonation_hgb.png}
-\caption{Zonation maps by HGB with the best feature set per target under spatial CV.}
+\caption{Zonation maps by HGB, using the feature set with the highest Spearman $\rho$ per target under spatial CV.}
 \label{fig:zonationhgb}
 \end{figure}
 
@@ -500,13 +303,12 @@ over 0.95  & 3  & 0.9597 & 0.0008 & 0.0007 & 0.0003 \\
 \end{figure}
 \end{changed}
 
-\begin{changed}
-\section{Whole rock against East whole rock}
+\section{Whole rock vs. East whole rock values}
 \label{app:transfer-data}
 
 \begin{table}[H]
   \centering
-  \caption{Number of values and median concentration per element on whole rock and East whole rock, and the ratio of the two medians. Medians are taken on the $\log_{10}$ values and transformed back.}
+  \caption{Number of values and median concentration per element on whole rock and East whole rock, and the ratio of the two medians.}
   \label{tab:transfer-medians}
   \begin{tabular}{lrrrrr}
     \toprule
@@ -536,17 +338,404 @@ over 0.95  & 3  & 0.9597 & 0.0008 & 0.0007 & 0.0003 \\
   \end{tabular}
 \end{table}
 
+
+
+\section{Results for rock-specific versus general models}
+\label{app:rock_types}
+
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{0.9}
+\setlength{\tabcolsep}{4pt}
+
+\begin{longtable}{p{3cm}rrrrrr}
+\caption{Model performance across different rock types for the general (trained on all rocks) vs. the specific (trained only on that rock) models}
+\label{tab:geological_model_performance} \\
+\toprule
+\textbf{Group} & \textbf{Attributes} & \textbf{n} & \textbf{Targets} &
+\textbf{General} & \textbf{Specific} & \textbf{General + Rock Type} \\
+\midrule
+\endfirsthead
+
+\multicolumn{7}{c}%
+{{\tablename\ \thetable{} -- continued from previous page}} \\
+\toprule
+\textbf{Group} & \textbf{Attributes} & \textbf{n} & \textbf{Targets} &
+\textbf{General} & \textbf{Specific} & \textbf{General + Rock Type} \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{7}{r}{{Continued on next page}} \\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+high-grade metamorphic & 1 & 2717 & 48 & 0.767 & 0.761 & 0.769 \\
+magmatic & 1 & 2460 & 48 & 0.804 & 0.795 & 0.806 \\
+medium-grained & 1 & 2031 & 48 & 0.792 & 0.769 & 0.794 \\
+mafic & 1 & 1231 & 48 & 0.761 & 0.714 & 0.762 \\
+felsic & 1 & 1179 & 48 & 0.759 & 0.717 & 0.762 \\
+plutonic & 1 & 1178 & 48 & 0.794 & 0.757 & 0.796 \\
+fine-grained & 1 & 882 & 48 & 0.780 & 0.717 & 0.783 \\
+hypabyssal & 1 & 674 & 48 & 0.811 & 0.760 & 0.813 \\
+intermediate & 1 & 505 & 47 & 0.756 & 0.643 & 0.759 \\
+volcanic-sedimentary & 1 & 406 & 45 & 0.740 & 0.663 & 0.742 \\
+volcanic & 1 & 402 & 45 & 0.740 & 0.659 & 0.742 \\
+extrusive & 1 & 396 & 47 & 0.724 & 0.589 & 0.727 \\
+low-grade metamorphic & 1 & 360 & 42 & 0.750 & 0.671 & 0.753 \\
+sedimentary & 1 & 331 & 45 & 0.643 & 0.524 & 0.651 \\
+ultramafic & 1 & 308 & 45 & 0.759 & 0.650 & 0.756 \\
+high-grade metamorphic + magmatic & 2 & 1629 & 48 & 0.772 & 0.748 & 0.773 \\
+high-grade metamorphic + medium-grained & 2 & 1590 & 48 & 0.770 & 0.744 & 0.772 \\
+medium-grained + magmatic & 2 & 1490 & 48 & 0.795 & 0.759 & 0.797 \\
+mafic + high-grade metamorphic & 2 & 985 & 48 & 0.724 & 0.662 & 0.725 \\
+mafic + magmatic & 2 & 968 & 48 & 0.765 & 0.706 & 0.766 \\
+felsic + magmatic & 2 & 891 & 48 & 0.758 & 0.698 & 0.761 \\
+felsic + high-grade metamorphic & 2 & 840 & 48 & 0.722 & 0.658 & 0.725 \\
+high-grade metamorphic + plutonic & 2 & 829 & 48 & 0.762 & 0.699 & 0.764 \\
+medium-grained + plutonic & 2 & 791 & 48 & 0.780 & 0.700 & 0.782 \\
+mafic + medium-grained & 2 & 759 & 48 & 0.755 & 0.672 & 0.757 \\
+magmatic + hypabyssal & 2 & 673 & 48 & 0.811 & 0.760 & 0.813 \\
+felsic + medium-grained & 2 & 664 & 48 & 0.731 & 0.607 & 0.732 \\
+felsic + plutonic & 2 & 658 & 46 & 0.764 & 0.706 & 0.767 \\
+high-grade metamorphic + fine-grained & 2 & 650 & 48 & 0.768 & 0.708 & 0.769 \\
+fine-grained + magmatic & 2 & 618 & 48 & 0.785 & 0.710 & 0.787 \\
+medium-grained + hypabyssal & 2 & 414 & 45 & 0.785 & 0.705 & 0.789 \\
+intermediate + high-grade metamorphic & 2 & 413 & 45 & 0.760 & 0.664 & 0.763 \\
+volcanic-sedimentary + volcanic & 2 & 401 & 45 & 0.740 & 0.662 & 0.742 \\
+magmatic + extrusive & 2 & 392 & 47 & 0.724 & 0.588 & 0.727 \\
+intermediate + medium-grained & 2 & 373 & 45 & 0.757 & 0.656 & 0.760 \\
+high-grade metamorphic + hypabyssal & 2 & 372 & 44 & 0.750 & 0.649 & 0.753 \\
+high-grade metamorphic + volcanic-sedimentary & 2 & 363 & 45 & 0.741 & 0.656 & 0.744 \\
+high-grade metamorphic + volcanic & 2 & 359 & 45 & 0.742 & 0.654 & 0.744 \\
+felsic + fine-grained & 2 & 352 & 45 & 0.735 & 0.576 & 0.738 \\
+mafic + hypabyssal & 2 & 338 & 44 & 0.794 & 0.641 & 0.798 \\
+mafic + fine-grained & 2 & 336 & 46 & 0.714 & 0.575 & 0.716 \\
+high-grade metamorphic + sedimentary & 2 & 315 & 45 & 0.643 & 0.517 & 0.649 \\
+high-grade metamorphic + extrusive & 2 & 307 & 46 & 0.715 & 0.587 & 0.716 \\
+mafic + extrusive & 2 & 288 & 44 & 0.701 & 0.548 & 0.703 \\
+low-grade metamorphic + magmatic & 2 & 286 & 40 & 0.781 & 0.708 & 0.785 \\
+ultramafic + magmatic & 2 & 274 & 43 & 0.780 & 0.698 & 0.779 \\
+mafic + plutonic & 2 & 268 & 45 & 0.744 & 0.624 & 0.746 \\
+fine-grained + plutonic & 2 & 257 & 42 & 0.773 & 0.634 & 0.774 \\
+high-grade metamorphic + medium-grained + magmatic & 3 & 1065 & 48 & 0.768 & 0.721 & 0.770 \\
+mafic + high-grade metamorphic + magmatic & 3 & 740 & 48 & 0.727 & 0.639 & 0.727 \\
+mafic + medium-grained + magmatic & 3 & 646 & 48 & 0.758 & 0.658 & 0.760 \\
+mafic + high-grade metamorphic + medium-grained & 3 & 621 & 48 & 0.727 & 0.621 & 0.729 \\
+felsic + high-grade metamorphic + magmatic & 3 & 594 & 48 & 0.705 & 0.622 & 0.708 \\
+high-grade metamorphic + medium-grained + plutonic & 3 & 573 & 48 & 0.750 & 0.655 & 0.752 \\
+felsic + medium-grained + magmatic & 3 & 523 & 47 & 0.735 & 0.592 & 0.736 \\
+felsic + high-grade metamorphic + medium-grained & 3 & 484 & 48 & 0.710 & 0.599 & 0.712 \\
+felsic + medium-grained + plutonic & 3 & 440 & 45 & 0.716 & 0.561 & 0.721 \\
+felsic + high-grade metamorphic + plutonic & 3 & 432 & 46 & 0.692 & 0.616 & 0.696 \\
+high-grade metamorphic + fine-grained + magmatic & 3 & 422 & 48 & 0.771 & 0.694 & 0.772 \\
+high-grade metamorphic + magmatic + hypabyssal & 3 & 371 & 44 & 0.750 & 0.647 & 0.753 \\
+intermediate + high-grade metamorphic + medium-grained & 3 & 326 & 45 & 0.761 & 0.653 & 0.763 \\
+high-grade metamorphic + magmatic + extrusive & 3 & 304 & 46 & 0.715 & 0.578 & 0.716 \\
+mafic + magmatic + extrusive & 3 & 287 & 44 & 0.701 & 0.547 & 0.703 \\
+mafic + high-grade metamorphic + fine-grained & 3 & 282 & 44 & 0.700 & 0.574 & 0.703 \\
+felsic + fine-grained + magmatic & 3 & 259 & 40 & 0.724 & 0.574 & 0.727 \\
+high-grade metamorphic + medium-grained + hypabyssal & 3 & 254 & 41 & 0.762 & 0.646 & 0.766 \\
+
+\end{longtable}
+\endgroup
+
+
+\section{Performance vs. Distance}
+\label{app:perf_vs_dist}
+
+\begin{table}[htbp]
+\centering
+\caption{Model performance across different cross-validation strategies and distance bins.}
+\label{tab:cv_distance}
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.15}
+
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+& \multicolumn{3}{c}{Random CV}
+& \multicolumn{3}{c}{10 km blocks}
+& \multicolumn{3}{c}{10 km blocks + 2 km buffer} \\
+\cmidrule(lr){2-4}
+\cmidrule(lr){5-7}
+\cmidrule(lr){8-10}
+Bin
+& $n$ & Pooled $R^2$ & MAE
+& $n$ & Pooled $R^2$ & MAE
+& $n$ & Pooled $R^2$ & MAE \\
+\midrule
+0--0.5
+& 21255 & 0.709 & 0.387
+& 662 & 0.494 & 0.558
+& 0 & -- & -- \\
+
+0.5--1
+& 1278 & 0.575 & 0.530
+& 1714 & 0.555 & 0.501
+& 0 & -- & -- \\
+
+1--2
+& 949 & 0.572 & 0.528
+& 5314 & 0.484 & 0.538
+& 0 & -- & -- \\
+
+2--5
+& 460 & 0.602 & 0.516
+& 12061 & 0.489 & 0.527
+& 14052 & 0.473 & 0.551 \\
+
+5--10
+& 78 & 0.439 & 0.684
+& 3811 & 0.439 & 0.649
+& 9189 & 0.392 & 0.611 \\
+
+$>$10
+& 42 & 0.503 & 0.619
+& 500 & 0.348 & 0.526
+& 821 & 0.520 & 0.482 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{Spatial features in block CV}
+\label{app:spatialfeatures_blockCV}
+
+\begin{table}[H]
+\centering
+\caption{Mean and pooled $R^2$ values for the different feature configurations under random and spatial cross-validation.}
+\label{tab:overall_performance}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{3}{c}{10 km + 2 km buffer} 
+& \multicolumn{3}{c}{Random CV} \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-7}
+Configuration & Mean & Pooled & Gain & Mean & Pooled & Gain \\
+\midrule
+Chemistry       & 0.4390 & 0.4864 &  0.0000 & 0.6734 & 0.6400 & 0.0000 \\
++ KNN C          & 0.3961 & 0.4415 & -0.0449 & 0.7176 & 0.6908 & 0.0508 \\
++ Geophysics     & 0.4578 & 0.5064 &  0.0200 & 0.7043 & 0.6806 & 0.0407 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Change in $R^2$ for the different feature configurations per target element.}
+\label{tab:individual_gains}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+& \multicolumn{2}{c}{Random CV} & \multicolumn{2}{c}{10 km + 2 km buffer} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+Target & + KNN C & + Geophysics & + KNN C & + Geophysics \\
+\midrule
+Cu ppm  &  0.042 & 0.035 & -0.048 & -0.006 \\
+Pb ppm  &  0.044 & 0.029 & -0.076 &  0.040 \\
+Zn ppm  &  0.064 & 0.045 & -0.013 &  0.007 \\
+Mo ppm  &  0.027 & 0.021 &  0.007 &  0.030 \\
+W ppm   &  0.038 & 0.023 & -0.009 &  0.017 \\
+Sb ppm  &  0.021 & 0.007 & -0.015 &  0.020 \\
+Ba ppm  &  0.100 & 0.058 & -0.066 &  0.035 \\
+Sr ppm  &  0.027 & 0.014 & -0.024 & -0.005 \\
+Cu/Pb   &  0.066 & 0.067 & -0.093 &  0.025 \\
+Cu/Zn   &  0.090 & 0.069 & -0.024 &  0.010 \\
+Mo/Pb   &  0.035 & 0.041 & -0.068 &  0.024 \\
+Mo/Sb   &  0.022 & 0.028 & -0.209 &  0.015 \\
+W/Pb    &  0.009 & 0.002 & -0.065 &  0.012 \\
+W/Sb    &  0.042 & 0.013 &  0.019 &  0.016 \\
+Ba/Sr   &  0.037 & 0.011 &  0.041 &  0.041 \\
+\midrule
+Targets helped & 15/15 & 15/15 & 3/15 & 13/15 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{\Rsq{} and Spearman correlation for each target under random and spatial cross-validation.}
+\label{tab:baseline_performance}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Target & Values & Random CV & 10 km + 2 km buffer & Gap
+& $\rho$ Random CV & $\rho$ 10 km + 2 km buffer \\
+\midrule
+Cu ppm  & 3586 & 0.738 & 0.585 & 0.154 & 0.845 & 0.754 \\
+Pb ppm  & 3140 & 0.690 & 0.528 & 0.162 & 0.823 & 0.738 \\
+Zn ppm  & 2462 & 0.731 & 0.529 & 0.202 & 0.835 & 0.711 \\
+Mo ppm  & 1669 & 0.687 & 0.506 & 0.181 & 0.752 & 0.625 \\
+W ppm   & 686  & 0.816 & 0.649 & 0.167 & 0.908 & 0.866 \\
+Sb ppm  & 538  & 0.902 & 0.774 & 0.128 & 0.901 & 0.850 \\
+Ba ppm  & 2171 & 0.633 & 0.181 & 0.452 & 0.690 & 0.514 \\
+Sr ppm  & 862  & 0.902 & 0.716 & 0.187 & 0.930 & 0.840 \\
+Cu/Pb   & 3010 & 0.518 & 0.284 & 0.234 & 0.693 & 0.468 \\
+Cu/Zn   & 2356 & 0.661 & 0.431 & 0.230 & 0.779 & 0.598 \\
+Mo/Pb   & 1596 & 0.609 & 0.428 & 0.181 & 0.799 & 0.724 \\
+Mo/Sb   & 487  & 0.677 & 0.258 & 0.419 & 0.777 & 0.593 \\
+W/Pb    & 599  & 0.667 & 0.450 & 0.217 & 0.831 & 0.784 \\
+W/Sb    & 409  & 0.664 & 0.227 & 0.437 & 0.750 & 0.639 \\
+Ba/Sr   & 491  & 0.669 & 0.322 & 0.347 & 0.730 & 0.439 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Accuracy Maps}
+\label{app:accuracymaps}
+
+\begin{table}[H]
+\centering
+\caption{Per-block mean absolute error (MAE) under 10 km spatial cross-validation with a 2 km buffer, alongside the three blocks with the highest and lowest errors.}
+\label{tab:per_block_mae}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{} l r r r
+    >{\raggedright\arraybackslash}X
+    >{\raggedright\arraybackslash}X @{}}
+\toprule
+ & & \multicolumn{2}{c}{MAE} & \multicolumn{2}{c}{Three blocks with the\ldots} \\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Target & Blocks & Median & Max & Highest MAE & Lowest MAE \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Concentrations (ppm)}} \\
+Cu & 59 & 0.511 & 1.129 & \blk{1.00}{8.02} \blk{1.01}{8.03} \blk{0.99}{7.99} & \blk{1.08}{7.97} \blk{1.09}{7.94} \blk{1.04}{8.10} \\
+Pb & 57 & 0.420 & 1.208 & \blk{1.07}{8.04} \blk{1.00}{8.02} \blk{1.00}{8.06} & \blk{1.03}{8.04} \blk{1.05}{8.04} \blk{1.00}{8.05} \\
+Zn & 50 & 0.348 & 0.995 & \blk{1.00}{8.06} \blk{1.01}{8.06} \blk{1.01}{8.07} & \blk{1.05}{8.00} \blk{1.10}{7.96} \blk{1.05}{8.01} \\
+Mo & 42 & 0.370 & 0.699 & \blk{1.11}{7.94} \blk{1.05}{8.08} \blk{1.02}{8.02} & \blk{1.05}{8.03} \blk{1.04}{8.10} \blk{1.04}{8.02} \\
+W  & 25 & 0.293 & 0.991 & \blk{1.10}{7.94} \blk{1.11}{7.94} \blk{1.08}{8.03} & \blk{1.07}{8.03} \blk{1.07}{8.00} \blk{1.05}{8.09} \\
+Sb & 20 & 0.391 & 0.802 & \blk{1.08}{8.03} \blk{1.06}{8.02} \blk{1.00}{8.02} & \blk{1.02}{8.02} \blk{1.09}{7.97} \blk{1.07}{8.00} \\
+Ba & 49 & 0.366 & 1.615 & \blk{1.01}{8.03} \blk{1.01}{8.06} \blk{1.08}{8.03} & \blk{1.04}{8.09} \blk{1.05}{8.10} \blk{1.01}{8.01} \\
+Sr & 23 & 0.397 & 0.822 & \blk{1.08}{8.03} \blk{1.01}{8.03} \blk{1.01}{8.06} & \blk{1.07}{8.00} \blk{1.01}{8.02} \blk{1.09}{7.96} \\
+\addlinespace
+\multicolumn{6}{@{}l}{\textit{Ratios}} \\
+Cu/Pb & 57 & 0.708 & 1.683 & \blk{1.01}{8.03} \blk{1.08}{8.03} \blk{1.00}{8.00} & \blk{1.01}{8.10} \blk{1.06}{8.05} \blk{1.09}{7.94} \\
+Cu/Zn & 50 & 0.561 & 1.258 & \blk{1.01}{8.07} \blk{1.00}{8.06} \blk{1.08}{8.03} & \blk{1.09}{7.94} \blk{1.03}{8.06} \blk{1.05}{8.00} \\
+Mo/Pb & 40 & 0.506 & 1.132 & \blk{1.01}{8.03} \blk{1.01}{8.06} \blk{1.06}{8.03} & \blk{1.04}{8.02} \blk{1.05}{8.03} \blk{1.10}{7.94} \\
+Mo/Sb & 18 & 0.511 & 0.875 & \blk{1.01}{8.03} \blk{1.06}{8.03} \blk{1.01}{8.06} & \blk{1.07}{8.03} \blk{1.07}{8.00} \blk{1.10}{7.96} \\
+W/Pb  & 22 & 0.698 & 2.340 & \blk{1.01}{8.03} \blk{1.06}{8.02} \blk{1.10}{7.94} & \blk{1.00}{8.05} \blk{1.00}{8.04} \blk{1.09}{7.97} \\
+W/Sb  & 17 & 0.415 & 1.521 & \blk{1.08}{8.03} \blk{1.01}{8.03} \blk{1.06}{8.02} & \blk{1.07}{8.03} \blk{1.09}{7.95} \blk{1.07}{8.00} \\
+Ba/Sr & 20 & 0.451 & 1.681 & \blk{1.01}{8.06} \blk{1.08}{8.03} \blk{1.06}{8.02} & \blk{1.07}{8.00} \blk{1.02}{8.02} \blk{1.07}{8.03} \\
+\midrule
+All targets & 87 & 0.474 & 1.305 & \blk{1.00}{8.08} \blk{1.00}{8.02} \blk{1.01}{8.03} & \blk{1.04}{8.01} \blk{1.04}{8.03} \blk{1.08}{7.97} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\section{Zonation map scores}
+\label{app:zonation}
+
+\begin{table}[H]
+\centering
+\caption{$R^2$ across the 15 targets for interpolation, gradient-boosting (HGB) and graph neural network (GNN) methods. HGB variants use coordinates only, or add geophysics, neighbour features or KNN-C features. The best score for each target is shown in bold.}
+\label{tab:mean_r2_comparison}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{} l RR RRRR RR @{}}
+\toprule
+ & \multicolumn{2}{c}{Interpolation} & \multicolumn{4}{c}{HGB} & \multicolumn{2}{c}{GNN} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-7}\cmidrule(l){8-9}
+Target & \hd{IDW} & \hd{Kriging} & \hd{Coord.} & \hd{+Geophys.} & \hd{+Neigh.} & \hd{+KNN-C} & \hd{SAGE} & \hd{GAT} \\
+\midrule
+\multicolumn{9}{@{}l}{\textit{Concentrations (ppm)}} \\
+Cu & -0.128 & \mathbf{-0.079} & -0.545 & -0.203 & -0.161 & -0.227 & -0.712 & -0.339 \\
+Pb & -0.318 & \mathbf{-0.188} & -0.337 & -0.300 & -0.238 & -0.348 & -0.809 & -0.476 \\
+Zn & -0.283 & \mathbf{-0.030} & -0.395 & -0.590 & -0.274 & -0.400 & -0.871 & -0.603 \\
+Mo & 0.080 & \mathbf{0.200} & -0.062 & 0.060 & -0.134 & -0.165 & -0.286 & -0.321 \\
+W  & \mathbf{0.391} & 0.296 & 0.098 & 0.316 & -0.150 & 0.021 & -14.073 & -0.071 \\
+Sb & -0.102 & \mathbf{0.297} & 0.054 & 0.138 & 0.035 & 0.002 & -0.592 & -0.263 \\
+Ba & -0.237 & -0.116 & \mathbf{-0.057} & -0.266 & -0.298 & -0.183 & -0.828 & -1.291 \\
+Sr & -0.181 & -0.331 & \mathbf{0.240} & -0.470 & -0.888 & -0.235 & -0.646 & -0.194 \\
+
+\addlinespace
+\multicolumn{9}{@{}l}{\textit{Ratios}} \\
+Cu/Pb & -0.185 & \mathbf{-0.131} & -0.340 & -0.280 & -0.217 & -0.270 & -0.309 & -0.497 \\
+Cu/Zn & \mathbf{-0.036} & -0.056 & -0.231 & -0.295 & -0.147 & -0.149 & -0.359 & -0.428 \\
+Mo/Pb & 0.028 & \mathbf{0.043} & -0.009 & -0.023 & -0.057 & -0.026 & -0.441 & -0.248 \\
+Mo/Sb & -0.730 & \mathbf{-0.258} & -0.826 & -0.601 & -0.544 & -0.365 & -0.661 & -0.329 \\
+W/Pb  & \mathbf{0.021} & -0.236 & -0.173 & -0.122 & -0.155 & -0.285 & -1.063 & -1.320 \\
+W/Sb  & -0.514 & \mathbf{-0.084} & -0.173 & -0.276 & -0.378 & -0.529 & -0.468 & -0.419 \\
+Ba/Sr & 0.292 & 0.347 & 0.300 & 0.305 & -0.066 & 0.158 & \mathbf{0.386} & -0.018 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Spearman $\rho$ across the 15 targets for interpolation, gradient-boosting (HGB) and graph neural network (GNN) methods. The best score for each target is shown in bold.}
+\label{tab:spearman_comparison}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{} l RR RRRR RR @{}}
+\toprule
+ & \multicolumn{2}{c}{Interpolation} & \multicolumn{4}{c}{HGB} & \multicolumn{2}{c}{GNN} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-7}\cmidrule(l){8-9}
+Target & \hd{IDW} & \hd{Kriging} & \hd{Coord.} & \hd{+Geophys.} & \hd{+Neigh.} & \hd{+KNN-C} & \hd{SAGE} & \hd{GAT} \\
+\midrule
+\multicolumn{9}{@{}l}{\textit{Concentrations (ppm)}} \\
+Cu & \mathbf{0.418} & 0.352 & 0.319 & 0.388 & 0.326 & 0.156 & 0.182 & 0.184 \\
+Pb & \mathbf{0.305} & 0.022 & 0.252 & 0.256 & 0.250 & 0.193 & 0.086 & 0.211 \\
+Zn & \mathbf{0.263} & 0.229 & 0.097 & 0.077 & 0.099 & 0.111 & 0.047 & 0.085 \\
+Mo & 0.327 & \mathbf{0.384} & 0.344 & 0.320 & 0.270 & 0.234 & 0.191 & 0.173 \\
+W  & 0.686 & \mathbf{0.726} & 0.584 & 0.701 & 0.481 & 0.517 & 0.301 & 0.621 \\
+Sb & 0.493 & \mathbf{0.575} & 0.514 & 0.449 & 0.426 & 0.433 & 0.176 & 0.287 \\
+Ba & \mathbf{0.292} & 0.148 & 0.278 & 0.103 & 0.164 & 0.221 & 0.054 & -0.036 \\
+Sr & 0.690 & 0.740 & \mathbf{0.787} & 0.496 & 0.369 & 0.672 & 0.683 & 0.732 \\
+\addlinespace
+\multicolumn{9}{@{}l}{\textit{Ratios}} \\
+Cu/Pb & 0.200 & -0.014 & 0.194 & 0.171 & 0.183 & 0.133 & \mathbf{0.226} & 0.122 \\
+Cu/Zn & \mathbf{0.357} & 0.288 & 0.350 & 0.245 & 0.315 & 0.280 & 0.254 & 0.303 \\
+Mo/Pb & 0.511 & 0.515 & 0.507 & 0.542 & 0.493 & \mathbf{0.551} & 0.453 & 0.537 \\
+Mo/Sb & 0.312 & 0.371 & 0.311 & \mathbf{0.393} & 0.103 & 0.193 & 0.370 & 0.167 \\
+W/Pb  & \mathbf{0.621} & 0.315 & 0.561 & 0.462 & 0.573 & 0.481 & 0.463 & 0.498 \\
+W/Sb  & 0.410 & 0.437 & 0.382 & 0.459 & 0.351 & 0.377 & 0.306 & \mathbf{0.462} \\
+Ba/Sr & 0.304 & 0.435 & \mathbf{0.453} & 0.452 & 0.437 & 0.369 & 0.370 & 0.134 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{Block-size and buffer sweeps}
+\label{app:spatial-sweeps}
+
 \begin{table}[H]
   \centering
-  \caption{Samples of East whole rock by the company that collected them.}
-  \label{tab:transfer-companies}
-  \begin{tabular}{lrrr}
+  \caption{Block-size sweep on East whole rock without a buffer and metrics calculated over the 15 targets of interest.}
+  \label{tab:ssweep}
+  \begin{tabular}{lrrrrr}
     \toprule
-    Company & Samples & Share (\%) & Years \\
+    $S$ (km) & Mean & Median & Pooled & Fold std & Distance (km) \\
     \midrule
-    Nordisk Mineselskab A/S & 3558 & 89.0 & 1967--1983 \\
-    Avannaa                 & 442  & 11.0 & 2011--2014 \\
+    Random CV & 0.718 & 0.693 & 0.691 & 0.036 & 0.000 \\
+    0.25 & 0.621 & 0.602 & 0.579 & 0.066 & 0.328 \\
+    0.5  & 0.600 & 0.613 & 0.562 & 0.088 & 0.457 \\
+    1    & 0.576 & 0.558 & 0.548 & 0.098 & 0.616 \\
+    2    & 0.542 & 0.548 & 0.525 & 0.106 & 1.099 \\
+    5    & 0.485 & 0.465 & 0.497 & 0.134 & 1.843 \\
+    10   & 0.429 & 0.400 & 0.481 & 0.165 & 2.891 \\
+    20   & 0.209 & 0.142 & 0.384 & 0.363 & 5.862 \\
     \bottomrule
   \end{tabular}
 \end{table}
-\end{changed}
+
+\begin{table}[H]
+  \centering
+  \caption{ Buffer sweep on East whole rock with \SI{10}{km} blocks and metrics calculated over the 15 targets of interest.}
+  \label{tab:bsweep}
+  \begin{tabular}{lrrrrrr}
+    \toprule
+    $B$ (km) & Mean & Median & Pooled & Fold std & Distance (km) & Removed (\%) \\
+    \midrule
+    0  & 0.429 & 0.400 & 0.481 & 0.165 & 2.891  & 0.0 \\
+    1  & 0.420 & 0.390 & 0.475 & 0.167 & 3.503  & 3.0 \\
+    2  & 0.396 & 0.397 & 0.442 & 0.169 & 4.581  & 8.9 \\
+    5  & 0.356 & 0.321 & 0.407 & 0.167 & 7.344  & 28.3 \\
+    10 & 0.131 & 0.164 & 0.255 & 0.363 & 13.701 & 61.1 \\
+    \bottomrule
+  \end{tabular}
+\end{table}

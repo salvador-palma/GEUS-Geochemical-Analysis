@@ -708,10 +708,467 @@
       \verb 10.2113/gsecongeo.58.8.1246
       \endverb
     \endentry
+    \entry{eilu2001primary}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=8d7eb5a023813d92a01096dfcb0cdb22}{%
+           family={Eilu},
+           familyi={E\bibinitperiod},
+           given={Pasi},
+           giveni={P\bibinitperiod}}}%
+        {{hash=8e5d48795b484fadd07f14aa236ef45f}{%
+           family={Groves},
+           familyi={G\bibinitperiod},
+           given={David\bibnamedelima I.},
+           giveni={D\bibinitperiod\bibinitdelim I\bibinitperiod}}}%
+      }
+      \strng{namehash}{b49ab767be82a80d724c57bca27e462e}
+      \strng{fullhash}{b49ab767be82a80d724c57bca27e462e}
+      \strng{fullhashraw}{b49ab767be82a80d724c57bca27e462e}
+      \strng{bibnamehash}{b49ab767be82a80d724c57bca27e462e}
+      \strng{authorbibnamehash}{b49ab767be82a80d724c57bca27e462e}
+      \strng{authornamehash}{b49ab767be82a80d724c57bca27e462e}
+      \strng{authorfullhash}{b49ab767be82a80d724c57bca27e462e}
+      \strng{authorfullhashraw}{b49ab767be82a80d724c57bca27e462e}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Geochemistry: Exploration, Environment, Analysis}
+      \field{number}{3}
+      \field{title}{Primary alteration and geochemical dispersion haloes of {Archaean} orogenic gold deposits in the {Yilgarn Craton}: the pre-weathering scenario}
+      \field{volume}{1}
+      \field{year}{2001}
+      \field{pages}{183\bibrangedash 200}
+      \range{pages}{18}
+      \verb{doi}
+      \verb 10.1144/geochem.1.3.183
+      \endverb
+    \endentry
+    \entry{isaaks1989}{book}{}{}
+      \name{author}{2}{}{%
+        {{hash=15ee32887822da1b4ffbc14709ee4cce}{%
+           family={Isaaks},
+           familyi={I\bibinitperiod},
+           given={Edward\bibnamedelima H.},
+           giveni={E\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+        {{hash=d23d3d2e545e6bba6264851f4e015045}{%
+           family={Srivastava},
+           familyi={S\bibinitperiod},
+           given={R.\bibnamedelimi Mohan},
+           giveni={R\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {New York}%
+      }
+      \list{publisher}{1}{%
+        {Oxford University Press}%
+      }
+      \strng{namehash}{63eb4356ca830d28824bbf983f48b752}
+      \strng{fullhash}{63eb4356ca830d28824bbf983f48b752}
+      \strng{fullhashraw}{63eb4356ca830d28824bbf983f48b752}
+      \strng{bibnamehash}{63eb4356ca830d28824bbf983f48b752}
+      \strng{authorbibnamehash}{63eb4356ca830d28824bbf983f48b752}
+      \strng{authornamehash}{63eb4356ca830d28824bbf983f48b752}
+      \strng{authorfullhash}{63eb4356ca830d28824bbf983f48b752}
+      \strng{authorfullhashraw}{63eb4356ca830d28824bbf983f48b752}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{An Introduction to Applied Geostatistics}
+      \field{year}{1989}
+    \endentry
+    \entry{lv2024geochemical}{article}{}{}
+      \name{author}{6}{}{%
+        {{hash=22500eca9a9a43dd83fe7c33232d66b2}{%
+           family={Lv},
+           familyi={L\bibinitperiod},
+           given={Songjian},
+           giveni={S\bibinitperiod}}}%
+        {{hash=88fe418ad39fc6ffe33568d31a6cc573}{%
+           family={Zhu},
+           familyi={Z\bibinitperiod},
+           given={Ying},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=32165ed8ffb4fd6b671241e6ec264826}{%
+           family={Cheng},
+           familyi={C\bibinitperiod},
+           given={Li},
+           giveni={L\bibinitperiod}}}%
+        {{hash=d24e3b6dd34d6c540ba05fd2000595fa}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Jingru},
+           giveni={J\bibinitperiod}}}%
+        {{hash=83966b8baee9980633ad7fb43a88195e}{%
+           family={Shen},
+           familyi={S\bibinitperiod},
+           given={Wenjie},
+           giveni={W\bibinitperiod}}}%
+        {{hash=ed44f4d574d54222a1b224a276700e5e}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Xingyuan},
+           giveni={X\bibinitperiod}}}%
+      }
+      \strng{namehash}{cbaccbeed30a5d74c2b767e25947f28f}
+      \strng{fullhash}{e67e676c6ae1d13993344a1bc22d620e}
+      \strng{fullhashraw}{e67e676c6ae1d13993344a1bc22d620e}
+      \strng{bibnamehash}{cbaccbeed30a5d74c2b767e25947f28f}
+      \strng{authorbibnamehash}{cbaccbeed30a5d74c2b767e25947f28f}
+      \strng{authornamehash}{cbaccbeed30a5d74c2b767e25947f28f}
+      \strng{authorfullhash}{e67e676c6ae1d13993344a1bc22d620e}
+      \strng{authorfullhashraw}{e67e676c6ae1d13993344a1bc22d620e}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Science of the Total Environment}
+      \field{title}{Evaluation of the prediction effectiveness for geochemical mapping using machine learning methods: A case study from northern Guangdong Province in China}
+      \field{volume}{927}
+      \field{year}{2024}
+      \field{pages}{172223}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1016/j.scitotenv.2024.172223
+      \endverb
+    \endentry
+    \entry{grinsztajn2022}{inproceedings}{}{}
+      \name{author}{3}{}{%
+        {{hash=3cbce71ea99fefab28b3a1f15c56086e}{%
+           family={Grinsztajn},
+           familyi={G\bibinitperiod},
+           given={Léo},
+           giveni={L\bibinitperiod}}}%
+        {{hash=b3a56e54ad6b57a9b6e2d9cd76c329ab}{%
+           family={Oyallon},
+           familyi={O\bibinitperiod},
+           given={Edouard},
+           giveni={E\bibinitperiod}}}%
+        {{hash=cfa3239dded54488f9a82a5718d5b927}{%
+           family={Varoquaux},
+           familyi={V\bibinitperiod},
+           given={Gaël},
+           giveni={G\bibinitperiod}}}%
+      }
+      \strng{namehash}{ed4d997d878c48f754c0a0ed32f81c2c}
+      \strng{fullhash}{ed4d997d878c48f754c0a0ed32f81c2c}
+      \strng{fullhashraw}{ed4d997d878c48f754c0a0ed32f81c2c}
+      \strng{bibnamehash}{ed4d997d878c48f754c0a0ed32f81c2c}
+      \strng{authorbibnamehash}{ed4d997d878c48f754c0a0ed32f81c2c}
+      \strng{authornamehash}{ed4d997d878c48f754c0a0ed32f81c2c}
+      \strng{authorfullhash}{ed4d997d878c48f754c0a0ed32f81c2c}
+      \strng{authorfullhashraw}{ed4d997d878c48f754c0a0ed32f81c2c}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Advances in Neural Information Processing Systems (NeurIPS), Datasets and Benchmarks Track}
+      \field{title}{Why Do Tree-Based Models Still Outperform Deep Learning on Typical Tabular Data?}
+      \field{year}{2022}
+    \endentry
+    \entry{white2013}{book}{}{}
+      \name{author}{1}{}{%
+        {{hash=fc98d4b5e4a9d820b9f363ed22eb8fc7}{%
+           family={White},
+           familyi={W\bibinitperiod},
+           given={William\bibnamedelima M.},
+           giveni={W\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Chichester}%
+      }
+      \list{publisher}{1}{%
+        {Wiley-Blackwell}%
+      }
+      \strng{namehash}{fc98d4b5e4a9d820b9f363ed22eb8fc7}
+      \strng{fullhash}{fc98d4b5e4a9d820b9f363ed22eb8fc7}
+      \strng{fullhashraw}{fc98d4b5e4a9d820b9f363ed22eb8fc7}
+      \strng{bibnamehash}{fc98d4b5e4a9d820b9f363ed22eb8fc7}
+      \strng{authorbibnamehash}{fc98d4b5e4a9d820b9f363ed22eb8fc7}
+      \strng{authornamehash}{fc98d4b5e4a9d820b9f363ed22eb8fc7}
+      \strng{authorfullhash}{fc98d4b5e4a9d820b9f363ed22eb8fc7}
+      \strng{authorfullhashraw}{fc98d4b5e4a9d820b9f363ed22eb8fc7}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{isbn}{978-0-470-65668-6}
+      \field{title}{Geochemistry}
+      \field{year}{2013}
+    \endentry
+    \entry{blundy2003partitioning}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=d7b4654ae99ddde8914cade2b75f30f0}{%
+           family={Blundy},
+           familyi={B\bibinitperiod},
+           given={Jon},
+           giveni={J\bibinitperiod}}}%
+        {{hash=ad216db30fd9d1992f3ea1568548683a}{%
+           family={Wood},
+           familyi={W\bibinitperiod},
+           given={Bernard},
+           giveni={B\bibinitperiod}}}%
+      }
+      \strng{namehash}{dfdd32aad938f6be19c448958048d553}
+      \strng{fullhash}{dfdd32aad938f6be19c448958048d553}
+      \strng{fullhashraw}{dfdd32aad938f6be19c448958048d553}
+      \strng{bibnamehash}{dfdd32aad938f6be19c448958048d553}
+      \strng{authorbibnamehash}{dfdd32aad938f6be19c448958048d553}
+      \strng{authornamehash}{dfdd32aad938f6be19c448958048d553}
+      \strng{authorfullhash}{dfdd32aad938f6be19c448958048d553}
+      \strng{authorfullhashraw}{dfdd32aad938f6be19c448958048d553}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Earth and Planetary Science Letters}
+      \field{number}{3--4}
+      \field{title}{Partitioning of trace elements between crystals and melts}
+      \field{volume}{210}
+      \field{year}{2003}
+      \field{pages}{383\bibrangedash 397}
+      \range{pages}{15}
+      \verb{doi}
+      \verb 10.1016/S0012-821X(03)00129-8
+      \endverb
+    \endentry
+    \entry{hoskin2003zircon}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=f645d65b61b05d2d8fec419bfd98aa49}{%
+           family={Hoskin},
+           familyi={H\bibinitperiod},
+           given={Paul\bibnamedelimb W.\bibnamedelimi O.},
+           giveni={P\bibinitperiod\bibinitdelim W\bibinitperiod\bibinitdelim O\bibinitperiod}}}%
+        {{hash=dc252892c422b58b1fdfde3f5135b357}{%
+           family={Schaltegger},
+           familyi={S\bibinitperiod},
+           given={Urs},
+           giveni={U\bibinitperiod}}}%
+      }
+      \strng{namehash}{e7303e2286ff19a5303ab6c7c4215637}
+      \strng{fullhash}{e7303e2286ff19a5303ab6c7c4215637}
+      \strng{fullhashraw}{e7303e2286ff19a5303ab6c7c4215637}
+      \strng{bibnamehash}{e7303e2286ff19a5303ab6c7c4215637}
+      \strng{authorbibnamehash}{e7303e2286ff19a5303ab6c7c4215637}
+      \strng{authornamehash}{e7303e2286ff19a5303ab6c7c4215637}
+      \strng{authorfullhash}{e7303e2286ff19a5303ab6c7c4215637}
+      \strng{authorfullhashraw}{e7303e2286ff19a5303ab6c7c4215637}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Reviews in Mineralogy and Geochemistry}
+      \field{number}{1}
+      \field{title}{The composition of zircon and igneous and metamorphic petrogenesis}
+      \field{volume}{53}
+      \field{year}{2003}
+      \field{pages}{27\bibrangedash 62}
+      \range{pages}{36}
+      \verb{doi}
+      \verb 10.2113/0530027
+      \endverb
+    \endentry
+    \entry{lecumberri2017tungsten}{article}{}{}
+      \name{author}{5}{}{%
+        {{hash=3325d7cc0c56231167a300f8a49f24fb}{%
+           family={Lecumberri-Sanchez},
+           familyi={L\bibinithyphendelim S\bibinitperiod},
+           given={Pilar},
+           giveni={P\bibinitperiod}}}%
+        {{hash=945abc2c99ea476751d865602f2e10bb}{%
+           family={Vieira},
+           familyi={V\bibinitperiod},
+           given={Romeu},
+           giveni={R\bibinitperiod}}}%
+        {{hash=27d711ec8cb0c6729af3cc598ceb19f1}{%
+           family={Heinrich},
+           familyi={H\bibinitperiod},
+           given={Christoph\bibnamedelima A.},
+           giveni={C\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=ec8bd0a285eeeee5b8db97dd1f1ddd20}{%
+           family={Pinto},
+           familyi={P\bibinitperiod},
+           given={Filipe},
+           giveni={F\bibinitperiod}}}%
+        {{hash=a2d26eb15e26e327a80674083bea329f}{%
+           family={Wälle},
+           familyi={W\bibinitperiod},
+           given={Markus},
+           giveni={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{98718781078915ca1c19021045957ac4}
+      \strng{fullhash}{4940d986bf5e450d4a094c678d85afb6}
+      \strng{fullhashraw}{4940d986bf5e450d4a094c678d85afb6}
+      \strng{bibnamehash}{98718781078915ca1c19021045957ac4}
+      \strng{authorbibnamehash}{98718781078915ca1c19021045957ac4}
+      \strng{authornamehash}{98718781078915ca1c19021045957ac4}
+      \strng{authorfullhash}{4940d986bf5e450d4a094c678d85afb6}
+      \strng{authorfullhashraw}{4940d986bf5e450d4a094c678d85afb6}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Geology}
+      \field{number}{7}
+      \field{title}{Fluid-rock interaction is decisive for the formation of tungsten deposits}
+      \field{volume}{45}
+      \field{year}{2017}
+      \field{pages}{579\bibrangedash 582}
+      \range{pages}{4}
+      \verb{doi}
+      \verb 10.1130/G38974.1
+      \endverb
+    \endentry
+    \entry{ANDERSON20123Antimony}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=1ca0dd65d6148b77f19826062c361913}{%
+           family={Anderson},
+           familyi={A\bibinitperiod},
+           given={Corby\bibnamedelima G.},
+           giveni={C\bibinitperiod\bibinitdelim G\bibinitperiod}}}%
+      }
+      \strng{namehash}{1ca0dd65d6148b77f19826062c361913}
+      \strng{fullhash}{1ca0dd65d6148b77f19826062c361913}
+      \strng{fullhashraw}{1ca0dd65d6148b77f19826062c361913}
+      \strng{bibnamehash}{1ca0dd65d6148b77f19826062c361913}
+      \strng{authorbibnamehash}{1ca0dd65d6148b77f19826062c361913}
+      \strng{authornamehash}{1ca0dd65d6148b77f19826062c361913}
+      \strng{authorfullhash}{1ca0dd65d6148b77f19826062c361913}
+      \strng{authorfullhashraw}{1ca0dd65d6148b77f19826062c361913}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{Globally, the primary production of antimony is now isolated to a few countries and is dominated by China. As such it is currently deemed a critical and strategic material for modern society. The metallurgical principles utilized in antimony production are wide ranging. This paper will outline the mineral processing, pyrometallurgical, hydrometallurgical and electrometallurgical concepts used in the industrial primary production of antimony. As well an overview of the occurrence, reserves, end uses, production, and quality will be provided.}
+      \field{issn}{0009-2819}
+      \field{journaltitle}{Geochemistry}
+      \field{note}{Antimony}
+      \field{title}{The metallurgy of antimony}
+      \field{volume}{72}
+      \field{year}{2012}
+      \field{pages}{3\bibrangedash 8}
+      \range{pages}{6}
+      \verb{doi}
+      \verb https://doi.org/10.1016/j.chemer.2012.04.001
+      \endverb
+      \verb{urlraw}
+      \verb https://www.sciencedirect.com/science/article/pii/S0009281912000293
+      \endverb
+      \verb{url}
+      \verb https://www.sciencedirect.com/science/article/pii/S0009281912000293
+      \endverb
+      \keyw{Antimony,Stibnite,Tetrahedrite,Pyrometallurgy,Hydrometallurgy,Electrometallurgy,Mineral processing,Extractive metallurgy,Production}
+    \endentry
+    \entry{tan2023molybdenite}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=beda3b94ef77a7d79396e6d6e59992b4}{%
+           family={Tan},
+           familyi={T\bibinitperiod},
+           given={Mao},
+           giveni={M\bibinitperiod}}}%
+        {{hash=94278dff5fd0eb850dd2bd2329d76561}{%
+           family={Huang},
+           familyi={H\bibinitperiod},
+           given={Xiaowen},
+           giveni={X\bibinitperiod}}}%
+        {{hash=9d69df9ab39f8881ec4f6d75ddaeb12f}{%
+           family={Meng},
+           familyi={M\bibinitperiod},
+           given={Yumiao},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=481b915999f87bbbcd37ef11ee58718b}{%
+           family={Tan},
+           familyi={T\bibinitperiod},
+           given={Houmingrui},
+           giveni={H\bibinitperiod}}}%
+      }
+      \strng{namehash}{5d47a3545014225f64ac9a9c5d5cc95a}
+      \strng{fullhash}{16edc662ba648ec2ea50dce16f0dc837}
+      \strng{fullhashraw}{16edc662ba648ec2ea50dce16f0dc837}
+      \strng{bibnamehash}{5d47a3545014225f64ac9a9c5d5cc95a}
+      \strng{authorbibnamehash}{5d47a3545014225f64ac9a9c5d5cc95a}
+      \strng{authornamehash}{5d47a3545014225f64ac9a9c5d5cc95a}
+      \strng{authorfullhash}{16edc662ba648ec2ea50dce16f0dc837}
+      \strng{authorfullhashraw}{16edc662ba648ec2ea50dce16f0dc837}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Minerals}
+      \field{number}{1}
+      \field{title}{Trace Element Composition of Molybdenite: Deposit Type Discrimination and Limitations}
+      \field{volume}{13}
+      \field{year}{2023}
+      \field{pages}{114}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.3390/min13010114
+      \endverb
+    \endentry
+    \entry{sillitoe2010porphyry}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=532c08c19d5fa90ec0b02ad00487b6e7}{%
+           family={Sillitoe},
+           familyi={S\bibinitperiod},
+           given={Richard\bibnamedelima H.},
+           giveni={R\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+      }
+      \strng{namehash}{532c08c19d5fa90ec0b02ad00487b6e7}
+      \strng{fullhash}{532c08c19d5fa90ec0b02ad00487b6e7}
+      \strng{fullhashraw}{532c08c19d5fa90ec0b02ad00487b6e7}
+      \strng{bibnamehash}{532c08c19d5fa90ec0b02ad00487b6e7}
+      \strng{authorbibnamehash}{532c08c19d5fa90ec0b02ad00487b6e7}
+      \strng{authornamehash}{532c08c19d5fa90ec0b02ad00487b6e7}
+      \strng{authorfullhash}{532c08c19d5fa90ec0b02ad00487b6e7}
+      \strng{authorfullhashraw}{532c08c19d5fa90ec0b02ad00487b6e7}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Economic Geology}
+      \field{number}{1}
+      \field{title}{Porphyry Copper Systems}
+      \field{volume}{105}
+      \field{year}{2010}
+      \field{pages}{3\bibrangedash 41}
+      \range{pages}{39}
+      \verb{doi}
+      \verb 10.2113/gsecongeo.105.1.3
+      \endverb
+    \endentry
+    \entry{hanor2000}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=f554a346efbaa9032df623d0f97e68fb}{%
+           family={Hanor},
+           familyi={H\bibinitperiod},
+           given={Jeffrey\bibnamedelima S.},
+           giveni={J\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+      }
+      \strng{namehash}{f554a346efbaa9032df623d0f97e68fb}
+      \strng{fullhash}{f554a346efbaa9032df623d0f97e68fb}
+      \strng{fullhashraw}{f554a346efbaa9032df623d0f97e68fb}
+      \strng{bibnamehash}{f554a346efbaa9032df623d0f97e68fb}
+      \strng{authorbibnamehash}{f554a346efbaa9032df623d0f97e68fb}
+      \strng{authornamehash}{f554a346efbaa9032df623d0f97e68fb}
+      \strng{authorfullhash}{f554a346efbaa9032df623d0f97e68fb}
+      \strng{authorfullhashraw}{f554a346efbaa9032df623d0f97e68fb}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Reviews in Mineralogy and Geochemistry}
+      \field{number}{1}
+      \field{title}{Barite--Celestine Geochemistry and Environments of Formation}
+      \field{volume}{40}
+      \field{year}{2000}
+      \field{pages}{193\bibrangedash 275}
+      \range{pages}{83}
+      \verb{doi}
+      \verb 10.2138/rmg.2000.40.4
+      \endverb
+    \endentry
   \enddatalist
-  \missing{hanor2000}
-  \missing{isaaks1989}
-  \missing{white2013}
 \endrefsection
 \endinput
 

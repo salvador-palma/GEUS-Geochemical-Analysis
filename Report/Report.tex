@@ -10,7 +10,7 @@
 \usepackage{booktabs}
 \usepackage{multirow}
 \usepackage{tabularx}
-
+\usepackage[version=4]{mhchem}
 \usepackage{longtable}
 \usepackage{microtype}
 \usepackage{graphicx}
@@ -83,9 +83,11 @@
 \end{titlepage}
 
 \begin{abstract}
-\begin{changed}
-Machine learning on public GEUS geochemistry is evaluated on two problems: predicting a missing element from the rest of a sample's chemistry, and predicting chemistry in places where nobody sampled. On the first, gradient-boosted trees reach a mean \Rsq{} of about \num{0.80} on whole rock\old{ and \mbox{\num{0.87}} on stream sediment} from a sample's own chemistry alone, and spatial context (neighbours, coordinates, geophysics) adds at most \num{0.015} on average, mostly to chemically isolated elements. A graph neural network does not improve on a hand-built neighbour mean. On the second, spatial block cross-validation on an East Greenland whole rock dataset shows that random cross-validation is optimistic: the same model drops from \num{0.72} to \num{0.43} mean \Rsq{} with \SI{10}{km} blocks, neighbour features turn harmful, and without the sample's own chemistry no method maps most ore metals better than their mean. \old{The pattern follows the Goldschmidt element families: rare earths and rock-forming elements are predictable, sulphide-hosted ore metals are not.} For mapping, the geostatistical baseline (kriging, IDW) is not beaten by machine learning. Per element, the pattern broadly follows the host minerals: rare earths and Sr, which sit in rock-forming minerals, are predictable, while the sulphide-hosted ore metals Cu, Pb and Zn vary over short distances and cannot be mapped.
-\end{changed}
+
+Machine learning on public GEUS whole-rock datasets is evaluated in two problems: predicting a missing element from the rest of a sample's chemistry, and predicting chemistry where no samples exist. On the first, gradient-boosted trees reach a mean \Rsq{} of 0.80, with extra spatial context (i.e. neighbours, coordinates, geophysical information) adding at most 0.015 on average, with effects being stronger on chemically isolated elements. Additionally, a learned neighborhood aggregation with graph neural networks does not beat a hand-built encoding. On the second, spatial cross-validation shows that random cross-validation is optimistic, as the same model drops from 0.72 to 0.43 mean \Rsq{} when faced with a \SI{10}{km} block division and neighbour features turn harmful. For zonation mapping, no machine learning method beats the geostatistical baseline (kriging and IDW) in terms of mean \Rsq{}. Per element, Sr, W, and Sb, which vary smoothly in space, can be ranked well enough to be mapped (Spearman $\rho \geq 0.5$), while Cu, Pb, Zn, and Mo cannot, despite being predictable when chemistry is available.
+
+
+
 \end{abstract}
 
 \tableofcontents
@@ -104,13 +106,15 @@ The project was organized around two major problems:
 \begin{description}
     \item[RQ1 --- missing geochemistry.] How accurately can machine learning predict an element in a sample that was not measured given the remaining geochemistry?
     
-    \item[RQ2 --- unexplored regions.] How accurately can machine learning predict an element in a geological location without any geochemical measurements, that is, without its own geochemistry?  
+    \item[RQ2 --- unexplored regions.] How accurately can machine learning predict, both with and without chemistry, an element in a geological location without any nearby samples?  
 \end{description}
 
 \subsection{Elements of interest}
 \label{sec:elements}
 
-Averaging results over many targets can be misleading when it comes to which elements actually perform well. Therefore, this report follows eight elements of interest in particular (\Cref{tab:elements}). The Goldschmidt classification \parencite{goldschmidt1937} groups elements by their preferred host phases. In this project we used the following groups: Lithophile elements are strongly affine with oxygen and tend to concentrate in silicate minerals; Chalcophile elements have a strong affinity for sulfur; and Siderophile elements with metallic iron \parencite{robb2005}. \todo{Literature review on mining origin of targets}. More than half of these are considered to be critical raw materials by the European Union \parencite{eu_crm2023}.
+Averaging results over many targets can be misleading when it comes to which elements actually perform well. Therefore, this report follows eight elements of interest in particular (\Cref{tab:elements}). The Goldschmidt classification \parencite{goldschmidt1937} groups elements by their preferred host phases. In this project we used the following groups: Lithophile elements are strongly affine with oxygen and tend to concentrate in silicate minerals; Chalcophile elements have a strong affinity for sulfur; and Siderophile elements with metallic iron \parencite{robb2005}. More than half of these are considered to be critical raw materials by the European Union \parencite{eu_crm2023}. 
+
+The reason why these particular elements and the ratios between them matter is to investigate the epithermal vein systems associated with magmatic intrusions. Which is important for the presence of metals such as Cu, Pb, and Zn, as well as their relationship with other elements like Mo, W, Sb, Ba, and Sr. Then, the ratios can be helpful in metal zonation, as Mo is associated with magmatic rocks, while the metals are associated with quartz veins and hot fluids deposited far from the magmatic rocks.
 
 
 % preamble: \usepackage{booktabs, tabularx, array}
@@ -152,9 +156,6 @@ Sr & Lithophile  & celestite    & Sulphate & ceramic magnets, pyrotechnics, glas
 \end{tabularx}
 \end{table}
 
-
-
-\todo{Understand why the ratios matter (ask Pierpaolo maybe)}
 
 
 \subsection{Contributions}
@@ -297,7 +298,10 @@ Three geophysical attributes were added to each entry of both datasets: Magnetic
 \subsection{Models}
 \label{sec:models}
 
-Gradient-boosted decision trees remain one of the strongest machine learning methods on tabular data with this size and heterogeneity. The main model is the histogram-based gradient boosting (HGB) implementation in scikit-learn \parencite{pedregosa2011,ke2017lightgbm}. As a comparison, a simple random forest (RF) \parencite{breiman2001} and an XGBoost (XGB)\parencite{chen2016xgboost} model are also run on the same pipeline for the initial experiments, to check that the conclusions are not an artifact of model bias.
+Gradient-boosted decision trees remain one of the strongest machine learning methods on tabular data with this size and heterogeneity. The main model is the histogram-based gradient boosting (HGB) implementation in scikit-learn \parencite{pedregosa2011,ke2017lightgbm}. As a comparison, a simple random forest (RF) \parencite{breiman2001} and an XGBoost (XGB)\parencite{chen2016xgboost} model are also run on the same pipeline for the initial experiments, to check that the conclusions are not an artifact of model bias. 
+
+HGB uses 200 boosting iterations and otherwise default library settings. RF uses 200 trees, the same as XGB with $\eta = 0.1$ and $\texttt{max\_depth} = 6$, all with the same random seed $42$. No hyperparameter tuning was done.
+
 
 \subsection{Graph neural network}
 \label{sec:gnnmethod}
@@ -310,6 +314,8 @@ The node features are the sample's own elements.
 Since the network cannot consume NaN values, each element has two channels: A value channel where it is zero whenever the original value is NaN; And a presence/absence channel to serve as a flag.
 
 Two different architectures are compared: A GraphSAGE \parencite{hamilton2017}, which is distance-blind by construction, and a graph attention network (GAT)  \parencite{velickovic2018}, that computes attention weights per edge from the distance, which is something the previous KNN variants were missing. Other than this structural distinction, both use two message-passing layers of width 64, a skip connection from the node's features to a two-layer head, dropout \num{0.1}, and the Adam optimizer at learning rate $10^{-2}$ with $10^{-4}$ weight decay.
+
+Hyperparameters are defined as $\texttt{max\_epochs} = 2000$ and early stopping with $\texttt{patience}=150$ on 10\,\% of training samples. Just like in the tree-based models, no further hyperparameter optimization was done.
 
 \subsection{Spatial block cross-validation}
 \label{sec:spatialcv}
@@ -330,7 +336,11 @@ Therefore, a test sample never shares a block with a training one. However, sinc
 \subsection{Zonation mapping}
 \label{sec:zonationmethod}
 
-A zonation map predicts a target where no chemistry is available for inference. Only location, geophysical maps, and nearby samples (if any) can be used for this problem. On the same pipeline, six methods are compared for zonation mapping: inverse distance weighting (IDW) and kriging \parencite{matheron1963} as geostatistical baselines, the two GNNs of \Cref{sec:gnnmethod}, and three HGB models with different feature sets (position, position + geophysics, and position + geophysics + neighbors). The maps are drawn over a 1\,km grid only within 5\,km of an existing sample. 
+A zonation map predicts a target where no chemistry is available for inference. Only location, geophysical maps, and nearby samples (if any) can be used for this problem. On the same pipeline, eight methods are compared for zonation mapping: inverse distance weighting (IDW) and kriging \parencite{matheron1963} as geostatistical baselines, the two GNNs of \Cref{sec:gnnmethod}, and four HGB models with different feature sets (position, position + geophysics, and position + geophysics + neighbors, position + geophysics + IDW information). The maps are drawn over a 1\,km grid only within 5\,km of an existing sample. As zonation maps are mainly useful for deciding where to sample next rather than for exact values, only maps that obtain a Spearman $\rho \geq 0.5$ will be considered to be mappable, and the accompanying \Rsq{} will be used to judge whether the exact values can also be trusted. The value for the $\rho$ cutoff is merely a practical choice, not a strict boundary this report imposes.
+
+
+
+
 
 
 
@@ -340,7 +350,7 @@ A zonation map predicts a target where no chemistry is available for inference. 
 \subsection{The geochemistry baseline}
 \label{sec:baseline}
 
-Predicting a held-out element only from a sample's remaining elements reaches a mean \Rsq{} of \num{0.7983} on whole rock (48 targets). This is the baseline number every method from now on must improve upon. However, observing the results only by the mean \Rsq{} can be misleading, as elements with more samples end up skewing it towards them. To partially cover that, in \Cref{tab:tabularRes}, the median and pooled variants are also presented. The first two metrics are pretty straightforward to understand and are computed over the several \Rsq{} scores for each element. On the other hand, the latter one is the application of the \Rsq{} formula over all samples for all elements.
+Predicting a held-out element only from a sample's remaining elements reaches a mean \Rsq{} of \num{0.7983} on whole rock (48 targets). This is the baseline number every method from now on must improve upon. However, observing the results only by the mean \Rsq{} can be misleading, as elements that get very high or very low scores can pull it, hiding the real differences. To partially address that, in \Cref{tab:tabularRes}, the median and pooled variants are also presented. The first two metrics are pretty straightforward to understand and are computed over the several \Rsq{} scores for each element. On the other hand, the latter one is the application of the \Rsq{} formula over all samples for all elements.
 
 \begin{table}[htbp]
 \centering
@@ -363,7 +373,7 @@ Pooled & \num{0.7809} & \num{0.7927} & $\mathbf{0.7963}$ \\
 \subsection{Rock-specific models}
 \label{sec:rocktype}
 
-The metadata on the whole rock dataset describes each entry's rock by composition, grain, origin, and setting, totaling 66 combinations. Certain combinations have enough samples to train separate models, for example, felsic plutonic rocks (granite), with about 700 samples (\Cref{app:rock_types}). On every one of them, the model trained on all rock types predicts better than the rock-specific one: for granite specifically, \num{0.764} vs \num{0.706} \Rsq{}, and on average, \num{0.799} vs \num{0.748}. Furthermore, adding the rock type as input to the general model does not contribute significantly (\num{0.764} to \num{0.767} on granite, \num{0.7987} to \num{0.8004} on average), so the general model already uses geochemistry to infer the type information. Given these results, all models from now on are trained on all rock types.
+The metadata on the whole rock dataset describes each entry's rock by composition, grain, origin, and setting, totaling 66 combinations. Certain combinations have enough samples to train separate models, for example, felsic plutonic rocks (granite), with about 700 samples (\Cref{app:rock_types}). On every one of them, the model trained on all rock types predicts better than the rock-specific one: for granite specifically, \num{0.764} vs \num{0.706} \Rsq{}, and on average, \num{0.7484} vs \num{0.6585}, respectively. Furthermore, adding the rock type as input to the general model does not contribute significantly (\num{0.764} to \num{0.767} on granite, \num{0.7484} to \num{0.7507} on average), so the general model already uses geochemistry to infer the type information. Given these results, all models from now on are trained on all rock types.
 
 
 \subsection{Methods of integrating neighbor information}
@@ -433,7 +443,7 @@ Coordinates outscore geophysics (\num{0.348} against \num{0.323}). Essentially, 
 All \Rsq{} metrics reported in the results above still make it hard to understand the improvement (or lack of) in different elements. By binning the targets based on their initial baseline score, we can properly verify that the elements with weaker baseline scores do benefit more from additional data, especially regarding the surrounding neighborhood (\Cref{fig:difficulty}).
 
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.9\textwidth]{difficulty.png}
 \caption[Gain stratified by baseline difficulty]{
@@ -444,13 +454,10 @@ Mean improvement over own chemistry, with target elements binned by their baseli
 
 Neighbors are worth, on average $+0.0494$ to the eight whole-rock targets with a baseline $< 0.70$, with a mean baseline of \num{0.5920}. However, with a baseline $> 0.95$, the increase in information only contributes $0.0009$ for the three whole-rock targets. 
 
-This result explains why any \Rsq{} metric over such an extended target set can be misleading: Gain from neighbor information under $0.01$ occurs in $28$ out of $48$ ($58\%$) target elements, essentially omitting large gains for the few elements that end up benefiting.
+This result explains why any \Rsq{} metric over such an extended target set can be misleading, as most elements gain little from neighbor information, hiding the ones that benefit considerably.
 
 
-(\Cref{tab:pathfinders}). 
-
-
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \caption[Elements with the largest neighbour and geophysics gain]{The ten elements on whole rock with the largest gain over own chemistry from neighbor features ($k=20$) and from geophysical features.}
 \label{tab:pathfinders}
@@ -476,7 +483,8 @@ U  & $+0.018$ & Ag    & $+0.011$ \\
 
 Furthermore, the elements that benefit the most from the integration of neighbors and geophysics are not an arbitrary assortment: The five elements that gain more with either neighbors or geophysics are the same, that is, gold, arsenic, antimony, caesium and sulphur. Copper and uranium also appear in both top tens. 
 
-Most of these are classified as chalcophile (As, Sb, Pb, Zn, and S) in the Goldschmidt system, which concentrate into localized hydrothermal halos, forming distinct clusters and leaving strong magnetic, thermal, and structural signs that are detectable by the inclusion of KNN and geophysics. \todo{Literature Backup}. 
+
+Most of these are classified as chalcophile (As, Sb, Pb, Zn, and S) in the Goldschmidt system. A possible explanation for the big neighbor gain is that hydrothermal deposits can be surrounded by geochemical haloes: around gold deposits, for example, Au, As, and Sb are enriched up to hundreds of meters away from the ore \cite{eilu2001primary}. Therefore, nearby samples may carry vital information that the sample's own chemistry is lacking.
 
 
 
@@ -489,7 +497,6 @@ In \Cref{sec:difficulty}, I reported on how elements with a weaker baseline tend
 For each element, take the strongest Spearman correlation $|\rho|$ it has out of all the elements and call it \emph{companion strength}. Essentially, how good of a proxy the sample already carries for a specific element.
 
 
-Most of them are chalcophile (As, Sb, Pb, Zn, S) or otherwise lack a strong partner element (Au, U, Cs). They are the chemically isolated elements of \Cref{sec:isolation}, for which the sample's own chemistry is a poor proxy (\Cref{ch:geology}).
 
 \begin{figure}[htbp]
 \centering
@@ -501,7 +508,7 @@ Most of them are chalcophile (As, Sb, Pb, Zn, S) or otherwise lack a strong part
 This companion strength fairly predicts the baseline ($r= 0.77$)(\Cref{fig:isolation}). 
 Splitting the target elements by whether they have any partner above $\rho=0.8$ into \emph{isolated} and \emph{accompanied} elements creates an interesting result: Accompanied elements have a baseline of $0.8639$, with a neighbor gain of $0.0042$, while isolated elements average $0.7380$ with a neighbor gain of $0.0234$. This increase in neighbor gain is about \num{5.6} times higher for isolated than for accompanied elements, with $25 \text{ out of  }48$ $(52\%)$ isolated.
 
-What this exposes is a substitution. The elements at the top-right (\Cref{fig:isolation}) track each other almost perfectly (Ce--Pr $\rho = 0.995$, Ho--Er $\rho = 0.993$), and have several strong companions that are also accompanied elements. These elements are therefore largely predictable in the absence of the target element, making the neighborhood information unneeded. The elements at the lower-left have no such proxy: lead's best companion is rubidium with $\rho = 0.445$, gold's is praseodymium at $\rho = -0.495$, and antimony's is arsenic at $\rho = 0.507$ (\Cref{app:companion-strength}).
+What this exposes is a substitution. The elements at the top-right (\Cref{fig:isolation}) track each other almost perfectly (Ce--Pr $\rho = 0.995$, Y--Ho $\rho = 0.988$), and have several strong companions that are also accompanied elements. These elements are therefore largely predictable in the absence of the target element, making the neighborhood information unneeded. The elements at the lower-left have no such proxy: lead's best companion is rubidium with $\rho = 0.445$, gold's is praseodymium at $\rho = -0.495$, and antimony's is arsenic at $\rho = 0.507$ (\Cref{app:companion-strength}).
 
 Tying together the previous sections, in random cross-validation, spatial context is worth something where the sample's own chemistry does not have a good proxy for the target.
 
@@ -586,7 +593,7 @@ This second part asks whether the models from before still work when the test sa
 \subsection{Spatial leakage in Random CV}
 \label{sec:leakage}
 
-Conducting a block size sweep $S$ from \SI{0.25}{km} to \SI{20}{km} (\Cref{fig:ssweep}) shows a steady decline from the previous random CV reference. When using \SI{0.25}{km} blocks, mean \Rsq{} falls from \num{0.718} to \num{0.621}, down to \num{0.209} at \SI{20}{km}. So even the smallest tested block size loses about \num{0.1} mean \Rsq{}, meaning spatial leakage was a severe problem in the first. part \todo{Put appendix on the Sweep data.} 
+Conducting a block size sweep $S$ from \SI{0.25}{km} to \SI{20}{km} (\Cref{fig:ssweep}) shows a steady decline from the previous random CV reference. When using \SI{0.25}{km} blocks, mean \Rsq{} falls from \num{0.718} to \num{0.621}, down to \num{0.209} at \SI{20}{km}. So even the smallest tested block size loses about \num{0.1} mean \Rsq{}, meaning spatial leakage was a severe problem in the first part (\Cref{app:spatial-sweeps}).
 
 
 
@@ -600,9 +607,8 @@ Conducting a block size sweep $S$ from \SI{0.25}{km} to \SI{20}{km} (\Cref{fig:s
 \subsection{Block size and buffer}
 \label{sec:blockchoice}
 
-\todo{get a variogram reference}
 
-Given that the block size sweep doesn't stabilize at a given distance, another method of pinning down a value is used: a spherical variogram is fitted for each target of interest, where the depicted range means the distance at which two samples are no more alike than two random ones. For the calculation of the ideal block size, only targets with at least \num{1000} measurements are used, given that sparser targets tend to reach the distance bound easily. This results in eight elements whose median range is \SI{10.8}{km}, so $S = \SI{10}{km}$ is used. 
+Given that the block size sweep doesn't stabilize at a given distance, another method of pinning down a value is used: a spherical variogram \parencite{isaaks1989} is fitted for each target of interest, where the depicted range means the distance at which two samples are no more alike than two random ones. Using this range to guide the block size follows the idea that blocks should be large enough to separate spatially dependent samples \parencite{roberts2017}. For the calculation of the ideal block size, only targets with at least \num{1000} measurements are used, given that sparser targets tend to reach the distance bound easily. This results in eight targets whose median range is \SI{10.8}{km}, so $S = \SI{10}{km}$ is used. 
 
 
 \begin{figure}[H]
@@ -612,10 +618,8 @@ Given that the block size sweep doesn't stabilize at a given distance, another m
 \label{fig:variogram}
 \end{figure}
 
-With \SI{10}{km} blocks, a buffer removes any training samples $B$\,km from a testing block. At \SI{2}{km}, the buffer removes 8.9\,\% of the training samples and lowers the resulting mean \Rsq{} from \num{0.429} to \num{0.396}, while a buffer at \SI{10}{km} removes 61\,\% and lowers the result to \num{0} \todo{fill in number} (\Cref{fig:bsweep}). Above \SI{2}{km}, any drop in \Rsq{} can be attributed to lost training data rather than the removed spatial leakage, so all following results use \SI{10}{km} blocks with a \SI{2}{km} buffer.
-
-\todo{appendix on values}
-
+With \SI{10}{km} blocks, a buffer removes any training samples $B$\,km from a testing block. At \SI{2}{km}, the buffer removes 8.9\,\% of the training samples and lowers the resulting mean \Rsq{} from \num{0.429} to \num{0.396}, while a buffer at \SI{10}{km} removes 61\,\% and lowers the result to \num{0.131} (\Cref{fig:bsweep,app:spatial-sweeps}).
+Above \SI{2}{km}, any drop in \Rsq{} can largely be a reflection of the lost training data rather than the removed spatial leakage, so all following results use \SI{10}{km} blocks with a \SI{2}{km} buffer.
 
 \begin{figure}[H]
 \centering
@@ -628,7 +632,7 @@ With \SI{10}{km} blocks, a buffer removes any training samples $B$\,km from a te
 \label{sec:distance}
 
 
-When binning every prediction by the distance to the nearest training sample, 88\,\% of random CV's test samples have a training sample within \SI{0.5}{km}, scoring a pooled \Rsq{} of \num{0.709}; beyond this range, the results drop to \numrange{0.57}{0.60}. With blocks and buffer, all test samples are at least \SI{2}{km} away, and scores stay between \num{0.473} and \num{0.392} (\Cref{app:perf_vs_dist}). Overall, there is no apparent declining pattern as the distance from a training sample increases.
+When binning every prediction by the distance to the nearest training sample, 88\,\% of random CV's test samples have a training sample within \SI{0.5}{km}, scoring a pooled \Rsq{} of \num{0.709}; beyond this distance, the results drop to a \numrange{0.44}{0.60} range. With blocks and buffer, all test samples are at least \SI{2}{km} away, and scores stay between \num{0.520} and \num{0.392} (\Cref{app:perf_vs_dist}). Overall, there is no consistent declining pattern as the distance from a training sample increases.
 
 
 \begin{figure}[H]
@@ -712,9 +716,9 @@ Apart from some blocks like these, the results don't show any patterns, as which
 \subsection{Zonation maps}
 \label{sec:zonation}
 
-Up until now, regardless of whatever spatial features were added as extra input, every model was trained on chemistry as well. As briefly seen in \Cref{sec:featuresets}, removing this important feature set dropped the mean \Rsq{} by up to $-0.49$. In the East whole rock dataset, this drop is between $-0.13$ and $-0.16$ for random CV, and between $-0.41$ and $-0.46$ for spatial (\Cref{tab:zonation}). To build zonation maps, these are the exact conditions we have to simulate; however, a significant drop in \Rsq{} is less important than maintaining good Spearman $\rho$ values. Under random CV, the best methods are Kriging and HGB + geophysics that reach around $\rho \approx0.7$, with all other values $\geq 0.62$. In spatial CV, however, the method is IDW with $\rho = 0.413$, followed by HGB on plain coordinates with $\rho = 0.396$. Overall, the rankings for HGB stay between $\rho=0.32 \text{ and } 0.39$, and don't differ much when compared with the standard geostatistical tools. 
+Up until now, regardless of whatever spatial features were added as extra input, every model was trained on chemistry as well. As briefly seen in \Cref{sec:featuresets}, removing this important feature set dropped the mean \Rsq{} by up to $-0.49$. In the East whole rock dataset, this drop is between $-0.14$ and $-0.17$ for random CV, and between $-0.60$ and $-0.68$ for spatial (\Cref{tab:zonation}). To build zonation maps, these are the exact conditions we have to simulate. Under random CV, the best methods are Kriging and HGB + geophysics that reach around $\rho \approx0.7$, with all other values $\geq 0.62$. In spatial CV, however, the best method is IDW with $\rho = 0.413$, followed by HGB on plain coordinates with $\rho = 0.396$. Overall, the rankings for HGB stay between $\rho=0.323 \text{ and } 0.396$, and don't differ much when compared with the standard geostatistical tools. 
 
-Some extra results can also be observed: No major differences are seen between the two types of neighborhood encoding, KNN C and IDW estimate (where the model is fed with the exact same information that IDW has). Inclusively, standard IDW performs better than an ML model with the same information, meaning the model cannot interpolate as well as the original tool. Additionally, GNNs are the lowest-scoring methods on most occasions, even reaching negative \Rsq{} values under the harsh spatial CV. 
+Some extra results can also be observed: No major differences are seen between the two types of neighborhood encoding, KNN C and IDW estimate (where the model is fed with the exact same information that IDW has). Inclusively, standard IDW performs better than an ML model with the same information, meaning the model cannot interpolate as well as the original tool. Additionally, GNNs are the lowest-scoring methods on most occasions and all models have negative mean \Rsq{} on spatial CV.
 
 
 
@@ -734,40 +738,44 @@ Some extra results can also be observed: No major differences are seen between t
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}
 Method & Random & Spatial & Random & Spatial \\
 \midrule
-IDW & \num{0.269} & \num{0.105} & \num{0.623} & \num{0.413} \\
-Kriging & \num{0.542} & \num{0.161} & \num{0.705} & \num{0.368} \\
-HGB coordinates & \num{0.532} & \num{0.027} & \num{0.696} & \num{0.396} \\
-\quad + geophysics & \num{0.541} & \num{0.018} & \num{0.703} & \num{0.368} \\
-\quad + IDW estimate & \num{0.513} & \num{-0.021} & \num{0.685} & \num{0.323} \\
-\quad + KNN C & \num{0.517} & \num{0.016} & \num{0.691} & \num{0.328} \\
-GNN GAT & \num{0.474} & \num{-0.197} & \num{0.663} & \num{0.299} \\
-GNN SAGE & \num{0.478} & \num{-0.717} & \num{0.668} & \num{0.277} \\
+IDW & \num{0.264} & \num{-0.127} & \num{0.623} & \num{0.413} \\
+Kriging & \num{0.538} & \num{-0.022} & \num{0.705} & \num{0.368} \\
+HGB coordinates & \num{0.528} & \num{-0.164} & \num{0.696} & \num{0.396} \\
+\quad + geophysics & \num{0.536} & \num{-0.174} & \num{0.703} & \num{0.368} \\
+\quad + IDW estimate & \num{0.508} & \num{-0.245} & \num{0.685} & \num{0.323} \\
+\quad + KNN C & \num{0.511} & \num{-0.200} & \num{0.691} & \num{0.328} \\
+GNN GAT & \num{0.470} & \num{-0.454} & \num{0.663} & \num{0.299} \\
+GNN SAGE & \num{0.474} & \num{-1.449} & \num{0.668} & \num{0.277} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 
 
-The per-target results (\Cref{fig:zonationcv,fig:zonationcvspearman,app:zonation}), show that kriging is the best method for 9 of 15 targets. Overall, only certain maps can be used to a reliable extent: Sr (\Rsq{} \num{0.688}, $\rho = 0.787$), Ba/Sr (\Rsq{} \num{0.491}, $\rho = 0.435$), W (\num{0.474}, $\rho$ \num{0.686}) and Sb (\num{0.379}, $\rho = 0.575$). Among these, only Sr has its better score predicted by an HGB model. Cu, Pb, Zn, Ba, Cu/Pb, and Cu/Zn have an \Rsq{} $\leq 0.07$ with weak $\rho$ rankings as well, meaning they should not be trusted to predict new mineral occurences. Regardless, \Cref{fig:zonationbest} depicts the best scoring zonation map for each target.
+The per-target results (\Cref{fig:zonationcv,fig:zonationcvspearman,app:zonation}), show that the geostatistical tools are the best method in terms of ranking for 9 of the 15 targets, followed by the HGB models at 4, and GNNs at 2.
+
+Following the criterion in \Cref{sec:zonationmethod}, we can reliably map five targets: Sr ($\rho = 0.787$, \Rsq{} \num{0.240}), W ($\rho = 0.726$, \Rsq{} \num{0.296}), Sb ($\rho = 0.575$, \Rsq{} \num{0.297}), W/Pb ($\rho = 0.621$, \Rsq{} \num{0.021}), and Mo/Pb ($\rho = 0.551$, \Rsq{} \num{-0.026}). The first three listed also reach a positive \Rsq{}, meaning their values are partly informative, whereas the remaining two are close to zero, so only the ranking should be considered.
+
+Among these, only Sr has its score predicted by an HGB model, and the other ten targets stay below the $\rho \geq 0.5$ cutoff, meaning the maps cannot be trusted to predict new mineral occurrences, including Mo and Ba/Sr, despite the positive \Rsq{} scores. For visualization, \Cref{fig:zonationbest} depicts the zonation map of the best-scoring model for each target in terms of $\rho$.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{zonation_cv.png}
-\caption[Zonation methods per target, \Rsq{}]{\Rsq{} per target and zonation method, random against spatial CV.}
+\caption[Zonation methods per target, \Rsq{}]{\Rsq{} per target of interest comparing HGB models, GNNs, and geostatistics. Note that scores below -1 are clipped (W for GNN SAGE, Ba for GNN GAT, and W/Pb for both GNNs)}
 \label{fig:zonationcv}
 \end{figure}
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{zonation_cv_spearman.png}
-\caption[Zonation methods per target, Spearman]{Spearman $\rho$ per target and zonation method, random against spatial CV.}
+\caption[Zonation methods per target, Spearman]{Spearman $\rho$ per target of interest comparing HGB models, GNNs, and geostatistics}
 \label{fig:zonationcvspearman}
 \end{figure}
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{zonation_best.png}
-\caption[Zonation maps]{Zonation map per target, each with the method that scored best under spatial CV, masked beyond \SI{5}{km} from a sample. Maps by HGB and by kriging alone are in \Cref{app:zonationmaps}.}
+\caption[Zonation maps]{Zonation map per target, each with the method that reached the highest Spearman $\rho$ under spatial CV, masked beyond \SI{5}{km} from a sample. Maps by HGB and by kriging individually are in \Cref{app:zonationmaps}.}
 \label{fig:zonationbest}
 \end{figure}
 
@@ -785,16 +793,16 @@ The per-target results (\Cref{fig:zonationcv,fig:zonationcvspearman,app:zonation
 
 \paragraph{The role of spatial features reverses.} Neighborhood information helps under random CV but hurts under spatial CV, whilst geophysics is beneficial in both (\Cref{sec:featuresetsspatial}). The most likely reason is a mismatch between the training and the test phases: during training, a KNN model has its nearest neighbors often mere meters away, and since they carry pertinent information, it learns to rely on them. During testing, however, the same model has its neighbors at least \SI{2}{km} away, and the features the model learned to rely on now hurt it. Geophysical information is not affected by this, as the values exist at any location. If the stated hypothesis is true, training with the block and buffer size as parameters should be experimented with.
 
-\paragraph{Geostatistics are better for zonation mapping.} When taking away geochemistry, tree models cannot properly generalize to unseen blocks, being beaten by a small margin when faced against standard statistical tools like kriging and IDW. This result is consistent with \textcite{lv2024geochemical}, who came to a similar conclusion in the region of Guangdong, China. Regarding graph networks, they perform even worse than the tree models, which is in line with \textcite{grinsztajn2022}, that even though didn't experiment directly with GNNs, find that tree models still outperform deep learning on tabular data. Therefore, machine learning is better used in the context of filling missing elements, rather than mapping concentrations.
+\paragraph{Geostatistics are better for zonation mapping.} When taking away geochemistry, tree models cannot properly generalize to unseen blocks, being beaten in mean \Rsq{} by standard statistical tools like kriging and IDW. This result is consistent with \textcite{lv2024geochemical}, who came to a similar conclusion in the region of Guangdong, China. Regarding graph networks, they perform even worse than the tree models, which is in line with \textcite{grinsztajn2022}, that even though didn't experiment directly with GNNs, find that tree models still outperform deep learning on tabular data. Therefore, machine learning is better used in the context of filling missing elements, rather than mapping concentrations.
 
 
 \subsection{Geological perspective}
-\label{ch:geology}
+\label{sec:geology}
 
 
 \paragraph{Elements that move together.} In \Cref{fig:correlation} we can see all whole rock elements and their correlations with each other, ordered both by Goldschmidt family and by clusters of correlation. In the latter ordering, we can observe three major blocks/clusters.
 
-The largest block contains the rare earths -- a separate analytical subgroup of lithophile elements -- together with h Zr, Hf, Th, Nb, Ba, Sr, K and Rb. Within it, the rare earths have strong correlations with each other, especially when analyzing the heavy rare earths (HREEs) (Tb, Y, Yb, and Lu) separate from the light ones (LREEs) (Eu, Sm, Nd, La, and Ce). This is due to the rare earths being chemically similar to each other, entering the same minerals, and behaving almost as one \cite{white2013}. Elements such as Zr, Hf, Th, and Nb also follow the LREEs quite nicely, and this can be due to not fitting into the crystal structures of common rock-forming minerals, bundling together in late-stage melts \cite{blundy2003partitioning}, and sharing accessory minerals such as zircon \cite{hoskin2003zircon}. 
+The largest block contains the rare earths -- a separate analytical subgroup of lithophile elements -- together with Zr, Hf, Th, Nb, Ba, Sr, K and Rb. Within it, the rare earths have strong correlations with each other, especially when analyzing the heavy rare earths (HREEs) (Tb, Y, Yb, and Lu) separate from the light ones (LREEs) (Eu, Sm, Nd, La, and Ce). This is due to the rare earths being chemically similar to each other, entering the same minerals, and behaving almost as one \cite{white2013}. Elements such as Zr, Hf, Th, and Nb also follow the LREEs quite nicely, and this can be due to not fitting into the crystal structures of common rock-forming minerals, bundling together in late-stage melts \cite{blundy2003partitioning}, and sharing accessory minerals such as zircon \cite{hoskin2003zircon}. 
 
 The second block consists of Zn, Co, Cr, Ni, Fe, Mn, Si (anti-correlated), Mg, Ca, Ti, Sc, V. This set of elements is characteristic of mafic rocks, which are rich in iron and magnesium. These rocks also contain less Si, which explains the depicted anti-correlation \cite{white2013}.
 
@@ -810,82 +818,90 @@ Finally, the ore metals (Pb, Sb, As, Ag, Cd, Au, W, Mo) join to form the third b
 \end{figure}
 
 \paragraph{Elements of interest across the report.} 
-The previous analysis is a mere suggestion of which elements can be predicted from the rest. \Cref{tab:elementsummary} is a collection of all the experimental results obtained across the different stages of the report for the elements of interest: with access to its own chemistry (random CV), with chemistry but on an unsampled block (spatial CV), and without any chemistry (zonation). The nugget values obtained in the variograms of \Cref{sec:blockchoice} also contain pertinent information, since a low nugget means the values change smoothly over distance and can therefore be interpolated, whereas a high nugget means that even neighboring samples differ sharply \cite{isaaks1989}. Below follows per-element interpretation of these results, alongside possible geological explanations.
+The previous analysis is a mere suggestion of which elements can be predicted from the rest. \Cref{tab:elementsummary} is a collection of all the experimental results obtained across the different stages of the report for the elements of interest: with access to its own chemistry (random CV), with chemistry but on an unsampled block (spatial CV), and without any chemistry (zonation). The nugget values obtained in the variograms of \Cref{sec:blockchoice} also contain pertinent information, since a low nugget means the values change smoothly over distance and can therefore be interpolated, whereas a high nugget means that even neighboring samples differ sharply, which is typical of elements that follow veins \cite{isaaks1989}. Below follows per-element interpretation of these results, alongside possible geological explanations.
 
 
-\begin{changed}
 
 \begin{table}[H]
 \centering
-\caption[Elements of interest on East whole rock]{\Rsq{} per element of interest on East whole rock. Random CV, spatial CV (\SI{10}{km} block + \SI{2}{km} buffer), zonation, and nugget.}
+\caption[Elements of interest on East whole rock]{\Rsq{} per element of interest on East whole rock: random CV, spatial CV (\SI{10}{km} block + \SI{2}{km} buffer), and zonation, alongside the zonation Spearman $\rho$ and the nugget. Zonation scores are from the method with the highest $\rho$.}
 \label{tab:elementsummary}
-\begin{tabular}{llrrrr}
+\begin{tabular}{llrrrrr}
 \toprule
-Element & Host & Random CV & Spatial CV & Zonation & Nugget \\
+ & & Random CV & Spatial CV & \multicolumn{2}{c}{Zonation} & \\
+\cmidrule(lr){5-6}
+Element & Host & \Rsq{} & \Rsq{} & $\rho$ & \Rsq{} & Nugget \\
 \midrule
-Sr & rock-forming & \num{0.902} & \num{0.716} & \num{0.688} & \num{0.07} \\
-W  & oxide        & \num{0.816} & \num{0.649} & \num{0.474} & \num{0.00} \\
-Sb & sulphide     & \num{0.902} & \num{0.774} & \num{0.379} & \num{0.18} \\
-Mo & sulphide     & \num{0.687} & \num{0.506} & \num{0.253} & \num{0.35} \\
-Zn & sulphide     & \num{0.731} & \num{0.529} & \num{0.036} & \num{0.46} \\
-Cu & sulphide     & \num{0.738} & \num{0.585} & \num{0.012} & \num{0.61} \\
-Pb & sulphide     & \num{0.690} & \num{0.528} & \num{-0.022} & \num{0.63} \\
-Ba & rock-forming, veins & \num{0.633} & \num{0.181} & \num{0.067} & \num{0.70} \\
+Sr & rock-forming & \num{0.902} & \num{0.716} & \num{0.787} & \num{0.240} & \num{0.07} \\
+W  & oxide        & \num{0.816} & \num{0.649} & \num{0.726} & \num{0.296} & \num{0.00} \\
+Sb & sulphide     & \num{0.902} & \num{0.774} & \num{0.575} & \num{0.297} & \num{0.18} \\
+Cu & sulphide     & \num{0.738} & \num{0.585} & \num{0.418} & \num{-0.128} & \num{0.61} \\
+Pb & sulphide     & \num{0.690} & \num{0.528} & \num{0.305} & \num{-0.318} & \num{0.63} \\
+Zn & sulphide     & \num{0.731} & \num{0.529} & \num{0.263} & \num{-0.283} & \num{0.46} \\
+Mo & sulphide     & \num{0.687} & \num{0.506} & \num{0.384} & \num{0.200} & \num{0.35} \\
+Ba & rock-forming, veins & \num{0.633} & \num{0.181} & \num{0.292} & \num{-0.237} & \num{0.70} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{description}
+    \item[Sr, W, Sb: Predictable and mappable] 
+    These three elements have the highest \Rsq{} among the elements of interest when chemistry is available, and are the only ones that pass the $\rho \geq 0.5$ cutoff in zonation ($\rho = 0.787$, $0.726$, and $0.575$). They also have the three lowest nuggets, meaning the values change smoothly over distance. It is important to note, however, that for Sr, this is an uneven result, as $\rho$ ranges from \num{0.48} to \num{0.80} in four of the five folds, and \num{-1.52} in the remaining one. Additionally, the \SI{10}{km} block folds undershoot the variogram range of all three elements (\Cref{fig:variogram}), meaning the good spatial scores may still include some leakage.
 
-    \item[\[Sr\]: Predictable and mappable] Sr is predictable at every stage, even when faced with the hard challenge of zonation mapping, and also has a near-zero nugget. 
+    As previously stated (\Cref{tab:elements}), Sr can be commonly hosted in feldspar, and its smooth variation may be attributed to the fact that these minerals change between large rock units. W is commonly hosted in scheelite and wolframite, which in turn are heavily associated with granite intrusions \cite{lecumberri2017tungsten} that can spread over large areas. For Sb, however, this is an unexpected result, as it is usually formed in hydrothermal veins \cite{ANDERSON20123Antimony}, which is characteristic of a high nugget value and poor zonation prospects. Two possible hypotheses are that the sampled region happened to lie within a single mineralised zone, or that the lack of samples ($<700$, just like W) makes the results unreliable.
+
+
+    \item[Cu, Pb, Zn, Mo: Predictable but not mappable] Despite promising \Rsq{} scores of around \num{0.5}--\num{0.6} in spatial CV, these results do not hold when no chemistry is available, with all four staying below the cutoff ($\rho = 0.263$--$0.418$).
+
+    For Cu, Pb, and Zn, a possible explanation is that these metals mainly sit in sulphides like chalcopyrite, galena, and sphalerite (\Cref{tab:elements}). When measuring these types of minerals, not only sulfur, but also the accompanying metals tend to be measured, giving the model many tiny correlations to lean on. The difference between these elements and the previous group is their geological pattern, as sulphides are often concentrated in narrow veins and smaller bodies, which aligns with the high nugget values of \num{0.46}--\num{0.63}. The accuracy maps agree (\Cref{sec:blockmap}): block failures depended mostly on the target rather than a shared geological region.
     
+    Mo is a milder case. It is the second hardest element to predict in random CV, likely due to an absence of strong partners, since it sits mostly in its own ore mineral: Molybdenite, which contains a relatively high trace of Rhenium \cite{tan2023molybdenite}, an element whose near-absence in the dataset can be affecting the results. In zonation, however, it is the only one of the four to keep a positive \Rsq{} (\num{0.200}). It also has a lower nugget and a higher range (\Cref{fig:variogram}), so its values vary more smoothly with distance. This may be explained by porphyry systems, where Cu and Mo sulphides are deposited as a dense mesh of thin veinlets over a large area, rather than one targeted vein \cite{sillitoe2010porphyry}.
 
-    \item[Sr: predictable and mappable.] Sr is predictable at every stage, the best-mapped element without own chemistry, and has a near-zero nugget.
-    \textit{Possible explanation.} Sr is hosted mainly in plagioclase feldspar and carbonate \parencite{white2013}, whose amounts change between large rock units rather than between neighbouring samples, so Sr would follow rock type and vary smoothly.
-
-    \item[Cu, Pb and Zn: predictable from chemistry, not mappable.] Own chemistry keeps \Rsq{} around \num{0.5}--\num{0.6} in an unsampled block, despite no single strong partner other than S for Cu; the prediction combines several weak ones. Without own chemistry they are no better than the mean, and their nugget is 46--63\,\% of the sill.
-    \textit{Possible explanation.} These metals occur mainly in sulphides (chalcopyrite, galena, sphalerite), whose sulphur and companion metals are measured in the same sample \parencite{robb2005}. Sulphides are often concentrated in narrow veins and small bodies \parencite{robb2005}, so nearby samples can differ strongly, matching the high nugget.
-
-    \item[Mo: in between.] Mo is the second hardest element to predict from own chemistry, but it has a lower nugget and longer range than Cu, Pb and Zn, and is partly mappable (\num{0.25}).
-    \textit{Possible explanation.} Mo occurs mainly as molybdenite, which has no common chemical partner in the sample. Molybdenite is often spread over large rock volumes in porphyry-type systems \parencite{robb2005}, which could explain its smoother spatial variation.
-
-    \item[W and Sb: long-range patterns.] Both stay well predicted under spatial CV, with Sb the best of all elements of interest, are mappable without own chemistry, and have low nuggets and long ranges (\SI{35}{km} for W, at the \SI{50}{km} bound for Sb). Sb is the hardest element on whole rock but the easiest on East whole rock.
-    \textit{Possible explanation.} W is hosted by scheelite and wolframite, commonly associated with granite intrusions that can affect large areas, and Sb by stibnite \parencite{robb2005}. The long ranges suggest a regional pattern, such as a broad mineralised zone, rather than isolated veins. The Sb difference between datasets may reflect the exploration-driven sampling in the East (\Cref{sec:transfer}). Both rest on fewer than 700 values, so these readings are uncertain.
-
-    \item[Ba: the least predictable.] Ba sits with Sr, K and Rb in the correlation matrix and is easy to predict on whole rock (\Cref{tab:pierpaolo}), but on East whole rock it is the hardest element of interest even under random CV. It also has the largest spatial gap, the highest nugget, and cannot be mapped. The ratio Ba/Sr, however, is mappable (\num{0.49}).
-    \textit{Possible explanation.} Ba has two common hosts: K-feldspar, in which it would follow the rock like Sr \parencite{white2013}, and barite, a barium sulphate often formed in veins \parencite{hanor2000}. The first would explain the correlation with Sr, the second the high nugget. The exploration-driven sampling in the East (\Cref{sec:transfer}) may have collected more barite, which would make Ba harder to predict there than on whole rock.
+    \item[Ba: the least predictable]  Ba is the hardest element of interest to predict in East whole rock, even under random CV. It also has the largest spatial gap (\num{0.452}), the highest nugget, and poor zonation results. On whole rock, however, it was one of the easier elements of interest (\Cref{tab:pierpaolo}), where it clusters with K, Sr, and Rb (\Cref{fig:correlation}). One likely reason is that only about a fifth of the Ba samples in East whole rock also have each of these elements measured, against at least \num{74}\,\% on whole rock, so the model can rarely rely on them. A possible geological explanation is that Ba has two common hosts: K-feldspar, which occurs over large rock bodies, and barite, usually formed in veins \cite{hanor2000}. The first would explain the correlation with K and Sr, whilst the second would explain the high nugget. It is possible that the whole rock dataset captured more K-feldspar while East whole rock captured more barite, but this was not tested.
+        
 \end{description}
-\emph{The explanations above are hypotheses from the data and the literature, and are to be checked with the collaborating geologist.}
-\end{changed}
 
 \subsection{Limitations}
 
-Part 2 uses a single area of about \SI{120}{km} by \SI{190}{km}, and several targets have fewer than 700 values. Only three coarse geophysical grids were available. The East whole rock samples were analysed differently from the whole rock dataset, which limits the transfer test. The geological explanations are hypotheses that still need to be checked by a geologist.
+\paragraph{Part 2 works on limited data.} 
+The analyzed area spans only about \SI{120}{km} by \SI{190}{km}, making several targets have fewer than 700 values. Not only that but several measurements are registered as being below detection limit, which end up being dropped. For instance, between 61 and 64\% of W and Sb samples, two elements of interest, are discarded. Therefore, it would be interesting to test these methods on broader data.
 
+\paragraph{Little geophysical data.} Regarding geophysical grids, only three were available from the GEUS portal that properly spanned both datasets.
+
+\paragraph{Methodological differences between datasets.} The two datasets and the way their samples were measured differ substantially, so it is hard to make any inter-dataset conclusions.
+
+\paragraph{Lack of proper geological knowledge.} The project focuses on machine learning methods to understand which elements are predictable in various settings. Any geological explanation given is a mere hypothesis on why that might be the case, not a definite conclusion.
 
 \section{Future work}
-\label{ch:conclusion}
+\label{ch:futurework}
 
-\begin{changed}
+
 \begin{itemize}
-    \item \old{Repeat the spatial block analysis on stream sediment, whose coverage of the whole margin of Greenland allows blocks much larger than \mbox{\SI{10}{km}}.}
-    \item Add geophysical and geological grids beyond the three used here (gravity, bedrock geology), since geophysics was the only source that kept helping under spatial CV.
-    \item \old{Use the rock type of a sample as an input, which may explain the regional differences seen in \mbox{\Cref{sec:transfer,sec:blockmap}}.}
-    \item Verify the geological interpretation of \Cref{ch:geology} and the mappable targets with domain experts.
-    \item Vein analysis: use mapped veins and structures as inputs or as a way to split the data, since the sulphide metals appear to be controlled by them.
-    \item Incorporate spatial factors more deeply, for example models that learn spatial structure directly instead of through hand-built neighbour features, and test why neighbours hurt under spatial CV.
+
+    \item \textbf{Explainability per element.} Use feature-ablation, masking, and standard explainability methods to identify which inputs drive each element's prediction accuracy.
+    
+    \item \textbf{Minimum measurement set.} Find the smallest set of measurements that still predicts each element reliably.
+    
+    \item \textbf{Where to measure next.} Conversely, rank which missing measurement in an area would improve predictions most, giving a map of both the information the models rely on and the gaps where new sampling would be most valuable.
+    
+    \item \textbf{More geophysical and geological grids.} Add grids beyond the three used here, such as gravity and bedrock geology, since geophysics was the only source that kept helping under spatial CV.
+    
 \end{itemize}
-\end{changed}
 
 
 
-\begin{changed}
+
 \section{Conclusion}
 \label{ch:summary}
 
-Machine learning can predict a missing element from the rest of a sample's chemistry, but it cannot yet predict chemistry where nobody sampled. In the first problem, a gradient-boosted model on the sample's own chemistry reaches a mean \Rsq{} of about \num{0.80}, and spatial context adds little. In the second, the same model loses \numrange{0.13}{0.45} \Rsq{} per target in unsampled blocks, and without the sample's chemistry, kriging and IDW remain better than every machine learning model. Element by element, the results broadly follow the host minerals: Sr, in rock-forming minerals, is predictable and mappable, while the sulphide-hosted Cu, Pb and Zn vary over short distances and cannot be mapped.
-\end{changed}
 
+Machine learning can effectively predict missing elements from the remainder of a sample's chemistry, but it cannot yet reliably predict regions without samples.
+
+For missing elements (RQ1), a gradient-boosted tree model fitted on the sample's own chemistry reaches a mean \Rsq{} of about \num{0.80} on whole rock. Neighbors, coordinates, and geophysics add little on average, and mostly help elements without a strong companion. Graph neural networks did not improve on the hand-built neighbor features.
+
+For unexplored regions (RQ2), models trained and tested on East whole rock lose between \num{0.13} and \num{0.45} \Rsq{} per target when moving from random to spatial cross-validation, even with access to the sample's chemistry. In this setting, neighbour features also become harmful, while geophysics still helps slightly. Without access to any chemistry, kriging and IDW reach higher mean \Rsq{} than every machine learning model tested, although the best tree model comes close to IDW when accounting for Spearman correlation instead. Only five of the 15 targets can be ranked well enough to be mapped, including Sr, W, and Sb, while Cu, Pb, Zn, and Mo cannot, even though they are predictable when chemistry is available. Even for the mappable targets, the ranking is more reliable than the exact values.
+
+In practice, this makes machine learning a useful tool for filling gaps in samples that were already analyzed, but not yet a replacement for geostatistics, or for new sampling, in unexplored areas.
 
 
 
